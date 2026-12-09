@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Image, Modal, Platform, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import * as Speech from 'expo-speech';
 import { Asset } from 'expo-asset';
@@ -9,7 +9,7 @@ import { useApp } from '../store';
 import { Route } from '../nav';
 import { LETTERS, SIGNS, questionsFor } from '../core/learn';
 import { FORMS, MAKHRAJ, OVERVIEW } from '../learnImages';
-import { Arabic, Body, Btn, Card, Header, Label, PageTitle, Screen, SmallBtn, Sub, TAB_SPACE, Text, Toggle } from '../ui';
+import { Arabic, Body, Btn, Card, Header, Label, PageTitle, Screen, SmallBtn, StickyTitle, Sub, TAB_SPACE, Text, Toggle, useStickyTitle } from '../ui';
 
 const say = (ar: string) => { try { Speech.stop(); Speech.speak(ar, { language: 'ar', rate: 0.8 }); } catch {} };
 
@@ -57,8 +57,11 @@ export default function Learn({ go, onGear, glow }: { go: (r: Route) => void; on
   const { t, theme, learnDone } = useApp();
   const { width } = useWindowDimensions();
   const [bookErr, setBookErr] = useState(false);
+  const sticky = useStickyTitle();
+  const sref = useRef<ScrollView>(null);
   return (
-    <ScrollView contentContainerStyle={{ gap: 12, paddingBottom: TAB_SPACE }} showsVerticalScrollIndicator={false}>
+    <View style={{ flex: 1 }}>
+    <ScrollView ref={sref} onScroll={sticky.onScroll} scrollEventThrottle={sticky.scrollEventThrottle} contentContainerStyle={{ gap: 12, paddingBottom: TAB_SPACE }} showsVerticalScrollIndicator={false}>
       <PageTitle title={t.tabLearn} sub={t.learnSub} onGear={onGear} glow={glow} right={<CornerMenu />} />
       <Card style={{ alignItems: 'center' }}>
         <Image source={OVERVIEW} style={{ width: width - 66, height: Math.round((width - 66) * 415 / 467), borderRadius: 12 }} resizeMode="contain" />
@@ -107,6 +110,8 @@ export default function Learn({ go, onGear, glow }: { go: (r: Route) => void; on
         })}
       </View>
     </ScrollView>
+      <StickyTitle show={sticky.show} title={t.tabLearn} onGear={onGear} glow={glow} onTop={() => sref.current?.scrollTo({ y: 0, animated: true })} />
+    </View>
   );
 }
 

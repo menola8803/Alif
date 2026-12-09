@@ -3,6 +3,8 @@
 The app shows the section for a new version in the language chosen in Settings. Keep this file in step with CHANGELOG.md.
 
 ## 0.5.20
+- **Rajab – the month’s practices:** a new page with the Rajab duʿā (Arabic, transliteration, meaning), daily counters (Yā Ḥalīm, Yā Ḥafīẓ, ṣalawāt, istighfār, the Saint of Rajab’s duʿā, today’s tasbīḥ and Yā Laṭīf), special days with dates (Laylat al-Raghāʾib, 8 Rajab, the White Days, al-Isrāʾ wa-l-Miʿrāj), fasting and Ṣalāt Rajab. A card on Today opens it, from two days before Rajab.
+- **Fixed title row:** on Today, Learn and Dhikr the title and the gear stay at the top while you scroll. Tap the title to go back up.
 - **Sources in the manual:** a new section, Sources, shows where the Islamic information comes from – the Qur’an text and translations, recitation, prayer times, the Hijri calendar, qibla, Daily Awrad, Ḥurūf, Learn to read, mosques and adhan.
 
 ## 0.5.19

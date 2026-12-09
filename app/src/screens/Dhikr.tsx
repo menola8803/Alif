@@ -6,7 +6,7 @@ import { useApp } from '../store';
 import { Route } from '../nav';
 import { DHIKR, targetOf } from '../core/dhikr';
 import { SALAWAT, SALAWAT_SAYYIDINA } from '../core/awrad';
-import { Arabic, Card, Label, PageTitle, SmallBtn, TAB_SPACE, Text, Toggle } from '../ui';
+import { Arabic, Card, Label, PageTitle, SmallBtn, StickyTitle, TAB_SPACE, Text, Toggle, useStickyTitle } from '../ui';
 
 const TARGETS = [33, 99, 100, 313, 1000];
 
@@ -36,9 +36,12 @@ export default function Dhikr({ go, onGear, glow, focused = true }: { go: (r: Ro
   }, [capture]);
   const reset = () => setPrefs({ dhikrCounts: { ...dhikrCounts, [d.id]: 0 } });
   const R = 120, C = 2 * Math.PI * R, part = Math.min(1, count / target);
+  const sticky = useStickyTitle();
+  const sref = useRef<ScrollView>(null);
 
   return (
-    <ScrollView contentContainerStyle={{ gap: 12, paddingBottom: TAB_SPACE }} showsVerticalScrollIndicator={false}>
+    <View style={{ flex: 1 }}>
+    <ScrollView ref={sref} onScroll={sticky.onScroll} scrollEventThrottle={sticky.scrollEventThrottle} contentContainerStyle={{ gap: 12, paddingBottom: TAB_SPACE }} showsVerticalScrollIndicator={false}>
       <PageTitle title={t.tabDhikr} sub={t.dhikrSub} onGear={onGear} glow={glow} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }} style={{ flexGrow: 0, flexShrink: 0 }}>
         {DHIKR.map(x => (
@@ -92,5 +95,7 @@ export default function Dhikr({ go, onGear, glow, focused = true }: { go: (r: Ro
         <Text style={{ fontSize: 13, color: theme.muted }}>{t.salawatMeaning}</Text>
       </Card>
     </ScrollView>
+      <StickyTitle show={sticky.show} title={t.tabDhikr} onGear={onGear} glow={glow} onTop={() => sref.current?.scrollTo({ y: 0, animated: true })} />
+    </View>
   );
 }

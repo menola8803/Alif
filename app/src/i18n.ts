@@ -534,6 +534,11 @@ const sv4 = {
     'Ingen annan del av Alif använder mikrofonen. Ingen lyssning i bakgrunden och inget väckningsord.',
     'Med "Bara på telefonen" lämnar ljudet aldrig telefonen.',
   ],
+  monthSub: 'Naqshbandi – månadens övningar', monthDayOf: 'Dag {d} av {m}', monthBeginsIn: 'Börjar om {n} d', monthBeginsToday: 'Börjar i kväll',
+  monthDaily: 'Varje dag i {m}', monthDailyHelp: 'Tryck på ett kort för att räkna. Räknarna börjar om varje dag; håll fingret på räknaren för att nollställa.',
+  monthSpecial: 'Särskilda dagar', monthFasting: 'Fasta och bön', monthOpenDua: 'Öppna duʿān', monthNightTo: 'kvällen {a} (natten till {b})',
+  monthSources: 'Källor (sammanfattade med egna ord): naqshbandi.org och Sufi Hub. Lokala råd från din shaykh går först.',
+  monthCardStarts: '{m} börjar i morgon', monthCardIn: '{m} börjar om {n} dagar', monthCardSub: 'Månadens duʿā, dhikr och särskilda dagar', monthCardDay: '{d} {m} · {done} / {n} övningar idag',
   volumeCount: 'Räkna dhikr med volymknapparna', volumeCountSub: 'När det är på räknar både volym upp och volym ner ett steg i dhikr-räknaren – med en kort vibration – så du kan räkna utan att titta på skärmen, t.ex. med telefonen i fickan eller handen. Det gäller bara medan Dhikr-sidan är öppen och skärmen är tänd; på alla andra sidor och i andra appar ändrar knapparna volymen som vanligt.',
 };
 const en4: typeof sv4 = {
@@ -636,6 +641,11 @@ const en4: typeof sv4 = {
     'No other part of Alif uses the microphone. No listening in the background and no wake word.',
     'With "On the phone only" the audio never leaves the phone.',
   ],
+  monthSub: 'Naqshbandi – the month’s practices', monthDayOf: 'Day {d} of {m}', monthBeginsIn: 'Begins in {n} d', monthBeginsToday: 'Begins tonight',
+  monthDaily: 'Every day in {m}', monthDailyHelp: 'Tap a card to count. The counters start over every day; hold the counter to reset it.',
+  monthSpecial: 'Special days', monthFasting: 'Fasting and prayer', monthOpenDua: 'Open the duʿā', monthNightTo: 'the evening of {a} (the night to {b})',
+  monthSources: 'Sources (summarised in our own words): naqshbandi.org and Sufi Hub. Local advice from your shaykh comes first.',
+  monthCardStarts: '{m} begins tomorrow', monthCardIn: '{m} begins in {n} days', monthCardSub: 'The month’s duʿā, dhikr and special days', monthCardDay: '{d} {m} · {done} / {n} practices today',
   volumeCount: 'Count dhikr with the volume buttons', volumeCountSub: 'When it is on, both volume up and volume down count one step in the dhikr counter – with a short buzz – so you can count without looking at the screen, e.g. with the phone in your pocket or hand. It only applies while the Dhikr page is open and the screen is on; on every other page and in other apps the buttons change the volume as usual.',
 };
 

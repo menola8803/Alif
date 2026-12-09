@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.5.20
+- **Rajab – månadens övningar:** en ny sida med Rajab-duʿān (arabiska, translitteration, betydelse), dagliga räknare (Yā Ḥalīm, Yā Ḥafīẓ, ṣalawāt, istighfār, Rajab-helgonets duʿā, dagens tasbīḥ och Yā Laṭīf), särskilda dagar med datum (Laylat al-Raghāʾib, 8 Rajab, de vita dagarna, al-Isrāʾ wa-l-Miʿrāj), fasta och Ṣalāt Rajab. Ett kort på Idag öppnar den, från två dagar innan Rajab.
+- **Fast rubrikrad:** på Idag, Lär dig och Dhikr ligger rubriken och kugghjulet kvar överst när du rullar. Tryck på rubriken för att komma upp igen.
 - **Källor i manualen:** ett nytt avsnitt, Källor, visar varifrån den islamiska informationen kommer – Koranens text och översättningar, recitation, bönetider, hijri-kalendern, qibla, Daily Awrad, Ḥurūf, Lär dig läsa, moskéer och adhan.
 
 ## 0.5.19

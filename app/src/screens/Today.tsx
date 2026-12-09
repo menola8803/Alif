@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Constants from 'expo-constants';
 import { isNewer } from '../update';
 import { Image, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
@@ -13,10 +13,11 @@ import { MONTHS, nextSacredMonth, nextSpecial, toHijri } from '../core/hijri';
 import { currentOrNext, daysUntil, ramadans } from '../core/ramadan';
 import { qibla, compassPoint } from '../core/qibla';
 import { AWRAD, countFor, dayKey } from '../core/awrad';
+import { practiceMonth } from '../core/months';
 import { hijriText, longDate, shortDate } from '../dates';
 import { askPermission } from '../reminder';
 import { HomeArt, PrayerClock, TimesRow, untilText } from '../today';
-import { Arabic, Card, PageTitle, TAB_SPACE, Text } from '../ui';
+import { Arabic, Card, PageTitle, StickyTitle, TAB_SPACE, Text, useStickyTitle } from '../ui';
 
 const SHADOW = { textShadowColor: 'rgba(0,0,0,0.7)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 8 };
 
@@ -38,7 +39,7 @@ function Tile({ title, sub, right, onPress, gold, half }: { title: string; sub: 
 
 export default function Today({ go, onGear, glow, image }: { go: (r: Route) => void; onGear: () => void; glow: boolean; image: number }) {
   const app = useApp();
-  const { t, theme, lang, place, school, prayerNotify, setPrefs, awradDay, awradCounts, awradLevel, todayImg } = app;
+  const { t, theme, lang, place, school, prayerNotify, setPrefs, awradDay, awradCounts, awradLevel, todayImg, monthDay, monthCounts } = app;
   const top = todayImg === 'none' ? null : pictureFor(todayImg);
   const ins = useSafeAreaInsets();
   const { width } = useWindowDimensions();
@@ -77,6 +78,10 @@ export default function Today({ go, onGear, glow, image }: { go: (r: Route) => v
   const showUpdated = !!lastRunVersion && lastRunVersion !== cur;
   const ram = currentOrNext(ramadans(now.getFullYear(), now.getFullYear() + 1, hijriOffset), now);
   const q = qibla(place.lat, place.lng);
+  // The month's practices (Rajab …): a card while the month goes on, and from two days before it begins.
+  const pm = practiceMonth(now, hijriOffset);
+  const pmName = pm ? MONTHS[pm.p.m - 1].tr : '';
+  const pmDone = pm && monthDay === dayKey(now) ? pm.p.daily.filter(x => (monthCounts[x.id] ?? 0) >= x.count).length : 0;
 
   const steps = AWRAD.filter(s => !s.optional);
   const doneSteps = awradDay === dayKey(now) ? steps.filter(s => (awradCounts[s.id] ?? 0) >= countFor(s, awradLevel, now)).length : 0;
@@ -87,10 +92,13 @@ export default function Today({ go, onGear, glow, image }: { go: (r: Route) => v
     setPrefs({ prayerNotify: { ...prayerNotify, [k]: on } });
   };
   const clock = Math.min(width - 32, 360);
+  const sticky = useStickyTitle();
+  const sref = useRef<ScrollView>(null);
 
   return (
     // With a picture the page reaches the screen's edges, so the picture can go from edge to edge and up to the top.
-    <ScrollView style={{ marginHorizontal: -16, marginTop: top ? -lift : 0 }}
+    <View style={{ flex: 1 }}>
+    <ScrollView ref={sref} onScroll={sticky.onScroll} scrollEventThrottle={sticky.scrollEventThrottle} style={{ marginHorizontal: -16, marginTop: top ? -lift : 0 }}
       contentContainerStyle={{ gap: 12, paddingBottom: TAB_SPACE, paddingHorizontal: 16 }} showsVerticalScrollIndicator={false}>
       {top ? (
         // The chosen picture behind the title and the next prayer, fading into the page colour.
@@ -175,6 +183,11 @@ export default function Today({ go, onGear, glow, image }: { go: (r: Route) => v
 
       <Tile title={t.awrad} sub={`${doneSteps} / ${steps.length} ${t.awradStepsDone}`} onPress={() => go({ name: 'awrad' })}
         right={<Arabic size={18} selectable={false} style={{ lineHeight: 32 }}>أَوْرَاد</Arabic>} />
+      {pm ? (
+        <Tile gold={pm.days > 0} title={pm.days === 0 ? `${pmName} ${pm.y}` : pm.days === 1 ? t.monthCardStarts.replace('{m}', pmName) : t.monthCardIn.replace('{m}', pmName).replace('{n}', String(pm.days))}
+          sub={pm.days === 0 ? t.monthCardDay.replace('{d}', String(h.d)).replace('{m}', pmName).replace('{done}', String(pmDone)).replace('{n}', String(pm.p.daily.length)) : t.monthCardSub}
+          onPress={() => go({ name: 'month' })} right={<Arabic size={18} selectable={false} style={{ lineHeight: 32 }}>{MONTHS[pm.p.m - 1].ar}</Arabic>} />
+      ) : null}
       {updateTag && isNewer(updateTag, cur) ? (
         <Tile gold title={t.updateCard.replace('{v}', updateTag.replace(/^v/, ''))} sub={t.updateCardSub}
           onPress={() => go({ name: 'update', auto: true })} right={<Text style={{ fontSize: 22, color: theme.primary }}>↓</Text>} />
@@ -203,5 +216,7 @@ export default function Today({ go, onGear, glow, image }: { go: (r: Route) => v
 
       <HomeArt index={image} height={320} />
     </ScrollView>
+      <StickyTitle show={sticky.show} title={t.tabToday} onGear={onGear} glow={glow} onTop={() => sref.current?.scrollTo({ y: 0, animated: true })} />
+    </View>
   );
 }

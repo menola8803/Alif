@@ -191,7 +191,7 @@ export function ArticleScreen({ onBack, url = HUROOF_SOURCE, title = 'Secrets of
   const [key, setKey] = useState(0);
   return (
     <Screen>
-      <Header title={t.articleTitle} sub={`nurmuhammad.com · ${title}`} onBack={onBack} />
+      <Header title={t.articleTitle} sub={`${url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]} · ${title}`} onBack={onBack} />
       <View style={{ flex: 1, borderRadius: 14, overflow: 'hidden', borderWidth: 1, borderColor: '#C9A05A', backgroundColor: '#fbfaf7', marginBottom: 8 }}>
         {err ? (
           <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 20, backgroundColor: theme.card }}>

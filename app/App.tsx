@@ -34,6 +34,7 @@ import NightClockScreen from './src/screens/NightClock';
 import HuroofScreen, { ArticleScreen } from './src/screens/Huroof';
 import QiblaScreen from './src/screens/Qibla';
 import HijriScreen from './src/screens/Hijri';
+import MonthScreen from './src/screens/Month';
 import ManualScreen, { HistoryScreen, PrivacyScreen } from './src/screens/Manual';
 import { ReminderManager } from './src/reminder';
 import Settings, { AboutScreen, AiScreen, EditionScreen, LanguageScreen, ThemeScreen, TranslitScreen, UpdateScreen } from './src/screens/Settings';
@@ -124,6 +125,7 @@ function Content({ splashDone }: { splashDone: boolean }) {
       case 'widgetSettings': return <WidgetSettingsScreen onBack={pop} go={push} />;
       case 'nightClock': return <NightClockScreen onBack={pop} />;
       case 'pictures': return <PicturesScreen onBack={pop} />;
+      case 'month': return <MonthScreen onBack={pop} go={push} />;
       case 'huroof': return <HuroofScreen onBack={pop} go={push} />;
       case 'article': return <ArticleScreen key={r.url} onBack={pop} url={r.url} title={r.title} />;
       case 'prayerSound': return <PrayerSoundScreen key={r.target ?? 'prayer'} onBack={pop} target={r.target} />;

@@ -1,5 +1,5 @@
-import React from 'react';
-import { Pressable, StyleSheet, Text as RNText, TextInput as RNTextInput, TextInputProps, TextProps, TextStyle, View, ViewStyle } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Animated, NativeScrollEvent, NativeSyntheticEvent, Pressable, StyleSheet, Text as RNText, TextInput as RNTextInput, TextInputProps, TextProps, TextStyle, View, ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, G, Path, Rect } from 'react-native-svg';
 import { useApp } from './store';
@@ -287,6 +287,39 @@ export function GearButton({ onPress, glow }: { onPress: () => void; glow?: bool
       </Svg>
       {glow ? <View style={{ position: 'absolute', top: 2, right: 2, width: 10, height: 10, borderRadius: 5, backgroundColor: '#E8B04A', borderWidth: 2, borderColor: theme.card }} /> : null}
     </Pressable>
+  );
+}
+
+/** Whether a tab page has scrolled past its title (then the fixed title row shows). Pass onScroll to the ScrollView. */
+export function useStickyTitle(at = 64) {
+  const [show, setShow] = useState(false);
+  const onScroll = useCallback((e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const y = e.nativeEvent.contentOffset.y;
+    setShow(s => ((y > at) !== s ? y > at : s));
+  }, [at]);
+  return { show, onScroll, scrollEventThrottle: 32 };
+}
+
+/** The fixed title row: when the page's own title has scrolled away, the title and the gear stay at the top on a dark,
+ *  half-transparent band (behind the clock and battery too). Put it after the ScrollView, inside a View with flex 1. */
+export function StickyTitle({ show, title, onGear, glow, onTop }: { show: boolean; title: string; onGear: () => void; glow?: boolean; onTop?: () => void }) {
+  const { theme } = useApp();
+  const i = useSafeAreaInsets();
+  const a = useRef(new Animated.Value(0)).current;
+  useEffect(() => { Animated.timing(a, { toValue: show ? 1 : 0, duration: 180, useNativeDriver: true }).start(); }, [show, a]);
+  const band = theme.dark ? 'rgba(11,20,22,0.88)' : 'rgba(239,237,232,0.92)';
+  return (
+    <Animated.View pointerEvents={show ? 'box-none' : 'none'}
+      style={{ position: 'absolute', left: -16, right: -16, top: -(i.top + 12), paddingTop: i.top + 6, paddingBottom: 8, paddingHorizontal: 16,
+        backgroundColor: band, borderBottomWidth: 1, borderBottomColor: theme.line, opacity: a,
+        transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [-8, 0] }) }] }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+        <Pressable accessibilityRole="button" accessibilityLabel={title} onPress={onTop} style={{ flex: 1 }}>
+          <H1 size={22}>{title}</H1>
+        </Pressable>
+        <GearButton onPress={onGear} glow={glow} />
+      </View>
+    </Animated.View>
   );
 }
 

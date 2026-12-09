@@ -31,6 +31,7 @@ type Saved = {
   awradLevel: Level;
   reminderOn: boolean; reminderHour: number; reminderMinute: number; // local time on the phone (default 21:00 = 9:00 PM)
   awradDay: string; awradCounts: Record<string, number>; // today's progress
+  monthDay: string; monthCounts: Record<string, number>; // today's progress in the month's practices (Rajab …)
   popupDay: string;                    // the day the reminder popup was last closed
   engine: Engine; ocrEngine: OcrEngine; // translation engine and photo reading (auto: Claude with a key, else free on the phone)
   live: boolean;                       // translate while typing (free engines)
@@ -96,7 +97,7 @@ const phoneLang = (): Lang => { try { return getLocales()[0]?.languageCode === '
 const empty = (): Saved => ({
   themeName: 'dark', lang: phoneLang(), scheme: 'academic', mode: 'tajwid', model: DEFAULT_MODEL, editions: {},
   arabicSize: 30, showTranslit: true, showTranslation: true, history: [],
-  awradLevel: 'mubtadi', reminderOn: true, reminderHour: 21, reminderMinute: 0, awradDay: '', awradCounts: {}, popupDay: '',
+  awradLevel: 'mubtadi', reminderOn: true, reminderHour: 21, reminderMinute: 0, awradDay: '', awradCounts: {}, monthDay: '', monthCounts: {}, popupDay: '',
   engine: 'auto', ocrEngine: 'auto', live: true, ihdaShaykh: 'none',
   place: DEFAULT_PLACE, useLocation: false, school: 'hanafi', highLat: 'angle',
   prayerNotify: { fajr: true, sunrise: false, dhuhr: true, asr: true, maghrib: true, isha: true },
