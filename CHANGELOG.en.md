@@ -2,6 +2,10 @@
 
 The app shows the section for a new version in the language chosen in Settings. Keep this file in step with CHANGELOG.md.
 
+## 0.5.21
+- **More Ḥurūf:** two new parts on the Ḥurūf page. The letters one by one: sixteen letters (Alif–Sīn and Qāf) with abjad value, place in the alphabet, the name of Allah they are a key to, the openings they are in and the article from nurmuhammad.com. Duʿā for understanding ḥurūf (Shaykh ʿAbd al-Qādir al-Jīlānī).
+- **Sources:** the manual’s sources section names the letter articles and the duʿā.
+
 ## 0.5.20
 - **Rajab – the month’s practices:** a new page with the Rajab duʿā (Arabic, transliteration, meaning), daily counters (Yā Ḥalīm, Yā Ḥafīẓ, ṣalawāt, istighfār, the Saint of Rajab’s duʿā, today’s tasbīḥ and Yā Laṭīf), special days with dates (Laylat al-Raghāʾib, 8 Rajab, the White Days, al-Isrāʾ wa-l-Miʿrāj), fasting and Ṣalāt Rajab. A card on Today opens it, from two days before Rajab.
 - **Fixed title row:** on Today, Learn and Dhikr the title and the gear stay at the top while you scroll. Tap the title to go back up.

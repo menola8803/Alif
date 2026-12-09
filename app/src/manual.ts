@@ -1,6 +1,6 @@
 // The manual inside the app, in Swedish and English. Update it with EVERY release (see AGENTS.md):
 // set MANUAL_VERSION to the new version in package.json – the tests fail otherwise.
-export const MANUAL_VERSION = '0.5.20';
+export const MANUAL_VERSION = '0.5.21';
 
 export type ManualSection = { title: string; items: string[] };
 
@@ -86,7 +86,7 @@ export const MANUAL: Record<'sv' | 'en', ManualSection[]> = {
       'Översättningsmotor väljs under Inställningar › Översättning.',
     ] },
     { title: 'Lär dig läsa', items: [
-      'Ḥurūf (kortet med الٓمٓ): de avskilda bokstäverna som öppnar 29 suror. Överst en rad med artikelns nio delar – tryck för att hoppa dit. Varje del är en utförlig sammanfattning (Visa mer för resten) med bokstäverna och Guds namn, al-Yāfiʿīs tabell (dag, ängel, namn), bilden över öppningarna (tryck för att förstora, tryck igen för att stänga), öppningarna med suror (tryck på en sura för att läsa den), كهيعص, abjad-hadithen, fördelningen och Bokstäver och tal: abjad-tabellen i block om nio (med bokstavens plats i alfabetet) och en abjad-räknare där du skriver arabiska och ser värdet bokstav för bokstav.',
+      'Ḥurūf (kortet med الٓمٓ): de avskilda bokstäverna som öppnar 29 suror. Överst en rad med sidans elva delar – tryck för att hoppa dit. Varje del är en utförlig sammanfattning (Visa mer för resten) med bokstäverna och Guds namn, al-Yāfiʿīs tabell (dag, ängel, namn), bilden över öppningarna (tryck för att förstora, tryck igen för att stänga), öppningarna med suror (tryck på en sura för att läsa den), كهيعص, abjad-hadithen, fördelningen och Bokstäver och tal: abjad-tabellen i block om nio (med bokstavens plats i alfabetet) och en abjad-räknare där du skriver arabiska och ser värdet bokstav för bokstav. Bokstäverna en och en: tryck på en av sexton bokstäver (Alif–Sīn och Qāf) för värde, plats i alfabetet, Guds namn den är nyckel till och öppningarna den finns i, och Läs artikeln om den. Sist Duʿā för att förstå ḥurūf (Shaykh ʿAbd al-Qādir al-Jīlānī) med Läs duʿān.',
       'Läs hela artikeln och Läs sidan om bokstäver och tal (längst ner på Ḥurūf-sidan) visar originalsidorna från nurmuhammad.com inuti Alif. Den kräver internet; länkar i artikeln följs inte.',
       'Bokstäverna i samma ordning som boken Iqraʾa! (Samir Muric), med bokens bilder av var bokstaven uttalas och hur den skrivs: ensam, i början, i mitten och i slutet, i fyra rutor två och två, numrerade 1–4 från höger.',
       'Tryck ▶ Lyssna för att höra bokstaven (telefonens talsyntes). "Vokaltecken" visar fatḥa, kasra, ḍamma, sukūn, shadda, tanwīn och långa vokaler.',
@@ -129,7 +129,7 @@ export const MANUAL: Record<'sv' | 'en', ManualSection[]> = {
       'Qibla: riktningen mot Kaʿba (21,4225° N, 39,8262° Ö) räknas ut på telefonen från din plats.',
       'Daily Awrad och Ihdāʾ: häftet Daily Awrad (Practice) of Naqshbandi Tariqa, nurmuhammad.com.',
       'Månadens övningar (Rajab): naqshbandi.org, sidan Rajab (Rajabs adab ur Shaykh Muhammad Hisham Kabbanis handbok och Rajab-helgonets duʿā), och Sufi Hub (sufihub.com), Guide to Rajab. Rajab-duʿān: Musnad Aḥmad (kedjan anses svag men duʿān läses allmänt).',
-      'Ḥurūf: artiklarna Secrets of Muqattaat in Hadiths of Prophet (s) och Letters and Numbers på nurmuhammad.com, sammanfattade med egna ord. Artiklarna hänvisar i sin tur till bl.a. al-Yāfiʿī, Ibn al-ʿArabī, at-Tirmidhī och Manbaʿ uṣūl al-ḥikma.',
+      'Ḥurūf: artiklarna Secrets of Muqattaat in Hadiths of Prophet (s) och Letters and Numbers på nurmuhammad.com, sammanfattade med egna ord, samt sidans bokstavsartiklar (The Secrets and Realities of the Arabic Letter …) och Dua for Understanding Huroof, som öppnas därifrån. Artiklarna hänvisar i sin tur till bl.a. al-Yāfiʿī, Ibn al-ʿArabī, at-Tirmidhī och Manbaʿ uṣūl al-ḥikma.',
       'Lär dig läsa: boken Iqraʾa! av Samir Muric (bokstävernas ordning och bilder).',
       'Moskéer: OpenStreetMap, Wikidata och islam.se.',
       'Adhan: inspelningar med de namngivna muezzinerna (Makkah, al-ʿAfāsī, ʿAbd al-Bāsiṭ, al-Minshāwī, al-Qaṭāmī).',
@@ -224,7 +224,7 @@ export const MANUAL: Record<'sv' | 'en', ManualSection[]> = {
       'The translation engine is chosen in Settings › Translation.',
     ] },
     { title: 'Learn to read', items: [
-      'Ḥurūf (the card with الٓمٓ): the disjoined letters that open 29 sūras. At the top a row with the article’s nine parts – tap to jump there. Each part is a full summary (Show more for the rest) with the letters and Allah’s names, al-Yāfiʿī’s table (day, angel, name), the picture of the openings (tap to enlarge, tap again to close), the openings with their sūras (tap a sūra to read it), كهيعص, the abjad ḥadīth, how the openings are spread and Letters and numbers: the abjad table in blocks of nine (with the letter’s place in the alphabet) and an abjad calculator where you write Arabic and see the value letter by letter.',
+      'Ḥurūf (the card with الٓمٓ): the disjoined letters that open 29 sūras. At the top a row with the page’s eleven parts – tap to jump there. Each part is a full summary (Show more for the rest) with the letters and Allah’s names, al-Yāfiʿī’s table (day, angel, name), the picture of the openings (tap to enlarge, tap again to close), the openings with their sūras (tap a sūra to read it), كهيعص, the abjad ḥadīth, how the openings are spread and Letters and numbers: the abjad table in blocks of nine (with the letter’s place in the alphabet) and an abjad calculator where you write Arabic and see the value letter by letter. Letters one by one: tap one of sixteen letters (Alif–Sīn and Qāf) for its value, place in the alphabet, the name of Allah it is a key to and the openings it is in, and Read the article on it. Last, Duʿā for understanding ḥurūf (Shaykh ʿAbd al-Qādir al-Jīlānī) with Read the duʿā.',
       'Read the whole article and Read the page on letters and numbers (at the bottom of the Ḥurūf page) show the original pages from nurmuhammad.com inside Alif. It needs internet; links in the article are not followed.',
       'The letters in the same order as the book Iqraʾa! (Samir Muric), with the book’s pictures of where each letter is pronounced and how it is written: alone, at the start, in the middle and at the end, in four boxes two by two, numbered 1–4 from the right.',
       'Tap ▶ Listen to hear the letter (the phone’s speech). "Vowel signs" shows fatḥa, kasra, ḍamma, sukūn, shadda, tanwīn and the long vowels.',
@@ -267,7 +267,7 @@ export const MANUAL: Record<'sv' | 'en', ManualSection[]> = {
       'Qibla: the direction to the Kaʿba (21.4225° N, 39.8262° E) is calculated on the phone from your location.',
       'Daily Awrad and Ihdāʾ: the booklet Daily Awrad (Practice) of Naqshbandi Tariqa, nurmuhammad.com.',
       'The month’s practices (Rajab): naqshbandi.org, the Rajab page (the adab of Rajab from Shaykh Muhammad Hisham Kabbani’s guidebook and the Saint of Rajab’s duʿā), and Sufi Hub (sufihub.com), Guide to Rajab. The Rajab duʿā: Musnad Aḥmad (the chain is considered weak, but the duʿā is widely read).',
-      'Ḥurūf: the articles Secrets of Muqattaat in Hadiths of Prophet (s) and Letters and Numbers on nurmuhammad.com, summarised in our own words. The articles in turn refer to al-Yāfiʿī, Ibn al-ʿArabī, at-Tirmidhī and Manbaʿ uṣūl al-ḥikma, among others.',
+      'Ḥurūf: the articles Secrets of Muqattaat in Hadiths of Prophet (s) and Letters and Numbers on nurmuhammad.com, summarised in our own words, and the site’s letter articles (The Secrets and Realities of the Arabic Letter …) and Dua for Understanding Huroof, opened from there. The articles in turn refer to al-Yāfiʿī, Ibn al-ʿArabī, at-Tirmidhī and Manbaʿ uṣūl al-ḥikma, among others.',
       'Learn to read: the book Iqraʾa! by Samir Muric (the order of the letters and the pictures).',
       'Mosques: OpenStreetMap, Wikidata and islam.se.',
       'Adhan: recordings by the named muezzins (Makkah, al-ʿAfāsī, ʿAbd al-Bāsiṭ, al-Minshāwī, al-Qaṭāmī).',

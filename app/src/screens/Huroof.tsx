@@ -3,7 +3,7 @@ import { ActivityIndicator, Image, Modal, Pressable, ScrollView, View, useWindow
 import { WebView } from 'react-native-webview';
 import { useApp } from '../store';
 import { Route } from '../nav';
-import { ABU_BAKR, HADITH_SUMS, HUROOF_SOURCE, H_HUMILITY, H_LETTERS, H_SECTIONS, LETTERS_SOURCE, MISSING7, OPENERS } from '../core/huroof';
+import { ABU_BAKR, HADITH_SUMS, HUROOF_DUA_URL, HUROOF_SOURCE, H_HUMILITY, H_LETTERS, H_SECTIONS, LETTERS_SOURCE, LETTER_ARTICLES, MISSING7, OPENERS, openersWith } from '../core/huroof';
 import { ABJAD, abjadParts } from '../core/abjad';
 import { Arabic, Body, Btn, Card, Header, Screen, Text, TextInput, useButtonLook } from '../ui';
 
@@ -21,6 +21,7 @@ export default function HuroofScreen({ onBack, go }: { onBack: () => void; go: (
   const [big, setBig] = useState(false);
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [word, setWord] = useState('بسم الله الرحمن الرحيم');
+  const [letter, setLetter] = useState('ا');
   const parts = abjadParts(word);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const ys = useRef<Record<string, number>>({});
@@ -136,6 +137,51 @@ export default function HuroofScreen({ onBack, go }: { onBack: () => void; go: (
           </View>
         );
       }
+      case 'letters': {
+        // 16 letters in four rows of four; the chosen one is shown below with its facts and the article.
+        const cell = (width - 32 - 30 - 8 * 3) / 4;
+        const ab = ABJAD.find(l => l.ar === letter)!;
+        const art = LETTER_ARTICLES.find(a => a.ar === letter)!;
+        const key = H_LETTERS.find(l => l.ar === letter);
+        const op = openersWith(letter);
+        return (
+          <View style={{ gap: 10 }}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              {LETTER_ARTICLES.map(a => {
+                const l = ABJAD.find(x => x.ar === a.ar)!;
+                const on = a.ar === letter;
+                return (
+                  <Pressable key={a.ar} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={`${l.tr} ${l.value}`} onPress={() => setLetter(a.ar)}
+                    style={{ width: cell, backgroundColor: on ? look.bg : theme.bg, borderWidth: on ? 1.5 : 1, borderColor: on ? theme.primary : theme.line, borderRadius: 12, alignItems: 'center', paddingVertical: 4 }}>
+                    <Arabic size={24} selectable={false} color={theme.primary} style={{ lineHeight: 40 }}>{a.ar}</Arabic>
+                    <Text style={{ fontSize: 11.5, color: on ? theme.ink : theme.muted }}>{`${l.tr} · ${l.value}`}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+            <View style={{ backgroundColor: theme.bg, borderRadius: 14, borderWidth: 1, borderColor: theme.line, padding: 12, gap: 6 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontSize: 16, fontWeight: '700', color: theme.ink }}>{ab.tr}</Text>
+                  <Text style={{ fontSize: 12.5, color: theme.muted }}>{t.huroofLetterFacts.replace('{v}', String(ab.value)).replace('{o}', String(ab.order))}</Text>
+                </View>
+                <Arabic size={40} selectable={false} color={theme.primary} style={{ lineHeight: 64 }}>{letter}</Arabic>
+              </View>
+              {key ? <Text style={{ fontSize: 13.5, color: theme.ink }}>{`${t.huroofKeyTo}: `}<Text style={{ fontWeight: '700' }}>{key.divine}</Text>{`  ${key.divineAr}`}</Text> : null}
+              <Text style={{ fontSize: 13.5, color: theme.ink }}>{op.openers.length ? `${t.huroofInOpeners}: ${op.openers.map(o => o.ar).join(' · ')} (${t.huroofSurahs} ${op.surahs.join(', ')})` : t.huroofNoOpener}</Text>
+              {art.note ? <Body muted>{art.note[lang]}</Body> : null}
+              <View style={{ flexDirection: 'row' }}>
+                <Btn kind="secondary" title={t.huroofReadLetter.replace('{l}', ab.tr)} onPress={() => go({ name: 'article', url: art.url, title: ab.tr })} />
+              </View>
+            </View>
+          </View>
+        );
+      }
+      case 'dua': return (
+        <View style={{ flexDirection: 'row' }}>
+          <Btn kind="secondary" title={t.huroofReadDua} onPress={() => go({ name: 'article', url: HUROOF_DUA_URL, title: 'Dua for Understanding Huroof' })} />
+        </View>
+      );
       default: return null;
     }
   };

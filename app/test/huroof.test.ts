@@ -1,0 +1,12 @@
+import { H_SECTIONS, LETTER_ARTICLES, openersWith } from '../src/core/huroof';
+import { ABJAD } from '../src/core/abjad';
+const ok = (c: unknown, m: string) => { if (!c) { console.error('FAIL', m); process.exit(1); } };
+ok(LETTER_ARTICLES.length === 16, '16 letter articles');
+ok(LETTER_ARTICLES.slice(0, 15).every((a, i) => ABJAD[i].ar === a.ar) && LETTER_ARTICLES[15].ar === 'ق', 'Alif to Sīn in abjad order, then Qāf');
+ok(new Set(LETTER_ARTICLES.map(a => a.url)).size === 16, 'one url each');
+ok(openersWith('ا').surahs.join() === '2,3,7,10,11,12,13,14,15,29,30,31,32', `Alif: ${openersWith('ا').surahs}`);
+ok(openersWith('ي').surahs.join() === '19,36', `Yā: ${openersWith('ي').surahs}`);
+ok(openersWith('ه').surahs.join() === '19,20', `Hā: ${openersWith('ه').surahs}`);
+ok(openersWith('ب').openers.length === 0, 'Bā opens nothing');
+ok(H_SECTIONS.some(s => s.id === 'letters') && H_SECTIONS.some(s => s.id === 'dua'), 'sections');
+console.log('huroof: all ok');

@@ -116,6 +116,12 @@ export const H_SECTIONS: HSection[] = [
       en: 'ʿIlm al-ḥurūf is the knowledge of letters and numbers. Every letter has a value in the abjad order (abjad hawwaz ḥuṭṭī), and the table is read in three blocks of nine – ones, tens and hundreds – plus Ghayn for a thousand. Nurmuhammad.com calls them the letters’ heavenly values and sees the table as a key to the secrets of the openings. The small number in the corner is the letter’s place in the ordinary alphabet.' },
     more: { sv: 'Med räknaren under tabellen kan du skriva ett arabiskt ord eller en fras och se dess värde bokstav för bokstav: الله blir 66, محمد 92 och basmala 786. Vokaltecken räknas inte; hamza räknas som Alif och tā marbūṭa som Hā. Värdena är en hjälp att se samband – inte ett sätt att spå.',
       en: 'With the calculator under the table you can write an Arabic word or phrase and see its value letter by letter: الله comes to 66, محمد 92 and the basmala 786. Vowel signs are not counted; hamza counts as Alif and tāʾ marbūṭa as Hā. The values are a help to see connections – not a way to tell the future.' } },
+  { id: 'letters', title: { sv: 'Bokstäverna en och en', en: 'The letters one by one' },
+    text: { sv: 'Nurmuhammad.com har en artikel för var och en av sexton bokstäver: de femton första i abjad-ordningen, från Alif (1) till Sīn (60), och Qāf (100). Tryck på en bokstav för dess värde, plats i alfabetet, Guds namn den är nyckel till och de öppningar den finns i – och Läs artikeln för hela texten.',
+      en: 'Nurmuhammad.com has an article for each of sixteen letters: the first fifteen in the abjad order, from Alif (1) to Sīn (60), and Qāf (100). Tap a letter for its value, its place in the alphabet, the name of Allah it is a key to and the openings it is in – and Read the article for the whole text.' } },
+  { id: 'dua', title: { sv: 'Duʿā för att förstå ḥurūf', en: 'Duʿā for understanding ḥurūf' },
+    text: { sv: 'Nurmuhammad.com återger en duʿā av Shaykh ʿAbd al-Qādir al-Jīlānī för att förstå ḥurūf. Läs den på nurmuhammad.com med knappen nedan (kräver internet).',
+      en: 'Nurmuhammad.com gives a duʿā of Shaykh ʿAbd al-Qādir al-Jīlānī for understanding ḥurūf. Read it on nurmuhammad.com with the button below (needs internet).' } },
 ];
 
 /** Closing words. */
@@ -123,3 +129,35 @@ export const H_HUMILITY: T = {
   sv: 'Förklaringarna här är vad lärda och awliyāʾ har sett, var och en efter sin nivå – Allah vet bäst.',
   en: 'The explanations here are what scholars and awliyāʾ have seen, each according to their level – Allah knows best.',
 };
+
+/**
+ * nurmuhammad.com's articles "The Secrets and Realities of the Arabic Letter …" (one per letter, opened inside Alif).
+ * The notes are a few words in Alif's own words on what an article takes up, where we have them; nothing is copied.
+ */
+export type LetterArticle = { ar: string; url: string; note?: T };
+export const LETTER_ARTICLES: LetterArticle[] = [
+  { ar: 'ا', url: 'https://www.nurmuhammad.com/?p=4091', note: { sv: 'Den första bokstaven och början på namnet Allāh. Artikeln ser islam som spänt mellan Alif och Mīm och knyter Alif till ordet Iqraʾ – läs.', en: 'The first letter and the beginning of the name Allāh. The article sees Islam as spanned between Alif and Mīm and links Alif to the word Iqraʾ – read.' } },
+  { ar: 'ب', url: 'https://www.nurmuhammad.com/?p=4134', note: { sv: 'Punkten under Bā och Bismillāh, som börjar med Bā.', en: 'The dot under Bā, and Bismillāh, which begins with Bā.' } },
+  { ar: 'ج', url: 'https://www.nurmuhammad.com/?p=4156' },
+  { ar: 'د', url: 'https://www.nurmuhammad.com/?p=4161', note: { sv: 'Talet fyra – som de fyra kaliferna. Dāl börjar Dāʾim (den Bestående), avslutar Muḥammad ﷺ och står i mitten av Ādam.', en: 'The number four – like the four caliphs. Dāl begins Dāʾim (the Everlasting), ends Muḥammad ﷺ and stands in the middle of Ādam.' } },
+  { ar: 'ه', url: 'https://www.nurmuhammad.com/?p=4206', note: { sv: 'Vägledning (hidāya), de fem sinnena och Hū. Hā öppnar två suror (19 och 20): 5 × 2 = 10, Yā – kunskap.', en: 'Guidance (hidāya), the five senses and Hū. Hā opens two sūras (19 and 20): 5 × 2 = 10, Yā – knowledge.' } },
+  { ar: 'و', url: 'https://www.nurmuhammad.com/?p=4229' },
+  { ar: 'ز', url: 'https://www.nurmuhammad.com/?p=4249' },
+  { ar: 'ح', url: 'https://www.nurmuhammad.com/?p=4256' },
+  { ar: 'ط', url: 'https://www.nurmuhammad.com/?p=4277' },
+  { ar: 'ي', url: 'https://www.nurmuhammad.com/?p=4299', note: { sv: 'Yaqīn, visshet. Den sista bokstaven, som fullbordar alfabetet; Yā Sīn är ett av Profetens ﷺ namn.', en: 'Yaqīn, certainty. The last letter, which completes the alphabet; Yā Sīn is one of the Prophet’s ﷺ names.' } },
+  { ar: 'ك', url: 'https://www.nurmuhammad.com/?p=4317' },
+  { ar: 'ل', url: 'https://www.nurmuhammad.com/?p=4328', note: { sv: 'Tungan (lisān). Alif-Lām och Lām-Alif med värdena 13 och 31.', en: 'The tongue (lisān). Alif-Lām and Lām-Alif with the values 13 and 31.' } },
+  { ar: 'م', url: 'https://www.nurmuhammad.com/?p=4338' },
+  { ar: 'ن', url: 'https://www.nurmuhammad.com/?p=4362' },
+  { ar: 'س', url: 'https://www.nurmuhammad.com/?p=4395' },
+  { ar: 'ق', url: 'https://www.nurmuhammad.com/?p=4408' },
+];
+export const HUROOF_DUA_URL = 'https://www.nurmuhammad.com/?p=4516';
+
+const MARKS = /[ً-ٰٟۖ-ۭ]/g;
+/** The openings a letter takes part in, and the sūras they open. */
+export function openersWith(letter: string): { openers: Opener[]; surahs: number[] } {
+  const openers = OPENERS.filter(o => o.ar.replace(MARKS, '').includes(letter));
+  return { openers, surahs: [...new Set(openers.flatMap(o => o.surahs))].sort((a, b) => a - b) };
+}
