@@ -1,6 +1,6 @@
 // The manual inside the app, in Swedish and English. Update it with EVERY release (see AGENTS.md):
 // set MANUAL_VERSION to the new version in package.json – the tests fail otherwise.
-export const MANUAL_VERSION = '0.5.19';
+export const MANUAL_VERSION = '0.5.20';
 
 export type ManualSection = { title: string; items: string[] };
 
@@ -110,6 +110,20 @@ export const MANUAL: Record<'sv' | 'en', ManualSection[]> = {
       'Uppdatering: när en ny version finns lyser kugghjulet och kortet "Ny version" visas på Idag. Tryck på kortet (eller "Ladda ner och installera" under Inställningar › Uppdateringar): den nya versionen laddas ner med en mätare och Androids installationsruta öppnas. Tryck Uppdatera där – det sista trycket kräver Android. Första gången frågar Android om Alif får installera appar; tillåt det en gång. Allt ditt finns kvar, och Alif startar igen av sig själv efteråt; stoppar Android det kommer en avisering "Alif är uppdaterad" att trycka på. Ett kort på Idag bekräftar den nya versionen. Den automatiska kollen kan stängas av under Inställningar › Uppdateringar.',
       'Under Inställningar › Uppdateringar visas din version och när Alif senast kontrollerade. Finns en ny version visas den med Stabil eller Förhandsversion, storlek, datum och "Nytt i versionen". Innan installationen kontrollerar Alif filen: att den stämmer med den publicerade kontrollsumman (SHA-256), att det är Alif, att den är nyare och att den är signerad med samma nyckel. Går något fel står det vad, med en knapp till nedladdningssidan. Måste Android först tillåta installation från Alif öppnas den inställningen direkt. Sökningen visar din IP-adress för uppdateringsservern.',
       'Säkerhetskopia: spara allt (utom API-nyckeln) i en fil och läs in den igen, till exempel på en ny telefon.',
+    ] },
+    { title: 'Källor', items: [
+      'Koranens arabiska text: Tanzil (uthmanisk text); tajwīd-färgerna från AlQuran Clouds tajwīd-text. Svensk översättning: Mohammed Knut Bernström, Koranens budskap. Engelsk översättning: Saheeh International. Hämtas via AlQuran Cloud (alquran.cloud).',
+      'Ord för ord: Quran.com. Recitation: ljudfilerna från islamic.network, med recitatören du valt.',
+      'Juz och sajda: indelningen och de 15 sajda-ställena följer Madīna-muṣḥafen. Att 22:77 inte räknas som sajda följer Ḥanafī-skolan.',
+      'Bönetider: Aladhan (aladhan.com), metoden Muslim World League (Fajr 18°, ʿIshāʾ 17°), ʿaṣr enligt Ḥanafī eller standard (Shāfiʿī, Mālikī, Ḥanbalī) som du valt. Utan nät räknar telefonen med samma metod. Jämförd med islam.se för Stockholm.',
+      'Hijri-datum: Umm al-Qurā-kalendern via Aladhan; utan nät den aritmetiska (tabellariska) kalendern. Ramadan år för år räknas med samma kalender. Särskilda dagar och de fyra heliga månaderna följer den vedertagna islamiska kalendern; den faktiska starten följer månskådning och kan skilja en dag.',
+      'Qibla: riktningen mot Kaʿba (21,4225° N, 39,8262° Ö) räknas ut på telefonen från din plats.',
+      'Daily Awrad och Ihdāʾ: häftet Daily Awrad (Practice) of Naqshbandi Tariqa, nurmuhammad.com.',
+      'Ḥurūf: artiklarna Secrets of Muqattaat in Hadiths of Prophet (s) och Letters and Numbers på nurmuhammad.com, sammanfattade med egna ord. Artiklarna hänvisar i sin tur till bl.a. al-Yāfiʿī, Ibn al-ʿArabī, at-Tirmidhī och Manbaʿ uṣūl al-ḥikma.',
+      'Lär dig läsa: boken Iqraʾa! av Samir Muric (bokstävernas ordning och bilder).',
+      'Moskéer: OpenStreetMap, Wikidata och islam.se.',
+      'Adhan: inspelningar med de namngivna muezzinerna (Makkah, al-ʿAfāsī, ʿAbd al-Bāsiṭ, al-Minshāwī, al-Qaṭāmī).',
+      'Bilder och bokinnehåll ingår för privat bruk. Lokala råd från din shaykh eller moské går före det appen visar.',
     ] },
     { title: 'Integritet', items: [
       'Plats och mikrofon är av från början.',
@@ -224,6 +238,20 @@ export const MANUAL: Record<'sv' | 'en', ManualSection[]> = {
       'Update: when a new version is out the gear glows and the card "New version" is shown on Today. Tap the card (or "Download and install" under Settings › Updates): the new version is downloaded with a progress bar and Android’s installer opens. Tap Update there – Android requires that last tap. The first time Android asks whether Alif may install apps; allow it once. Everything of yours stays, and Alif starts again by itself afterwards; if Android stops that, a notification "Alif is updated" comes to tap. A card on Today confirms the new version. The automatic check can be turned off under Settings › Updates.',
       'Under Settings › Updates your version is shown and when Alif last checked. When there is a new version it is shown with Stable or Pre-release, size, date and "What’s new". Before installing, Alif checks the file: that it matches the published checksum (SHA-256), that it is Alif, that it is newer and that it is signed with the same key. If something goes wrong it says what, with a button to the download page. If Android first must allow installs from Alif, that setting opens straight away. Looking shows your IP address to the update server.',
       'Backup: save everything (except the API key) in a file and restore it, for example on a new phone.',
+    ] },
+    { title: 'Sources', items: [
+      'Arabic text of the Qur’an: Tanzil (Uthmani text); the tajwīd colours from AlQuran Cloud’s tajwīd text. Swedish translation: Mohammed Knut Bernström, Koranens budskap. English translation: Saheeh International. Fetched via AlQuran Cloud (alquran.cloud).',
+      'Word by word: Quran.com. Recitation: the audio from islamic.network, with the reciter you chose.',
+      'Juz and sajda: the division and the 15 places of prostration follow the Madīna muṣḥaf. That 22:77 is not counted as a sajda follows the Ḥanafī school.',
+      'Prayer times: Aladhan (aladhan.com), the Muslim World League method (Fajr 18°, ʿIshāʾ 17°), ʿaṣr by Ḥanafī or standard (Shāfiʿī, Mālikī, Ḥanbalī) as you chose. Offline, the phone calculates with the same method. Compared with islam.se for Stockholm.',
+      'Hijri dates: the Umm al-Qurā calendar via Aladhan; offline, the arithmetic (tabular) calendar. Ramadan year by year uses the same calendar. Special days and the four sacred months follow the established Islamic calendar; the actual start follows the moon sighting and may differ by a day.',
+      'Qibla: the direction to the Kaʿba (21.4225° N, 39.8262° E) is calculated on the phone from your location.',
+      'Daily Awrad and Ihdāʾ: the booklet Daily Awrad (Practice) of Naqshbandi Tariqa, nurmuhammad.com.',
+      'Ḥurūf: the articles Secrets of Muqattaat in Hadiths of Prophet (s) and Letters and Numbers on nurmuhammad.com, summarised in our own words. The articles in turn refer to al-Yāfiʿī, Ibn al-ʿArabī, at-Tirmidhī and Manbaʿ uṣūl al-ḥikma, among others.',
+      'Learn to read: the book Iqraʾa! by Samir Muric (the order of the letters and the pictures).',
+      'Mosques: OpenStreetMap, Wikidata and islam.se.',
+      'Adhan: recordings by the named muezzins (Makkah, al-ʿAfāsī, ʿAbd al-Bāsiṭ, al-Minshāwī, al-Qaṭāmī).',
+      'Pictures and book content are included for private use. Local advice from your shaykh or mosque comes before what the app shows.',
     ] },
     { title: 'Privacy', items: [
       'Location and microphone are off by default.',

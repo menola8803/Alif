@@ -2,6 +2,9 @@
 
 The app shows the section for a new version in the language chosen in Settings. Keep this file in step with CHANGELOG.md.
 
+## 0.5.20
+- **Sources in the manual:** a new section, Sources, shows where the Islamic information comes from – the Qur’an text and translations, recitation, prayer times, the Hijri calendar, qibla, Daily Awrad, Ḥurūf, Learn to read, mosques and adhan.
+
 ## 0.5.19
 - **About Alif:** now says "Developed by: Shakoor".
 

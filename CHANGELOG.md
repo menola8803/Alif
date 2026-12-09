@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.20
+- **Källor i manualen:** ett nytt avsnitt, Källor, visar varifrån den islamiska informationen kommer – Koranens text och översättningar, recitation, bönetider, hijri-kalendern, qibla, Daily Awrad, Ḥurūf, Lär dig läsa, moskéer och adhan.
+
 ## 0.5.19
 - **Om Alif:** står nu "Utvecklat av: Shakoor".
 
