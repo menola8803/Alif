@@ -37,7 +37,7 @@ export default function Dhikr({ go, onGear, glow, focused = true }: { go: (r: Ro
   const reset = () => setPrefs({ dhikrCounts: { ...dhikrCounts, [d.id]: 0 } });
   const R = 120, C = 2 * Math.PI * R, part = Math.min(1, count / target);
   const sticky = useStickyTitle();
-  const sref = useRef<ScrollView>(null);
+  const sref = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
   return (
     <View style={{ flex: 1 }}>

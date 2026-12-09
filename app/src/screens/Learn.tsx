@@ -58,7 +58,7 @@ export default function Learn({ go, onGear, glow }: { go: (r: Route) => void; on
   const { width } = useWindowDimensions();
   const [bookErr, setBookErr] = useState(false);
   const sticky = useStickyTitle();
-  const sref = useRef<ScrollView>(null);
+  const sref = useRef<React.ComponentRef<typeof ScrollView>>(null);
   return (
     <View style={{ flex: 1 }}>
     <ScrollView ref={sref} onScroll={sticky.onScroll} scrollEventThrottle={sticky.scrollEventThrottle} contentContainerStyle={{ gap: 12, paddingBottom: TAB_SPACE }} showsVerticalScrollIndicator={false}>

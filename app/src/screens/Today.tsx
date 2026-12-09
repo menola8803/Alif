@@ -93,7 +93,7 @@ export default function Today({ go, onGear, glow, image }: { go: (r: Route) => v
   };
   const clock = Math.min(width - 32, 360);
   const sticky = useStickyTitle();
-  const sref = useRef<ScrollView>(null);
+  const sref = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
   return (
     // With a picture the page reaches the screen's edges, so the picture can go from edge to edge and up to the top.
