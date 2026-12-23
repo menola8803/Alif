@@ -2,6 +2,10 @@
 
 The app shows the section for a new version in the language chosen in Settings. Keep this file in step with CHANGELOG.md.
 
+## 0.5.22
+- **Zoom the Qur’an text:** pinch with two fingers in a sūra or juzʾ to make the text bigger or smaller (70–250 %). Pinch back or tap the percentage for the normal size; the size is kept.
+- **Today:** the card "Alif is updated to …" is no longer shown. The "New version" card stays when an update is out.
+
 ## 0.5.21
 - **More Ḥurūf:** two new parts on the Ḥurūf page. The letters one by one: sixteen letters (Alif–Sīn and Qāf) with abjad value, place in the alphabet, the name of Allah they are a key to, the openings they are in and the article from nurmuhammad.com. Duʿā for understanding ḥurūf (Shaykh ʿAbd al-Qādir al-Jīlānī).
 - **Sources:** the manual’s sources section names the letter articles and the duʿā.

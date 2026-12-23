@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.22
+- **Zooma Koranens text:** nyp med två fingrar i en sura eller juzʾ för att göra texten större eller mindre (70–250 %). Nyp tillbaka eller tryck på procentrutan för normal storlek; storleken sparas.
+- **Idag:** kortet "Alif är uppdaterad till …" visas inte längre. Kortet "Ny version" finns kvar när en uppdatering finns.
+
 ## 0.5.21
 - **Mer Ḥurūf:** två nya delar på Ḥurūf-sidan. Bokstäverna en och en: sexton bokstäver (Alif–Sīn och Qāf) med abjad-värde, plats i alfabetet, Guds namn de är nyckel till, öppningarna de finns i och artikeln från nurmuhammad.com. Duʿā för att förstå ḥurūf (Shaykh ʿAbd al-Qādir al-Jīlānī).
 - **Källor:** manualens källavsnitt nämner bokstavsartiklarna och duʿān.

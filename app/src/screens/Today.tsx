@@ -74,8 +74,8 @@ export default function Today({ go, onGear, glow, image }: { go: (r: Route) => v
   // A new version found (App looks at most once a day) → a card; after an update → a card saying so, once.
   const cur = Constants.expoConfig?.version ?? '0.0.0';
   const { ready, updateTag, lastRunVersion } = app;
-  useEffect(() => { if (ready && !lastRunVersion) setPrefs({ lastRunVersion: cur }); }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
-  const showUpdated = !!lastRunVersion && lastRunVersion !== cur;
+  // The version that ran last is remembered quietly; Today shows no card for it (only "New version" when there is one).
+  useEffect(() => { if (ready && lastRunVersion !== cur) setPrefs({ lastRunVersion: cur }); }, [ready]); // eslint-disable-line react-hooks/exhaustive-deps
   const ram = currentOrNext(ramadans(now.getFullYear(), now.getFullYear() + 1, hijriOffset), now);
   const q = qibla(place.lat, place.lng);
   // The month's practices (Rajab …): a card while the month goes on, and from two days before it begins.
@@ -191,10 +191,6 @@ export default function Today({ go, onGear, glow, image }: { go: (r: Route) => v
       {updateTag && isNewer(updateTag, cur) ? (
         <Tile gold title={t.updateCard.replace('{v}', updateTag.replace(/^v/, ''))} sub={t.updateCardSub}
           onPress={() => go({ name: 'update', auto: true })} right={<Text style={{ fontSize: 22, color: theme.primary }}>↓</Text>} />
-      ) : null}
-      {showUpdated ? (
-        <Tile title={t.updatedCard.replace('{v}', cur)} sub={t.updatedCardSub}
-          onPress={() => setPrefs({ lastRunVersion: cur })} right={<Text style={{ fontSize: 20, color: theme.accent }}>✓</Text>} />
       ) : null}
       <View style={{ flexDirection: 'row', gap: 10 }}>
         <Tile half title={t.qibla} sub={`${Math.round(q)}° ${compassPoint(q, lang)}`} onPress={() => go({ name: 'qibla' })} />

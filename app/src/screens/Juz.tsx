@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { ActivityIndicator, FlatList, View } from 'react-native';
 import { useFastScroll } from '../fastScroll';
+import { usePinchZoom, ZoomCtx } from '../pinchZoom';
 import { useApp } from '../store';
 import { useQuran } from '../library';
 import { useRecitation } from '../recitation';
@@ -36,6 +37,7 @@ export default function JuzScreen({ n, onBack, go }: { n: number; onBack: () => 
   const list = useRef<FlatList<Item>>(null);
   // The scroll bar's bubble shows sūra:verse at that place
   const fast = useFastScroll(list, items?.length ?? 0, i => { const x = items?.[i]; return !x ? '' : x.k === 'ayah' ? `${x.surah}:${x.a.n}` : `${x.surah}:1`; });
+  const pinch = usePinchZoom();
   const setPrefsRef = useRef(setPrefs); setPrefsRef.current = setPrefs;
   const onViewable = useRef(({ viewableItems }: { viewableItems: { item: Item }[] }) => {
     const first = viewableItems.find(v => v.item.k === 'ayah')?.item;
@@ -55,9 +57,11 @@ export default function JuzScreen({ n, onBack, go }: { n: number; onBack: () => 
           {lib.status === 'error' ? <><Body>{t.libError}</Body><Btn title={t.libDownload} onPress={lib.ensure} /></> : <><ActivityIndicator color={theme.primary} /><Text style={{ color: theme.muted }}>{t.loading}</Text></>}
         </Card>
       ) : (
-        <View style={{ flex: 1 }}>
+        <ZoomCtx.Provider value={pinch.zoom}>
+        <View style={{ flex: 1 }} {...pinch.handlers}>
         <FlatList
           ref={list}
+          scrollEnabled={!pinch.pinching}
           {...fast.listProps}
           data={items}
           keyExtractor={x => (x.k === 'head' ? `h${x.surah}` : `${x.surah}:${x.a.n}`)}
@@ -66,7 +70,7 @@ export default function JuzScreen({ n, onBack, go }: { n: number; onBack: () => 
           viewabilityConfig={{ itemVisiblePercentThreshold: 60 }}
           onScrollToIndexFailed={i => setTimeout(() => list.current?.scrollToIndex({ index: i.index, animated: true }), 400)}
           contentContainerStyle={{ paddingBottom: 12 }}
-          extraData={playing}
+          extraData={`${playing}:${pinch.zoom}`}
           renderItem={({ item: x }) => x.k === 'head' ? (
             <View style={{ alignItems: 'center', paddingTop: 18, paddingBottom: 6, gap: 2 }}>
               <Text style={{ fontSize: 13, fontWeight: '700', color: theme.muted }} onPress={() => go({ name: 'surah', n: x.surah })}>{`${x.surah}. ${SURAHS[x.surah - 1].name} ›`}</Text>
@@ -81,7 +85,9 @@ export default function JuzScreen({ n, onBack, go }: { n: number; onBack: () => 
           )}
         />
         {fast.bar}
+        {pinch.badge}
         </View>
+        </ZoomCtx.Provider>
       )}
     </Screen>
   );

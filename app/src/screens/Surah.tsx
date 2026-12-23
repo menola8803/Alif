@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, Text as RNText, View } from 'react-native';
 import { useFastScroll } from '../fastScroll';
+import { usePinchZoom, useZoom, ZoomCtx } from '../pinchZoom';
 import * as Clipboard from 'expo-clipboard';
 import { useApp } from '../store';
 import { Ayah, SURAHS, SurahText, fetchSurah, pickEdition } from '../core/quran';
@@ -25,6 +26,7 @@ const BASMALA = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّ
 /** The verse text, in tajwīd colours when that is on and the marked text is in the app. */
 function VerseText({ a, surah }: { a: Ayah; surah: number }) {
   const { theme, arabicSize, tajweed } = useApp();
+  const fs = Math.round(arabicSize * useZoom());
   const ink = theme.dark ? 0 : 1;
   const marked = tajweed ? tajweedText(surah, a.n) : null;
   const pieces = useMemo(() => {
@@ -34,10 +36,10 @@ function VerseText({ a, surah }: { a: Ayah; surah: number }) {
   }, [marked, a.n, surah]);
   // The sign of prostration ۩ is always drawn by the app, in gold, before the verse number.
   const sajda = isSajda(surah, a.n);
-  const end = <Arabic size={18} color={theme.primary}>{`${sajda ? ` ${SAJDA_SIGN}` : ''} ۝${arabicDigits(a.n)}`}</Arabic>;
-  if (!pieces) return <Arabic>{withoutSajdaSign(a.arabic)}{end}</Arabic>;
+  const end = <Arabic size={Math.round(fs * 0.6)} color={theme.primary}>{`${sajda ? ` ${SAJDA_SIGN}` : ''} ۝${arabicDigits(a.n)}`}</Arabic>;
+  if (!pieces) return <Arabic size={fs}>{withoutSajdaSign(a.arabic)}{end}</Arabic>;
   return (
-    <Arabic>
+    <Arabic size={fs}>
       {pieces.map((p, i) => <RNText key={i} style={p.rule ? { color: TAJWEED_COLORS[p.rule][ink] } : null}>{p.text}</RNText>)}
       {end}
     </Arabic>
@@ -47,13 +49,14 @@ function VerseText({ a, surah }: { a: Ayah; surah: number }) {
 /** Word by word: Arabic, transliteration and the English meaning of each word, right to left. */
 function Words({ words }: { words: Word[] }) {
   const { theme } = useApp();
+  const z = useZoom();
   return (
     <View style={{ flexDirection: 'row-reverse', flexWrap: 'wrap', gap: 6 }}>
       {words.map((w, i) => (
-        <View key={i} style={{ alignItems: 'center', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, backgroundColor: theme.chip, maxWidth: 150 }}>
-          <RNText style={{ fontFamily: theme.fonts.arabic, fontSize: 22, lineHeight: 40, color: theme.arabicInk }}>{w.ar}</RNText>
-          <RNText style={{ fontSize: 11.5, color: theme.accent, textAlign: 'center' }}>{w.tr}</RNText>
-          <RNText style={{ fontSize: 11.5, color: theme.ink, textAlign: 'center' }}>{w.en}</RNText>
+        <View key={i} style={{ alignItems: 'center', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, backgroundColor: theme.chip, maxWidth: 150 * z }}>
+          <RNText style={{ fontFamily: theme.fonts.arabic, fontSize: 22 * z, lineHeight: 40 * z, color: theme.arabicInk }}>{w.ar}</RNText>
+          <RNText style={{ fontSize: 11.5 * z, color: theme.accent, textAlign: 'center' }}>{w.tr}</RNText>
+          <RNText style={{ fontSize: 11.5 * z, color: theme.ink, textAlign: 'center' }}>{w.en}</RNText>
         </View>
       ))}
     </View>
@@ -85,6 +88,7 @@ export function Verse({ a, surah, current, words, onPlay }: { a: Ayah; surah: nu
   const [err, setErr] = useState('');
   const translit = transliterate(withoutSajdaSign(a.arabic), { scheme, mode });
   const hidden = hifz && !shown;
+  const zoom = useZoom();
   const juz = juzStartingAt(surah, a.n);
   const sajda = isSajda(surah, a.n);
 
@@ -122,8 +126,8 @@ export function Verse({ a, surah, current, words, onPlay }: { a: Ayah; surah: nu
         </View>
       ) : null}
       {!hidden && words ? <Words words={words} /> : null}
-      {!hidden && showTranslit ? <Text selectable style={{ fontSize: 15.5, lineHeight: 23, color: theme.accent, fontWeight: '500' }}>{translit}</Text> : null}
-      {!hidden && showTranslation && a.translation ? <Body>{a.translation}</Body> : null}
+      {!hidden && showTranslit ? <Text selectable style={{ fontSize: 15.5 * zoom, lineHeight: 23 * zoom, color: theme.accent, fontWeight: '500' }}>{translit}</Text> : null}
+      {!hidden && showTranslation && a.translation ? <Body style={{ fontSize: 15 * zoom, lineHeight: 22 * zoom }}>{a.translation}</Body> : null}
       <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
         <SmallBtn title={`▶ ${a.n}`} onPress={onPlay} />
         <SmallBtn title={open ? '–' : '…'} onPress={() => setOpen(o => !o)} />
@@ -202,6 +206,7 @@ export default function Surah({ n, ayah, onBack, go }: { n: number; ayah?: numbe
   const [cached, setCached] = useState(false);
   const list = useRef<FlatList<Ayah>>(null);
   const fast = useFastScroll(list, data?.ayahs.length ?? 0, i => `${data?.ayahs[i]?.n ?? i + 1}`);
+  const pinch = usePinchZoom();
   // Remembers where you are, for "Continue reading".
   const setPrefsRef = useRef(setPrefs); setPrefsRef.current = setPrefs;
   const onViewable = useRef(({ viewableItems }: { viewableItems: { item: Ayah }[] }) => {
@@ -242,9 +247,11 @@ export default function Surah({ n, ayah, onBack, go }: { n: number; ayah?: numbe
       {!data && !err ? <Card style={{ alignItems: 'center', paddingVertical: 28 }}><ActivityIndicator color={theme.primary} /><Text style={{ color: theme.muted }}>{t.loading}</Text></Card> : null}
       {err ? <Card><Body>{err}</Body><Btn title={t.retry} onPress={load} /></Card> : null}
       {data ? (
-        <View style={{ flex: 1 }}>
+        <ZoomCtx.Provider value={pinch.zoom}>
+        <View style={{ flex: 1 }} {...pinch.handlers}>
         <FlatList
           ref={list}
+          scrollEnabled={!pinch.pinching}
           {...fast.listProps}
           data={data.ayahs}
           keyExtractor={a => String(a.n)}
@@ -277,11 +284,13 @@ export default function Surah({ n, ayah, onBack, go }: { n: number; ayah?: numbe
             </View>
           }
           contentContainerStyle={{ paddingBottom: 12 }}
-          extraData={`${playing}:${words ? 1 : 0}:${tajweed}:${hifz}`}
+          extraData={`${playing}:${words ? 1 : 0}:${tajweed}:${hifz}:${pinch.zoom}`}
           renderItem={({ item }) => <Verse a={item} surah={n} current={playing === item.n} words={wbw ? words?.[item.n] : undefined} onPlay={() => rec.play(n, item.n)} />}
         />
         {fast.bar}
+        {pinch.badge}
         </View>
+        </ZoomCtx.Provider>
       ) : null}
       {data ? <Player n={n} /> : null}
     </Screen>
