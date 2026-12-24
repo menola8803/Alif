@@ -10,7 +10,6 @@ export const MANUAL: Record<'sv' | 'en', ManualSection[]> = {
       'Fem flikar längst ner: Idag, Koranen, Översätt, Lär dig och Dhikr. Menyn svävar över sidan och är lite genomskinlig, så långa sidor syns svagt bakom den.',
       'Kugghjulet uppe till höger öppnar Inställningar. När en ny version finns lyser en guldring runt kugghjulet.',
       'Tillbaka-knappen på telefonen går tillbaka ett steg, och från en annan flik till Idag.',
-      'Zooma texten i Koranen: nyp med två fingrar i en sura eller juzʾ för att göra arabiskan, translitterationen, översättningen och ord för ord större eller mindre (70–250 %). Ett sätt att se bättre: zoomen ligger kvar – i alla suror och juzʾ och när du startar appen igen – tills du nyper tillbaka till originalstorleken. Nära 100 % hoppar texten dit av sig själv, och medan du nyper visar en ruta överst procenten (✓ vid 100 %). Grundstorleken väljs under Inställningar (Storlek på arabisk text).',
       'Fast rubrikrad: när du rullar ner på Idag, Lär dig eller Dhikr ligger rubriken och kugghjulet kvar överst på ett mörkt, halvgenomskinligt band. Tryck på rubriken för att komma tillbaka upp.',
     ] },
     { title: 'Idag', items: [
@@ -61,6 +60,7 @@ export const MANUAL: Record<'sv' | 'en', ManualSection[]> = {
       'Skärmsläckaren och widgeten visar tiderna Alif sparat när appen senast öppnades (sju dagar framåt). Står det "Öppna Alif en gång" – öppna Alif, så fylls tiderna i.',
     ] },
     { title: 'Koranen', items: [
+      'Zooma texten i Koranen: slå på Inställningar › Zooma Koranen med två fingrar (av från början). Nyp sedan med två fingrar i en sura eller juzʾ för att göra arabiskan, translitterationen, översättningen och ord för ord större eller mindre (70–250 %). Ett sätt att se bättre: zoomen ligger kvar – i alla suror och juzʾ och när du startar appen igen – tills du nyper tillbaka till originalstorleken. Nära 100 % hoppar texten dit av sig själv, och medan du nyper visar en ruta överst procenten (✓ vid 100 %). Grundstorleken väljs under Inställningar (Storlek på arabisk text).',
       'Alla 114 suror med arabisk text, svensk (Bernström) och engelsk (Saheeh International) översättning finns i appen från början och fungerar utan nät. Translitterationen räknas ut på telefonen enligt tajwīd.',
       'Hela Koranen finns på telefonen och kan läsas utan nät. Arabisk text: Tanzil (uthmanisk). Översättning: AlQuran Cloud. Bara medan Koranen hämtas första gången – eller om hämtningen misslyckades – visas ett kort om det på Koran-sidan, med knappen Hämta igen.',
       'Välj Suror eller Juz överst. Juz visar Koranens 30 delar med namn, var de börjar och slutar och hur många sajda de har; en juz läses i ett svep över surorna. I suran visar en guldlinje var en ny juz börjar.',
@@ -149,7 +149,6 @@ export const MANUAL: Record<'sv' | 'en', ManualSection[]> = {
       'Five tabs at the bottom: Today, Qur’an, Translate, Learn and Dhikr. The menu floats over the page and is slightly see-through, so long pages show faintly behind it.',
       'The gear in the top right corner opens Settings. When a new version is out, a gold ring glows around the gear.',
       'The phone’s back button goes back one step, and from another tab to Today.',
-      'Zoom the Qur’an text: pinch with two fingers in a sūra or juzʾ to make the Arabic, transliteration, translation and word by word bigger or smaller (70–250 %). A way to see better: the zoom stays – in every sūra and juzʾ and when you start the app again – until you pinch back to the original size. Close to 100 % the text jumps there by itself, and while you pinch a box at the top shows the percentage (✓ at 100 %). The base size is chosen under Settings (Size of Arabic text).',
       'Fixed title row: when you scroll down on Today, Learn or Dhikr, the title and the gear stay at the top on a dark, half-transparent band. Tap the title to go back up.',
     ] },
     { title: 'Today', items: [
@@ -200,6 +199,7 @@ export const MANUAL: Record<'sv' | 'en', ManualSection[]> = {
       'The screen saver and the widget show the times Alif saved when the app was last opened (seven days ahead). If it says "Open Alif once", open Alif and the times are filled in.',
     ] },
     { title: 'Qur’an', items: [
+      'Zoom the Qur’an text: turn on Settings › Zoom the Qurʾān with two fingers (off to begin with). Then pinch with two fingers in a sūra or juzʾ to make the Arabic, transliteration, translation and word by word bigger or smaller (70–250 %). A way to see better: the zoom stays – in every sūra and juzʾ and when you start the app again – until you pinch back to the original size. Close to 100 % the text jumps there by itself, and while you pinch a box at the top shows the percentage (✓ at 100 %). The base size is chosen under Settings (Size of Arabic text).',
       'All 114 sūras with the Arabic text and the Swedish (Bernström) and English (Saheeh International) translations are in the app from the start and work offline. The transliteration is worked out on the phone with the tajwīd rules.',
       'The whole Qurʾān is on the phone and can be read offline. Arabic text: Tanzil (Uthmani). Translation: AlQuran Cloud. Only while the Qurʾān is fetched the first time – or if that failed – a card about it is shown on the Qurʾān page, with the button Try again.',
       'Choose Surahs or Juz at the top. Juz shows the 30 parts of the Qur’an with their names, where they begin and end and how many sajdas they have; a juz is read straight through across the sūras. In a sūra a gold line shows where a new juz begins.',

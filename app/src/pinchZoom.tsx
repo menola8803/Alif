@@ -21,8 +21,8 @@ function spread(e: GestureResponderEvent) {
  * Built on the responder system (no extra native library): the list stops scrolling while two fingers are down.
  */
 export function usePinchZoom() {
-  const { theme, quranZoom, setPrefs } = useApp();
-  const [zoom, setZoom] = useState(quranZoom || 1);
+  const { theme, quranZoom, quranPinch, setPrefs } = useApp();
+  const [zoom, setZoom] = useState(quranPinch ? quranZoom || 1 : 1);
   const [pinching, setPinching] = useState(false);
   const z = useRef(zoom);
   const start = useRef({ d: 0, z: 1 });
@@ -59,5 +59,7 @@ export function usePinchZoom() {
     </View>
   ) : null;
 
+  // Turned off under Settings: no pinching, and the text keeps its normal size.
+  if (!quranPinch) return { zoom: 1, pinching: false, handlers: {}, badge: null };
   return { zoom, pinching, handlers, badge };
 }

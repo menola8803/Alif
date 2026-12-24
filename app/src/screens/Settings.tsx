@@ -24,7 +24,7 @@ import { uses12h } from '../reminder';
 import { RECITERS } from '../core/recite';
 
 export default function Settings({ go, onBack }: { go: (r: Route) => void; onBack: () => void }) {
-  const { t, theme, lang, scheme, mode, apiKey, editions, reminderOn, reminderHour, reminderMinute, engine, place, school, hijriAdjust, setPrefs, updateTag, history, reciter, micOn, widgetStyle, dhikrVolume } = useApp();
+  const { t, theme, lang, scheme, mode, apiKey, editions, reminderOn, reminderHour, reminderMinute, engine, place, school, hijriAdjust, setPrefs, updateTag, history, reciter, micOn, widgetStyle, dhikrVolume, quranPinch } = useApp();
   const version = Constants.expoConfig?.version ?? '0.0.0';
   const newer = !!updateTag && isNewer(updateTag, version);
   return (
@@ -46,6 +46,8 @@ export default function Settings({ go, onBack }: { go: (r: Route) => void; onBac
           <Row title={t.engines} sub={t.enginesSub} right={engineLabel(t, textEngine({ engine, apiKey }))} onPress={() => go({ name: 'ai' })} />
           <Row title={t.quranEdition} sub={t.quranEditionSub} right={pickEdition(lang, editions[lang])} onPress={() => go({ name: 'edition' })} />
           <Row title={t.recitation} sub={t.recitationSub} right={RECITERS.find(r => r.id === reciter)?.name.split(' ').slice(-1)[0] ?? ''} onPress={() => go({ name: 'recitation' })} />
+          <Toggle title={t.quranPinch} on={quranPinch} onChange={v => setPrefs(v ? { quranPinch: true } : { quranPinch: false, quranZoom: 1 })} />
+          <Text style={{ fontSize: 12.5, lineHeight: 18, color: theme.muted, paddingBottom: 6 }}>{t.quranPinchSub}</Text>
         </Card>
         <Card>
           <Row title={t.prayerTimes} sub={t.prayerTimesSub} right={`${place.name} · ${school === 'hanafi' ? 'Ḥanafī' : t.asrStandard}`} onPress={() => go({ name: 'prayer' })} />

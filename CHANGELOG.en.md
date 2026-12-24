@@ -3,7 +3,7 @@
 The app shows the section for a new version in the language chosen in Settings. Keep this file in step with CHANGELOG.md.
 
 ## 0.5.22
-- **Zoom the Qur’an text:** pinch with two fingers in a sūra or juzʾ to make the text bigger or smaller (70–250 %). The zoom stays, in every sūra and after a restart, until you pinch back to the original size – a way to see better.
+- **Zoom the Qur’an text:** turned on under Settings › Zoom the Qurʾān with two fingers. Pinch with two fingers in a sūra or juzʾ to make the text bigger or smaller (70–250 %). The zoom stays, in every sūra and after a restart, until you pinch back to the original size – a way to see better.
 - **Today:** the card "Alif is updated to …" is no longer shown. The "New version" card stays when an update is out.
 
 ## 0.5.21
