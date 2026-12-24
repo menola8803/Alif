@@ -17,7 +17,7 @@ type Item = { k: 'head'; surah: number } | { k: 'ayah'; surah: number; a: Ayah }
 
 /** One part (juz) of the Qur'an, read straight through: the sūras in it, with a heading where each sūra begins. */
 export default function JuzScreen({ n, onBack, go }: { n: number; onBack: () => void; go: (r: Route) => void }) {
-  const { t, theme, scheme, mode, showTranslit, setPrefs } = useApp();
+  const { t, theme, scheme, mode, showTranslit, setPrefs, arabicSize } = useApp();
   const lib = useQuran();
   const rec = useRecitation();
   const z = JUZ[n - 1];
@@ -74,10 +74,10 @@ export default function JuzScreen({ n, onBack, go }: { n: number; onBack: () => 
           renderItem={({ item: x }) => x.k === 'head' ? (
             <View style={{ alignItems: 'center', paddingTop: 18, paddingBottom: 6, gap: 2 }}>
               <Text style={{ fontSize: 13, fontWeight: '700', color: theme.muted }} onPress={() => go({ name: 'surah', n: x.surah })}>{`${x.surah}. ${SURAHS[x.surah - 1].name} ›`}</Text>
-              <Arabic size={30} center color={theme.primary}>{lib.surahName(x.surah) ?? ''}</Arabic>
+              <Arabic size={Math.round(30 * pinch.zoom)} center color={theme.primary}>{lib.surahName(x.surah) ?? ''}</Arabic>
               {x.surah !== 1 && x.surah !== 9 ? <>
-                <Arabic center>{BASMALA}</Arabic>
-                {showTranslit ? <Text style={{ color: theme.accent, fontSize: 15 }}>{transliterate(BASMALA, { scheme, mode })}</Text> : null}
+                <Arabic size={Math.round(arabicSize * pinch.zoom)} center>{BASMALA}</Arabic>
+                {showTranslit ? <Text style={{ color: theme.accent, fontSize: 15 * pinch.zoom }}>{transliterate(BASMALA, { scheme, mode })}</Text> : null}
               </> : null}
             </View>
           ) : (

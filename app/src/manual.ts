@@ -10,7 +10,7 @@ export const MANUAL: Record<'sv' | 'en', ManualSection[]> = {
       'Fem flikar längst ner: Idag, Koranen, Översätt, Lär dig och Dhikr. Menyn svävar över sidan och är lite genomskinlig, så långa sidor syns svagt bakom den.',
       'Kugghjulet uppe till höger öppnar Inställningar. När en ny version finns lyser en guldring runt kugghjulet.',
       'Tillbaka-knappen på telefonen går tillbaka ett steg, och från en annan flik till Idag.',
-      'Zooma texten i Koranen: nyp med två fingrar i en sura eller juzʾ för att göra arabiskan, translitterationen, översättningen och ord för ord större eller mindre (70–250 %). Nyp tillbaka – nära 100 % hoppar texten till rätt storlek – eller tryck på procentrutan överst. Storleken sparas till nästa gång. Grundstorleken väljs under Inställningar (Storlek på arabisk text).',
+      'Zooma texten i Koranen: nyp med två fingrar i en sura eller juzʾ för att göra arabiskan, translitterationen, översättningen och ord för ord större eller mindre (70–250 %). Ett sätt att se bättre: zoomen ligger kvar – i alla suror och juzʾ och när du startar appen igen – tills du nyper tillbaka till originalstorleken. Nära 100 % hoppar texten dit av sig själv, och medan du nyper visar en ruta överst procenten (✓ vid 100 %). Grundstorleken väljs under Inställningar (Storlek på arabisk text).',
       'Fast rubrikrad: när du rullar ner på Idag, Lär dig eller Dhikr ligger rubriken och kugghjulet kvar överst på ett mörkt, halvgenomskinligt band. Tryck på rubriken för att komma tillbaka upp.',
     ] },
     { title: 'Idag', items: [
@@ -149,7 +149,7 @@ export const MANUAL: Record<'sv' | 'en', ManualSection[]> = {
       'Five tabs at the bottom: Today, Qur’an, Translate, Learn and Dhikr. The menu floats over the page and is slightly see-through, so long pages show faintly behind it.',
       'The gear in the top right corner opens Settings. When a new version is out, a gold ring glows around the gear.',
       'The phone’s back button goes back one step, and from another tab to Today.',
-      'Zoom the Qur’an text: pinch with two fingers in a sūra or juzʾ to make the Arabic, transliteration, translation and word by word bigger or smaller (70–250 %). Pinch back – close to 100 % the text jumps to the right size – or tap the percentage at the top. The size is kept for next time. The base size is chosen under Settings (Size of Arabic text).',
+      'Zoom the Qur’an text: pinch with two fingers in a sūra or juzʾ to make the Arabic, transliteration, translation and word by word bigger or smaller (70–250 %). A way to see better: the zoom stays – in every sūra and juzʾ and when you start the app again – until you pinch back to the original size. Close to 100 % the text jumps there by itself, and while you pinch a box at the top shows the percentage (✓ at 100 %). The base size is chosen under Settings (Size of Arabic text).',
       'Fixed title row: when you scroll down on Today, Learn or Dhikr, the title and the gear stay at the top on a dark, half-transparent band. Tap the title to go back up.',
     ] },
     { title: 'Today', items: [

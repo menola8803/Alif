@@ -189,7 +189,7 @@ function Player({ n }: { n: number }) {
 export default function Surah({ n, ayah, onBack, go }: { n: number; ayah?: number; onBack: () => void; go: (r: Route) => void }) {
   const app = useApp();
   const lib = useQuran();
-  const { t, theme, lang, editions, scheme, mode, showTranslit, showTranslation, setPrefs, tajweed, wbw, hifz, hifzRepeat } = app;
+  const { t, theme, lang, editions, scheme, mode, showTranslit, showTranslation, setPrefs, tajweed, wbw, hifz, hifzRepeat, arabicSize } = app;
   const info = SURAHS[n - 1];
   const rec = useRecitation();
   const playing = rec.now && rec.now.surah === n ? rec.now.ayah : 0;
@@ -274,11 +274,11 @@ export default function Surah({ n, ayah, onBack, go }: { n: number; ayah?: numbe
                 {wbw ? <Text style={{ fontSize: 12, color: wbwErr ? theme.danger : theme.muted }}>{wbwErr || (words ? t.wbwNote : t.loading)}</Text> : null}
                 {tajweed && hasTajweed() ? <TajweedLegend /> : null}
               </Card>
-              {data.arabicName ? <Arabic size={34} center color={theme.primary}>{data.arabicName}</Arabic> : null}
+              {data.arabicName ? <Arabic size={Math.round(34 * pinch.zoom)} center color={theme.primary}>{data.arabicName}</Arabic> : null}
               {data.bismillah ? (
                 <View style={{ alignItems: 'center' }}>
-                  <Arabic center>{BASMALA}</Arabic>
-                  {showTranslit ? <Text style={{ color: theme.accent, fontSize: 15 }}>{transliterate(BASMALA, { scheme, mode })}</Text> : null}
+                  <Arabic size={Math.round(arabicSize * pinch.zoom)} center>{BASMALA}</Arabic>
+                  {showTranslit ? <Text style={{ color: theme.accent, fontSize: 15 * pinch.zoom }}>{transliterate(BASMALA, { scheme, mode })}</Text> : null}
                 </View>
               ) : null}
             </View>

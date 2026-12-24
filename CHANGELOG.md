@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.5.22
-- **Zooma Koranens text:** nyp med två fingrar i en sura eller juzʾ för att göra texten större eller mindre (70–250 %). Nyp tillbaka eller tryck på procentrutan för normal storlek; storleken sparas.
+- **Zooma Koranens text:** nyp med två fingrar i en sura eller juzʾ för att göra texten större eller mindre (70–250 %). Zoomen ligger kvar, i alla suror och efter omstart, tills du nyper tillbaka till originalstorleken – ett sätt att se bättre.
 - **Idag:** kortet "Alif är uppdaterad till …" visas inte längre. Kortet "Ny version" finns kvar när en uppdatering finns.
 
 ## 0.5.21

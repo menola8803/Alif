@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useRef, useState } from 'react';
-import { GestureResponderEvent, Pressable, Text, View } from 'react-native';
+import { GestureResponderEvent, Text, View } from 'react-native';
 import { useApp } from './store';
 
 /** The Qur'an text's zoom (1 = the size set under Settings). Verses read it from here. */
@@ -15,12 +15,13 @@ function spread(e: GestureResponderEvent) {
 }
 
 /**
- * Pinch with two fingers to make the Qur'an text bigger or smaller (70–250 %). Close to 100 % it snaps back to the
- * right size; the badge (shown while zoomed) takes it back to 100 % with one tap. The zoom is kept for next time.
+ * Pinch with two fingers to make the Qur'an text bigger or smaller (70–250 %) – a way to see better. The zoom stays,
+ * in every sūra and juzʾ and after a restart, until the person pinches back to the original size (close to 100 % it
+ * snaps there). Nothing else resets it: the percentage only shows while pinching.
  * Built on the responder system (no extra native library): the list stops scrolling while two fingers are down.
  */
 export function usePinchZoom() {
-  const { t, theme, quranZoom, setPrefs } = useApp();
+  const { theme, quranZoom, setPrefs } = useApp();
   const [zoom, setZoom] = useState(quranZoom || 1);
   const [pinching, setPinching] = useState(false);
   const z = useRef(zoom);
@@ -33,7 +34,6 @@ export function usePinchZoom() {
     setPinching(false);
     setPrefs({ quranZoom: v });
   };
-  const reset = () => { set(1); setPrefs({ quranZoom: 1 }); };
 
   const handlers = {
     onStartShouldSetResponderCapture: two,
@@ -51,13 +51,11 @@ export function usePinchZoom() {
   };
 
   const pct = `${Math.round(zoom * 100)} %`;
-  const badge = pinching || zoom !== 1 ? (
-    <View pointerEvents="box-none" style={{ position: 'absolute', top: 8, left: 0, right: 0, alignItems: 'center' }}>
-      <Pressable accessibilityRole="button" accessibilityLabel={`${pct} · ${t.zoomReset}`} onPress={reset} disabled={pinching} hitSlop={8}
-        style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, height: 30, borderRadius: 15, backgroundColor: theme.card, borderWidth: 1, borderColor: theme.primary }}>
-        <Text style={{ fontSize: 13, fontWeight: '700', color: theme.primary }}>{pct}</Text>
-        {!pinching ? <Text style={{ fontSize: 12, color: theme.muted }}>{`↺ ${t.zoomReset}`}</Text> : null}
-      </Pressable>
+  const badge = pinching ? (
+    <View pointerEvents="none" style={{ position: 'absolute', top: 8, left: 0, right: 0, alignItems: 'center' }}>
+      <View style={{ paddingHorizontal: 14, height: 30, borderRadius: 15, justifyContent: 'center', backgroundColor: theme.card, borderWidth: 1, borderColor: theme.primary }}>
+        <Text style={{ fontSize: 13, fontWeight: '700', color: theme.primary }}>{zoom === 1 ? `${pct} ✓` : pct}</Text>
+      </View>
     </View>
   ) : null;
 
