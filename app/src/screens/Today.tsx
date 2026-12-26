@@ -185,7 +185,7 @@ export default function Today({ go, onGear, glow, image }: { go: (r: Route) => v
         right={<Arabic size={18} selectable={false} style={{ lineHeight: 32 }}>أَوْرَاد</Arabic>} />
       {pm ? (
         <Tile gold={pm.days > 0} title={pm.days === 0 ? `${pmName} ${pm.y}` : pm.days === 1 ? t.monthCardStarts.replace('{m}', pmName) : t.monthCardIn.replace('{m}', pmName).replace('{n}', String(pm.days))}
-          sub={pm.days === 0 ? t.monthCardDay.replace('{d}', String(h.d)).replace('{m}', pmName).replace('{done}', String(pmDone)).replace('{n}', String(pm.p.daily.length)) : t.monthCardSub}
+          sub={pm.days === 0 && pm.p.daily.length ? t.monthCardDay.replace('{d}', String(h.d)).replace('{m}', pmName).replace('{done}', String(pmDone)).replace('{n}', String(pm.p.daily.length)) : t.monthCardSub}
           onPress={() => go({ name: 'month' })} right={<Arabic size={18} selectable={false} style={{ lineHeight: 32 }}>{MONTHS[pm.p.m - 1].ar}</Arabic>} />
       ) : null}
       {updateTag && isNewer(updateTag, cur) ? (

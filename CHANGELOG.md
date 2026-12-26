@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.5.24
+- **Månadens övningar – alla tolv månader:** bläddra med ‹ › för att se vad som reciteras varje hijri-månad: Muḥarram, Ṣafar, Rabīʿ al-Awwal, Rajab, Shaʿbān, Ramaḍān, Shawwāl, Dhū al-Qaʿda och Dhū al-Ḥijja, med dagliga räknare, särskilda dagar med datum, fasta och källor. Månader utan egna övningar säger det. Kortet på Idag visas för varje månad med övningar.
 - **Daily Awrad – enklare att räkna 1500:** Dhikr av Namnet Allāh (med tungan och i hjärtat) räknar 100 per tryck – ett tryck 100, två 200 … upp till 1500 (eller 2500/5000).
 - **Ingen skärmsläckare mitt i läsningen:** skärmen hålls tänd i flikarna Koranen och Lär dig (och sidorna därifrån), i Daily Awrad och i månadens övningar (Rajab m.fl.), så varken Alifs eller telefonens skärmsläckare startar medan du läser. Brytare under Inställningar › Widget och skärmsläckare › Håll skärmen tänd när du läser (på från början).
 
