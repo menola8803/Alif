@@ -3,7 +3,7 @@
 The app shows the section for a new version in the language chosen in Settings. Keep this file in step with CHANGELOG.md.
 
 ## 0.5.23
-- **The screen saver can be turned off:** a new switch under Settings › Widget and screen saver › Use Alif as screen saver. Off to begin with – then Alif does not start as a screen saver while the phone charges and is not in the phone’s list. The night clock works as before.
+- **The screen saver can be turned off:** a new switch under Settings › Widget and screen saver › Use Alif as screen saver. Off to begin with – then Alif does not start as a screen saver while the phone charges and is not in the phone’s list. Even when on, it never starts while you read in Alif. The widget and the night clock work as before.
 
 ## 0.5.22
 - **Zoom the Qur’an text:** turned on under Settings › Zoom the Qurʾān with two fingers. Pinch with two fingers in a sūra or juzʾ to make the text bigger or smaller (70–250 %). The zoom stays, in every sūra and after a restart, until you pinch back to the original size – a way to see better.

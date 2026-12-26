@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.5.23
-- **Skärmsläckaren går att stänga av:** ny brytare under Inställningar › Widget och skärmsläckare › Använd Alif som skärmsläckare. Av från början – då startar Alif inte som skärmsläckare när telefonen laddar och syns inte i telefonens lista. Nattklockan fungerar som förut.
+- **Skärmsläckaren går att stänga av:** ny brytare under Inställningar › Widget och skärmsläckare › Använd Alif som skärmsläckare. Av från början – då startar Alif inte som skärmsläckare när telefonen laddar och syns inte i telefonens lista. Även påslagen startar den aldrig medan du läser i Alif. Widgeten och nattklockan fungerar som förut.
 
 ## 0.5.22
 - **Zooma Koranens text:** slås på under Inställningar › Zooma Koranen med två fingrar. Nyp med två fingrar i en sura eller juzʾ för att göra texten större eller mindre (70–250 %). Zoomen ligger kvar, i alla suror och efter omstart, tills du nyper tillbaka till originalstorleken – ett sätt att se bättre.

@@ -48,6 +48,9 @@ class AlifNativeModule : Module() {
     Events("onSpeech", "onVolumeKey")
 
     OnCreate { AlifKeys.listener = { dir -> sendEvent("onVolumeKey", mapOf("dir" to dir)) } }
+    // The screen saver never starts while the person reads in Alif (see AlifDream.overAlif).
+    OnActivityEntersForeground { AlifDream.appInFront = true }
+    OnActivityEntersBackground { AlifDream.appInFront = false; AlifDream.leftFrontAt = android.os.SystemClock.elapsedRealtime() }
     OnDestroy {
       AlifKeys.capture = false
       AlifKeys.listener = null
