@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Vibration, View, useWindowDimensions } from 'react-native';
 import { showDialog } from '../dialog';
 import { useApp } from '../store';
-import { useReadingAwake } from '../readingAwake';
 import { pictureFor } from '../pictures';
 import { PictureBand } from '../today';
 import { Route } from '../nav';
@@ -49,7 +48,6 @@ function Step({ s, n, need, onTap, onUndo }: { s: AwradStep; n: number; need: nu
 }
 
 export default function Awrad({ onBack, onReminder }: { onBack: () => void; onReminder: () => void }) {
-  useReadingAwake();
   const { t, theme, awradLevel, awradDay, awradCounts, setPrefs, reminderOn, reminderHour, reminderMinute, awradImg } = useApp();
   const { width } = useWindowDimensions();
   const awradPic = awradImg === 'none' ? null : pictureFor(awradImg);

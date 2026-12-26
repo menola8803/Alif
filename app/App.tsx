@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { BackHandler, Vibration, View } from 'react-native';
+import { AppState, BackHandler, Vibration, View } from 'react-native';
 import { useFonts } from 'expo-font';
 import Constants from 'expo-constants';
 import { PlusJakartaSans_400Regular, PlusJakartaSans_500Medium, PlusJakartaSans_600SemiBold, PlusJakartaSans_700Bold, PlusJakartaSans_800ExtraBold } from '@expo-google-fonts/plus-jakarta-sans';
@@ -43,7 +43,7 @@ import Settings, { AboutScreen, AiScreen, EditionScreen, LanguageScreen, ThemeSc
 const UPDATE_EVERY = 6 * 3600 * 1000;
 
 function Content({ splashDone }: { splashDone: boolean }) {
-  const { ready, updateTag, updateChecked, updateAuto, homeImg, setPrefs, t, dreamOn } = useApp();
+  const { ready, updateTag, updateChecked, updateAuto, homeImg, setPrefs, t, dreamOn, readingAwake } = useApp();
   const rec = useRecitation();
   const [stack, setStack] = useState<Route[]>([{ name: 'tabs' }]);
   const [tab, setTabState] = useState<TabName>('today');
@@ -93,6 +93,16 @@ function Content({ splashDone }: { splashDone: boolean }) {
   // The Qur'an tab shows the verse being recited (sūra:verse); a long press stops it, a tap on the open tab goes to it.
   const quranBadge = rec.now ? { quran: { label: `${rec.now.surah}:${rec.now.ayah}`, a11y: t.tabPlaying.replace('{v}', `${rec.now.surah}:${rec.now.ayah}`), active: rec.now.playing } } : undefined;
   const r = stack[stack.length - 1];
+  // Reading keeps the screen on – the Qur'an and Learn tabs and the pages opened from them, and Daily Awrad – so no
+  // screen saver (Alif's or the phone's own) starts in the middle of it. Elsewhere the phone's timeout applies.
+  const reading = r.name === 'tabs' ? tab === 'quran' || tab === 'learn' : READING.includes(r.name);
+  useEffect(() => {
+    if (!readingAwake || !reading || !AlifNativeModule) return;
+    const on = () => { try { AlifNativeModule?.screenAwake(true, -1); } catch {} };
+    on();
+    const s = AppState.addEventListener('change', st => { if (st === 'active') on(); });
+    return () => { s.remove(); try { AlifNativeModule?.screenAwake(false, -1); } catch {} };
+  }, [reading, readingAwake]);
   const reminder = <ReminderManager openAwrad={openAwrad} active={splashDone && r.name !== 'awrad'} />;
   return <>{reminder}{screen()}</>;
   function screen() {
@@ -170,6 +180,9 @@ function Root() {
     </View>
   );
 }
+
+/** Pages where the screen stays on while reading (with the Qur'an and Learn tabs). */
+const READING: string[] = ['surah', 'juz', 'awrad', 'letter', 'signs', 'cards', 'huroof', 'article'];
 
 export default function App() {
   return (

@@ -4,7 +4,7 @@ The app shows the section for a new version in the language chosen in Settings. 
 
 ## 0.5.24
 - **Daily Awrad – easier to count 1500:** the dhikr of the Name Allāh (by tongue and by heart) counts 100 per tap – one tap 100, two 200 … up to 1500 (or 2500/5000).
-- **No screen saver in the middle of reading:** the screen is kept on in the Qur’an (sūra and juzʾ), Daily Awrad and the month’s practices, so neither Alif’s nor the phone’s screen saver starts while you read. Switch under Settings › Widget and screen saver › Keep the screen on while reading (on by default).
+- **No screen saver in the middle of reading:** the screen is kept on in the Qur’an and Learn tabs (and the pages opened from them) and in Daily Awrad, so neither Alif’s nor the phone’s screen saver starts while you read. Switch under Settings › Widget and screen saver › Keep the screen on while reading (on by default).
 
 ## 0.5.23
 - **Prayer times by month:** tap the row of prayer times on Today (or Settings › Prayer times) for the whole month’s times day by day, with weekday, Hijri day and today’s row in gold. ‹ › change month. Tap the month’s name to switch between the ordinary month and the Hijri month; the choice is kept.

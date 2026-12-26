@@ -1,7 +1,6 @@
 import React from 'react';
 import { Pressable, ScrollView, Vibration, View } from 'react-native';
 import { useApp } from '../store';
-import { useReadingAwake } from '../readingAwake';
 import { usePrayer } from '../prayer';
 import { Route } from '../nav';
 import { MONTHS, toHijri } from '../core/hijri';
@@ -40,7 +39,6 @@ function Counter({ p, day, n, onTap, onReset, onOpen }: { p: Practice; day: numb
 
 /** The month's practices (Naqshbandi): its duʿā, daily dhikr with counters, the special days with dates, fasting. */
 export default function MonthScreen({ onBack, go }: { onBack: () => void; go: (r: Route) => void }) {
-  useReadingAwake();
   const { t, theme, lang, monthDay, monthCounts, setPrefs } = useApp();
   const { now, hijriOffset } = usePrayer();
   const h = toHijri(now, hijriOffset);
