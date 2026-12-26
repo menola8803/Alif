@@ -93,7 +93,8 @@ function Content({ splashDone }: { splashDone: boolean }) {
   // The Qur'an tab shows the verse being recited (sūra:verse); a long press stops it, a tap on the open tab goes to it.
   const quranBadge = rec.now ? { quran: { label: `${rec.now.surah}:${rec.now.ayah}`, a11y: t.tabPlaying.replace('{v}', `${rec.now.surah}:${rec.now.ayah}`), active: rec.now.playing } } : undefined;
   const r = stack[stack.length - 1];
-  // Reading keeps the screen on – the Qur'an and Learn tabs and the pages opened from them, and Daily Awrad – so no
+  // Reading keeps the screen on – the Qur'an and Learn tabs and the pages opened from them, Daily Awrad and the
+  // month's practices (Rajab and the months to come, where one recites) – so no
   // screen saver (Alif's or the phone's own) starts in the middle of it. Elsewhere the phone's timeout applies.
   const reading = r.name === 'tabs' ? tab === 'quran' || tab === 'learn' : READING.includes(r.name);
   useEffect(() => {
@@ -182,7 +183,7 @@ function Root() {
 }
 
 /** Pages where the screen stays on while reading (with the Qur'an and Learn tabs). */
-const READING: string[] = ['surah', 'juz', 'awrad', 'letter', 'signs', 'cards', 'huroof', 'article'];
+const READING: string[] = ['surah', 'juz', 'awrad', 'month', 'letter', 'signs', 'cards', 'huroof', 'article'];
 
 export default function App() {
   return (
