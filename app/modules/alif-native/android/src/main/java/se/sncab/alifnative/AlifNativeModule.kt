@@ -48,9 +48,6 @@ class AlifNativeModule : Module() {
     Events("onSpeech", "onVolumeKey")
 
     OnCreate { AlifKeys.listener = { dir -> sendEvent("onVolumeKey", mapOf("dir" to dir)) } }
-    // The screen saver only starts while Alif is open (see AlifDream.allowed).
-    OnActivityEntersForeground { AlifDream.appInFront = true }
-    OnActivityEntersBackground { AlifDream.appInFront = false; AlifDream.leftFrontAt = android.os.SystemClock.elapsedRealtime() }
     OnDestroy {
       AlifKeys.capture = false
       AlifKeys.listener = null
