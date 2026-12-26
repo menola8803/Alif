@@ -50,7 +50,10 @@ export default function PrayerScreen({ onBack, go }: { onBack: () => void; go: (
             </View>
           )) : <ActivityIndicator color={theme.primary} />}
           <Text style={{ fontSize: 12, color: theme.muted }}>{source === 'aladhan' ? t.sourceAladhan : t.sourcePhone}</Text>
-          <SmallBtn title={t.refresh} onPress={refresh} />
+          <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
+            <SmallBtn title={t.refresh} onPress={refresh} />
+            <SmallBtn title={t.monthTimesTitle} onPress={() => go({ name: 'prayerMonth' })} />
+          </View>
         </Card>
 
         <Label>{t.place}</Label>

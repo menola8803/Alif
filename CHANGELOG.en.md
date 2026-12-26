@@ -3,6 +3,8 @@
 The app shows the section for a new version in the language chosen in Settings. Keep this file in step with CHANGELOG.md.
 
 ## 0.5.23
+- **Prayer times by month:** tap the row of prayer times on Today (or Settings › Prayer times) for the whole month’s times day by day, with weekday, Hijri day and today’s row in gold. ‹ › change month.
+- **Notifications per prayer:** now turned on and off by holding the prayer in the row.
 - **The screen saver can be turned off:** a new switch under Settings › Widget and screen saver › Use Alif as screen saver. Off to begin with – then Alif does not start as a screen saver while the phone charges and is not in the phone’s list. Even when on, it never starts while you read in Alif. The widget and the night clock work as before.
 
 ## 0.5.22

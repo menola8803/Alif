@@ -31,6 +31,7 @@ export type Route =
   | { name: 'nightClock' }
   | { name: 'huroof' }
   | { name: 'month' }
+  | { name: 'prayerMonth' }
   | { name: 'pictures' }
   | { name: 'article'; url?: string; title?: string }
   | { name: 'prayerSound'; target?: 'prayer' | 'awrad' }

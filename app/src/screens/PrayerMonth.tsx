@@ -1,0 +1,98 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, Text as RNText, View } from 'react-native';
+import { useApp } from '../store';
+import { usePrayer } from '../prayer';
+import { hhmm, PRAYERS, PRAYER_TR, PrayerDay, ymd } from '../core/prayer';
+import { MONTHS, toHijri } from '../core/hijri';
+import { Header, Screen, Text } from '../ui';
+
+const MONTH: Record<'sv' | 'en', string[]> = {
+  sv: ['Januari', 'Februari', 'Mars', 'April', 'Maj', 'Juni', 'Juli', 'Augusti', 'September', 'Oktober', 'November', 'December'],
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+};
+const WD: Record<'sv' | 'en', string[]> = { sv: ['Sön', 'Mån', 'Tis', 'Ons', 'Tor', 'Fre', 'Lör'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
+const ROW = 50;
+
+/** The prayer times of a whole month, day by day (‹ › change month). Today is marked and scrolled to. */
+export default function PrayerMonthScreen({ onBack }: { onBack: () => void }) {
+  const { t, theme, lang, place, school } = useApp();
+  const { monthDays, now, hijriOffset } = usePrayer();
+  const [ym, setYm] = useState(() => ({ y: now.getFullYear(), m: now.getMonth() + 1 }));
+  const [days, setDays] = useState<PrayerDay[] | null>(null);
+  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const todayKey = ymd(now);
+
+  useEffect(() => {
+    let live = true;
+    setDays(null);
+    monthDays(ym.y, ym.m).then(d => { if (live) setDays(d); }).catch(() => { if (live) setDays([]); });
+    return () => { live = false; };
+  }, [ym.y, ym.m, monthDays]);
+
+  // Open at today (a few rows above it) when the shown month is this month.
+  useEffect(() => {
+    if (!days) return;
+    const i = days.findIndex(d => d.date === todayKey);
+    const y = i > 2 ? (i - 2) * ROW : 0;
+    setTimeout(() => scroll.current?.scrollTo({ y, animated: false }), 0);
+  }, [days, todayKey]);
+
+  const step = (n: number) => setYm(({ y, m }) => { const d = new Date(y, m - 1 + n, 1); return { y: d.getFullYear(), m: d.getMonth() + 1 }; });
+  const first = toHijri(new Date(ym.y, ym.m - 1, 1), hijriOffset), last = toHijri(new Date(ym.y, ym.m, 0), hijriOffset);
+  const hijriSpan = first.m === last.m ? `${MONTHS[first.m - 1].tr} ${first.y}` : `${MONTHS[first.m - 1].tr} – ${MONTHS[last.m - 1].tr} ${last.y}`;
+
+  const navBtn = (label: string, n: number, a11y: string) => (
+    <Pressable accessibilityRole="button" accessibilityLabel={a11y} onPress={() => step(n)} hitSlop={6}
+      style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 12, borderWidth: 1, borderColor: theme.primary + '88', backgroundColor: theme.chip, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}>
+      <Text style={{ fontSize: 20, color: theme.primary, fontWeight: '700' }}>{label}</Text>
+    </Pressable>
+  );
+  const cell = { flex: 1, textAlign: 'center' as const, fontVariant: ['tabular-nums' as const] };
+
+  return (
+    <Screen>
+      <Header title={t.monthTimesTitle} sub={`${place.name} · Muslim World League · ʿaṣr ${school === 'hanafi' ? 'Ḥanafī' : t.asrStandard}`} onBack={onBack} />
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: theme.card, borderRadius: 18, borderWidth: 1, borderColor: theme.line, padding: 8 }}>
+        {navBtn('‹', -1, t.monthTimesPrev)}
+        <View style={{ flex: 1, alignItems: 'center' }}>
+          <Text style={{ fontSize: 17, fontWeight: '700', color: theme.ink }}>{`${MONTH[lang][ym.m - 1]} ${ym.y}`}</Text>
+          <Text style={{ fontSize: 12, color: theme.primary }}>{hijriSpan}</Text>
+        </View>
+        {navBtn('›', 1, t.monthTimesNext)}
+      </View>
+
+      <View style={{ flex: 1, borderRadius: 16, borderWidth: 1, borderColor: theme.line, overflow: 'hidden', backgroundColor: theme.card }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: theme.primary + '55', backgroundColor: theme.chip }}>
+          <View style={{ width: 46 }} />
+          {PRAYERS.map(k => (
+            <RNText key={k} numberOfLines={1} style={[cell, { fontSize: 10.5, fontWeight: '700', color: k === 'sunrise' ? theme.muted : theme.primary }]}>{PRAYER_TR[k]}</RNText>
+          ))}
+        </View>
+        {!days ? <ActivityIndicator color={theme.primary} style={{ marginTop: 24 }} /> : (
+          <ScrollView ref={scroll} showsVerticalScrollIndicator={false}>
+            {days.map((d, i) => {
+              const date = new Date(ym.y, ym.m - 1, i + 1);
+              const today = d.date === todayKey, fri = date.getDay() === 5;
+              const h = toHijri(date, hijriOffset);
+              return (
+                <View key={d.date} accessible accessibilityLabel={`${date.getDate()} ${WD[lang][date.getDay()]} · ${PRAYERS.map(k => `${PRAYER_TR[k]} ${hhmm(d.times[k])}`).join(', ')}`}
+                  style={{ height: ROW, flexDirection: 'row', alignItems: 'center', backgroundColor: today ? theme.primary + '24' : i % 2 ? theme.bg : 'transparent',
+                    borderTopWidth: today ? 1 : 0, borderBottomWidth: 1, borderColor: today ? theme.primary : theme.line }}>
+                  <View style={{ width: 46, alignItems: 'center' }}>
+                    <RNText style={{ fontSize: 14, fontWeight: '700', color: today ? theme.primary : theme.ink, lineHeight: 16 }}>{date.getDate()}</RNText>
+                    <RNText style={{ fontSize: 10, fontWeight: fri ? '700' : '400', color: fri ? theme.primary : theme.muted, lineHeight: 12 }}>{WD[lang][date.getDay()]}</RNText>
+                    <RNText numberOfLines={1} style={{ fontSize: 8.5, color: theme.muted, opacity: 0.8, lineHeight: 11 }}>{h.d === 1 ? MONTHS[h.m - 1].tr.split(' ')[0] : h.d}</RNText>
+                  </View>
+                  {PRAYERS.map(k => (
+                    <RNText key={k} style={[cell, { fontSize: 13, fontWeight: k === 'sunrise' ? '400' : '600', color: k === 'sunrise' ? theme.muted : theme.ink }]}>{hhmm(d.times[k])}</RNText>
+                  ))}
+                </View>
+              );
+            })}
+          </ScrollView>
+        )}
+      </View>
+      <Text style={{ fontSize: 11.5, color: theme.muted, textAlign: 'center' }}>{t.monthTimesSource}</Text>
+    </Screen>
+  );
+}

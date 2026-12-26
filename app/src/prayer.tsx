@@ -17,6 +17,8 @@ type Ctx = {
   today?: PrayerDay; tomorrow?: PrayerDay; source: PrayerSource; now: Date;
   next: ReturnType<typeof nextPrayer>;
   dayFor: (d: Date) => PrayerDay;
+  /** Every day of a month (month 1–12), from Aladhan (cached) or worked out on the phone, with the person's minutes. */
+  monthDays: (year: number, month: number) => Promise<PrayerDay[]>;
   refresh: () => void;
   hijriOffset: number;                 // auto + the person's adjustment
 };
@@ -93,6 +95,25 @@ export function PrayerProvider({ children }: { children: React.ReactNode }) {
 
   // The times for a day, with the person's own minutes per prayer (to follow their mosque) added.
   const dayFor = useCallback((d: Date) => adjustDay(days[ymd(d)] ?? calcDay(d, place, { school, highLat }), prayerAdjust ?? {}), [days, place, school, highLat, prayerAdjust]);
+  const monthDays = useCallback(async (year: number, month: number) => {
+    const first = new Date(year, month - 1, 1), key = cacheKey(placeKey, ymOf(first));
+    let list: PrayerDay[] | null = null;
+    try { const raw = await AsyncStorage.getItem(key); if (raw) list = JSON.parse(raw); } catch {}
+    if (!list) {
+      try {
+        list = await fetchMonth(place, year, month, { school, highLat });
+        AsyncStorage.setItem(key, JSON.stringify(list)).catch(() => {});
+      } catch { list = null; }
+    }
+    const byDate: Record<string, PrayerDay> = {};
+    for (const d of list ?? []) byDate[d.date] = d;
+    const n = new Date(year, month, 0).getDate(), out: PrayerDay[] = [];
+    for (let i = 1; i <= n; i++) {
+      const d = new Date(year, month - 1, i);
+      out.push(adjustDay(byDate[ymd(d)] ?? calcDay(d, place, { school, highLat }), prayerAdjust ?? {}));
+    }
+    return out;
+  }, [place, placeKey, school, highLat, prayerAdjust]);
   const todayKey = ymd(now);
   const today = dayFor(now);
   const tomorrow = dayFor(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
@@ -169,8 +190,8 @@ export function PrayerProvider({ children }: { children: React.ReactNode }) {
   }, [ready, days, todayKey, place.name, hijriAuto, hijriAdjust, t.nextPrayer, dayFor, theme.dark, widgetStyle, lockPrayer]);
 
   const value = useMemo<Ctx>(() => ({
-    today, tomorrow, source, now, next: nextPrayer(now, today, tomorrow), dayFor, refresh: () => { loading.current = ''; load(); },
+    today, tomorrow, source, now, next: nextPrayer(now, today, tomorrow), dayFor, monthDays, refresh: () => { loading.current = ''; load(); },
     hijriOffset: hijriAuto + hijriAdjust,
-  }), [today, tomorrow, source, now, dayFor, load, hijriAuto, hijriAdjust]);
+  }), [today, tomorrow, source, now, dayFor, monthDays, load, hijriAuto, hijriAdjust]);
   return <C.Provider value={value}>{children}</C.Provider>;
 }

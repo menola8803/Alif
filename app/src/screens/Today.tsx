@@ -176,7 +176,7 @@ export default function Today({ go, onGear, glow, image }: { go: (r: Route) => v
         </Pressable>
       ) : null}
       </>}
-      {today ? <TimesRow day={today} next={next?.name} notify={prayerNotify} onToggle={toggle} /> : null}
+      {today ? <TimesRow day={today} next={next?.name} notify={prayerNotify} onToggle={toggle} onOpen={() => go({ name: 'prayerMonth' })} /> : null}
       <Text style={{ fontSize: 11.5, color: theme.muted, textAlign: 'center' }} onPress={() => go({ name: 'prayer' })}>
         {`${place.name} · MWL · ʿaṣr ${school === 'hanafi' ? 'Ḥanafī' : t.asrStandard} · ${source === 'aladhan' ? 'Aladhan' : t.calcOnPhone} ›`}
       </Text>

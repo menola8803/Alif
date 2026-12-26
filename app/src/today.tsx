@@ -83,7 +83,8 @@ export function untilText(min: number, lang: 'sv' | 'en'): string {
 }
 
 /** Times of the day in a row; tap one to turn its notification on or off. */
-export function TimesRow({ day, next, notify, onToggle }: { day: PrayerDay; next?: PrayerName; notify: Record<PrayerName, boolean>; onToggle: (k: PrayerName) => void }) {
+/** Today's times. Tap: the month's prayer times day by day. Hold a prayer: turn its notification on or off. */
+export function TimesRow({ day, next, notify, onToggle, onOpen }: { day: PrayerDay; next?: PrayerName; notify: Record<PrayerName, boolean>; onToggle: (k: PrayerName) => void; onOpen: () => void }) {
   const { theme, t } = useApp();
   return (
     <View style={{ flexDirection: 'row', gap: 4 }}>
@@ -91,8 +92,8 @@ export function TimesRow({ day, next, notify, onToggle }: { day: PrayerDay; next
         const on = k === next, canNotify = SALAH.includes(k);
         const hh = `${String(Math.floor(((day.times[k] % 1440) + 1440) % 1440 / 60)).padStart(2, '0')}:${String(((day.times[k] % 60) + 60) % 60).padStart(2, '0')}`;
         return (
-          <Pressable key={k} disabled={!canNotify} onPress={() => onToggle(k)} accessibilityRole={canNotify ? 'button' : undefined}
-            accessibilityLabel={`${PRAYER_TR[k]} ${hh}${canNotify ? ` · ${notify[k] ? t.notifOn : t.notifOff}` : ''}`}
+          <Pressable key={k} onPress={onOpen} onLongPress={canNotify ? () => onToggle(k) : undefined} delayLongPress={500} accessibilityRole="button"
+            accessibilityLabel={`${PRAYER_TR[k]} ${hh}${canNotify ? ` · ${notify[k] ? t.notifOn : t.notifOff}` : ''} · ${t.monthTimesTitle}`}
             style={{ flex: 1, alignItems: 'center', paddingVertical: 7, borderRadius: 12, borderWidth: 1, borderColor: on ? theme.primary : theme.line, backgroundColor: on ? theme.chip : theme.card }}>
             <RNText numberOfLines={1} style={{ fontFamily: theme.fonts.bold, fontWeight: theme.fonts.bold ? undefined : '700', fontSize: 9.5, color: on ? theme.primary : theme.muted }}>{PRAYER_TR[k]}{canNotify ? (notify[k] ? ' ●' : ' ○') : ''}</RNText>
             <RNText style={{ fontFamily: theme.fonts.bold, fontWeight: theme.fonts.bold ? undefined : '700', fontSize: 13.5, color: theme.ink }}>{hh}</RNText>
