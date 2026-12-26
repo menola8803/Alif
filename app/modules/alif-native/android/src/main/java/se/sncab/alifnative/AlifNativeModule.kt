@@ -118,6 +118,16 @@ class AlifNativeModule : Module() {
     Function("openInstallPermission") { AlifUpdate.openInstallPermission(ctx) }
     Function("clearUpdateNotice") { AlifUpdate.clearNotice(ctx) }
 
+    // The screen saver (AlifDream) is off by default. When off, its component is disabled: Android does not list or
+    // start it, so it never comes on by itself while the phone charges.
+    Function("setDreamEnabled") { on: Boolean ->
+      val cn = android.content.ComponentName(ctx, AlifDream::class.java)
+      val want = if (on) android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED else android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED
+      if (ctx.packageManager.getComponentEnabledSetting(cn) != want) {
+        ctx.packageManager.setComponentEnabledSetting(cn, want, android.content.pm.PackageManager.DONT_KILL_APP)
+      }
+    }
+
     // ---- Pictures: choose a folder (opens in Download/Alif/Pictures) and copy its pictures in ----
     AsyncFunction("pickPictureFolder") { initial: String, promise: Promise ->
       val act = appContext.currentActivity

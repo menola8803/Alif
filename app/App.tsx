@@ -42,7 +42,7 @@ import Settings, { AboutScreen, AiScreen, EditionScreen, LanguageScreen, ThemeSc
 const UPDATE_EVERY = 6 * 3600 * 1000;
 
 function Content({ splashDone }: { splashDone: boolean }) {
-  const { ready, updateTag, updateChecked, updateAuto, homeImg, setPrefs, t } = useApp();
+  const { ready, updateTag, updateChecked, updateAuto, homeImg, setPrefs, t, dreamOn } = useApp();
   const rec = useRecitation();
   const [stack, setStack] = useState<Route[]>([{ name: 'tabs' }]);
   const [tab, setTabState] = useState<TabName>('today');
@@ -70,6 +70,8 @@ function Content({ splashDone }: { splashDone: boolean }) {
 
   // Alif is open: the "Alif is updated – tap to open" notification is not needed any more (as in CamOne)
   useEffect(() => { try { AlifNativeModule?.clearUpdateNotice(); } catch {} }, []);
+  // The screen saver follows Settings › Widget and screen saver (off by default), also after a restore.
+  useEffect(() => { if (ready) try { AlifNativeModule?.setDreamEnabled(dreamOn); } catch {} }, [ready, dreamOn]);
   // Look for a new version now and then; the gear glows when there is one.
   useEffect(() => {
     if (!ready || !updateAuto || Date.now() - updateChecked < UPDATE_EVERY) return;

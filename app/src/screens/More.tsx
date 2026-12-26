@@ -178,7 +178,7 @@ export function MicSettingsScreen({ onBack }: { onBack: () => void }) {
 
 /** Settings › Widget and screen saver: the look of the widget, with a preview in the same colours. */
 export function WidgetSettingsScreen({ onBack, go }: { onBack: () => void; go: (r: Route) => void }) {
-  const { t, theme, widgetStyle, setPrefs, lockPrayer } = useApp();
+  const { t, theme, widgetStyle, setPrefs, lockPrayer, dreamOn } = useApp();
   const { today, next } = usePrayer();
   const gold = theme.dark ? '#E8B04A' : '#9C6B22';
   const box = { backgroundColor: theme.dark ? '#172629' : '#FAF8F4', borderColor: theme.dark ? 'rgba(232,176,74,0.7)' : 'rgba(156,107,34,0.7)', borderWidth: 1, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 12 } as const;
@@ -218,9 +218,10 @@ export function WidgetSettingsScreen({ onBack, go }: { onBack: () => void; go: (
         </Card>
         <Card>
           <Label>{t.dreamTitle}</Label>
-          <Body muted>{t.dreamHow}</Body>
-          {Platform.OS === 'android' ? <Btn title={t.dreamOpen} onPress={() => Linking.sendIntent('android.settings.DREAM_SETTINGS').catch(() => Linking.openSettings().catch(() => {}))} /> : null}
-          <Text style={{ fontSize: 12.5, color: theme.muted, lineHeight: 18 }}>{t.dreamMissing}</Text>
+          <Toggle title={t.dreamOn} on={dreamOn} onChange={v => setPrefs({ dreamOn: v })} />
+          <Body muted>{dreamOn ? t.dreamHow : t.dreamOffSub}</Body>
+          {dreamOn && Platform.OS === 'android' ? <Btn title={t.dreamOpen} onPress={() => Linking.sendIntent('android.settings.DREAM_SETTINGS').catch(() => Linking.openSettings().catch(() => {}))} /> : null}
+          {dreamOn ? <Text style={{ fontSize: 12.5, color: theme.muted, lineHeight: 18 }}>{t.dreamMissing}</Text> : null}
         </Card>
       </ScrollView>
     </Screen>

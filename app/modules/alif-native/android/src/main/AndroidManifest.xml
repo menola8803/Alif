@@ -18,7 +18,8 @@
       </intent-filter>
     </receiver>
     <!-- Screen saver: clock and prayer times -->
-    <service android:name="se.sncab.alifnative.AlifDream" android:exported="true" android:label="Alif"
+    <!-- Off until turned on in Alif (Settings › Widget and screen saver); the app enables/disables it at run time. -->
+    <service android:name="se.sncab.alifnative.AlifDream" android:exported="true" android:enabled="false" android:label="Alif"
         android:permission="android.permission.BIND_DREAM_SERVICE">
       <intent-filter>
         <action android:name="android.service.dreams.DreamService" />

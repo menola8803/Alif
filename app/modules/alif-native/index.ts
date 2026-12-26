@@ -23,6 +23,8 @@ type AlifNative = {
   canInstallPackages(): boolean;
   openInstallPermission(): void;
   clearUpdateNotice(): void;
+  /** Turns Alif's screen saver on or off (off: Android neither lists nor starts it). */
+  setDreamEnabled(on: boolean): void;
   /** Opens the folder chooser (starting in initialUri). Resolves to the chosen folder, or null. */
   pickPictureFolder(initialUri: string): Promise<string | null>;
   /** Copies the JPG/JPEG/PNG/BMP pictures in the chosen folder to destDir. */

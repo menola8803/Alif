@@ -26,6 +26,7 @@ type Saved = {
   editions: Partial<Record<Lang, string>>; // chosen Qur'an translation per language
   arabicSize: number;                  // font size for Arabic text
   quranZoom: number;                   // pinch zoom of the Qur'an text (1 = arabicSize as set)
+  dreamOn: boolean;                    // Alif's screen saver (Android DreamService) – off by default
   quranPinch: boolean;                 // pinch with two fingers to zoom the Qur'an (turned on under Settings)
   showTranslit: boolean; showTranslation: boolean; // in the Qur'an reader
   history: Entry[];
@@ -98,7 +99,7 @@ const MAX_HISTORY = 200;
 const phoneLang = (): Lang => { try { return getLocales()[0]?.languageCode === 'sv' ? 'sv' : 'en'; } catch { return 'en'; } };
 const empty = (): Saved => ({
   themeName: 'dark', lang: phoneLang(), scheme: 'academic', mode: 'tajwid', model: DEFAULT_MODEL, editions: {},
-  arabicSize: 30, quranZoom: 1, quranPinch: false, showTranslit: true, showTranslation: true, history: [],
+  arabicSize: 30, quranZoom: 1, quranPinch: false, dreamOn: false, showTranslit: true, showTranslation: true, history: [],
   awradLevel: 'mubtadi', reminderOn: true, reminderHour: 21, reminderMinute: 0, awradDay: '', awradCounts: {}, monthDay: '', monthCounts: {}, popupDay: '',
   engine: 'auto', ocrEngine: 'auto', live: true, ihdaShaykh: 'none',
   place: DEFAULT_PLACE, useLocation: false, school: 'hanafi', highLat: 'angle',
