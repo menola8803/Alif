@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.5.23
-- **Bönetider per månad:** tryck på raden med bönetider på Idag (eller Inställningar › Bönetider) för hela månadens tider dag för dag, med veckodag, hijri-dag och dagens rad i guld. ‹ › byter månad.
+- **Bönetider per månad:** tryck på raden med bönetider på Idag (eller Inställningar › Bönetider) för hela månadens tider dag för dag, med veckodag, hijri-dag och dagens rad i guld. ‹ › byter månad. Tryck på månadsnamnet för att växla mellan vanlig månad och hijri-månad; valet sparas.
 - **Aviseringar per bön:** slås nu av och på genom att hålla fingret på bönen i raden.
 - **Skärmsläckaren går att stänga av:** ny brytare under Inställningar › Widget och skärmsläckare › Använd Alif som skärmsläckare. Av från början – då startar Alif inte som skärmsläckare när telefonen laddar och syns inte i telefonens lista. Även påslagen startar den aldrig medan du läser i Alif. Widgeten och nattklockan fungerar som förut.
 

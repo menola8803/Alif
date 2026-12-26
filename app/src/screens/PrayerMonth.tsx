@@ -3,7 +3,7 @@ import { ActivityIndicator, Pressable, ScrollView, Text as RNText, View } from '
 import { useApp } from '../store';
 import { usePrayer } from '../prayer';
 import { hhmm, PRAYERS, PRAYER_TR, PrayerDay, ymd } from '../core/prayer';
-import { MONTHS, toHijri } from '../core/hijri';
+import { fromHijri, MONTHS, toHijri } from '../core/hijri';
 import { Header, Screen, Text } from '../ui';
 
 const MONTH: Record<'sv' | 'en', string[]> = {
@@ -13,33 +13,84 @@ const MONTH: Record<'sv' | 'en', string[]> = {
 const WD: Record<'sv' | 'en', string[]> = { sv: ['Sön', 'Mån', 'Tis', 'Ons', 'Tor', 'Fre', 'Lör'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
 const ROW = 50;
 
-/** The prayer times of a whole month, day by day (‹ › change month). Today is marked and scrolled to. */
+/**
+ * The prayer times of a whole month, day by day (‹ › change month). Today is marked and scrolled to.
+ * Tap the month's name to switch between the Gregorian month and the Hijri month (kept for next time).
+ */
 export default function PrayerMonthScreen({ onBack }: { onBack: () => void }) {
-  const { t, theme, lang, place, school } = useApp();
+  const { t, theme, lang, place, school, prayerMonthHijri: hijri, setPrefs } = useApp();
   const { monthDays, now, hijriOffset } = usePrayer();
   const [ym, setYm] = useState(() => ({ y: now.getFullYear(), m: now.getMonth() + 1 }));
-  const [days, setDays] = useState<PrayerDay[] | null>(null);
+  const [hm, setHm] = useState(() => { const h = toHijri(now, hijriOffset); return { y: h.y, m: h.m }; });
+  const [days, setDays] = useState<{ date: Date; day: PrayerDay }[] | null>(null);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const todayKey = ymd(now);
+
+  // The dates to show: a Gregorian month, or a Hijri month (which runs over two Gregorian months).
+  const dates = React.useMemo(() => {
+    const out: Date[] = [];
+    if (!hijri) {
+      const n = new Date(ym.y, ym.m, 0).getDate();
+      for (let i = 1; i <= n; i++) out.push(new Date(ym.y, ym.m - 1, i));
+    } else {
+      let d = fromHijri({ y: hm.y, m: hm.m, d: 1 }, hijriOffset);
+      // Make sure we start on the 1st as the app's calendar counts it (±1 day near the edges)
+      while (toHijri(d, hijriOffset).d !== 1 && toHijri(d, hijriOffset).m === hm.m) d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1);
+      if (toHijri(d, hijriOffset).m !== hm.m) d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+      for (let i = 0; i < 31; i++) {
+        const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
+        const h = toHijri(x, hijriOffset);
+        if (h.m !== hm.m || h.y !== hm.y) break;
+        out.push(x);
+      }
+    }
+    return out;
+  }, [hijri, ym.y, ym.m, hm.y, hm.m, hijriOffset]);
 
   useEffect(() => {
     let live = true;
     setDays(null);
-    monthDays(ym.y, ym.m).then(d => { if (live) setDays(d); }).catch(() => { if (live) setDays([]); });
+    if (!dates.length) { setDays([]); return; }
+    const months = [...new Set(dates.map(d => `${d.getFullYear()}-${d.getMonth() + 1}`))];
+    Promise.all(months.map(k => { const [y, m] = k.split('-').map(Number); return monthDays(y, m); }))
+      .then(lists => {
+        const by: Record<string, PrayerDay> = {};
+        for (const l of lists) for (const d of l) by[d.date] = d;
+        if (live) setDays(dates.filter(d => by[ymd(d)]).map(d => ({ date: d, day: by[ymd(d)] })));
+      })
+      .catch(() => { if (live) setDays([]); });
     return () => { live = false; };
-  }, [ym.y, ym.m, monthDays]);
+  }, [dates, monthDays]);
 
   // Open at today (a few rows above it) when the shown month is this month.
   useEffect(() => {
     if (!days) return;
-    const i = days.findIndex(d => d.date === todayKey);
+    const i = days.findIndex(d => d.day.date === todayKey);
     const y = i > 2 ? (i - 2) * ROW : 0;
     setTimeout(() => scroll.current?.scrollTo({ y, animated: false }), 0);
   }, [days, todayKey]);
 
-  const step = (n: number) => setYm(({ y, m }) => { const d = new Date(y, m - 1 + n, 1); return { y: d.getFullYear(), m: d.getMonth() + 1 }; });
-  const first = toHijri(new Date(ym.y, ym.m - 1, 1), hijriOffset), last = toHijri(new Date(ym.y, ym.m, 0), hijriOffset);
-  const hijriSpan = first.m === last.m ? `${MONTHS[first.m - 1].tr} ${first.y}` : `${MONTHS[first.m - 1].tr} – ${MONTHS[last.m - 1].tr} ${last.y}`;
+  const step = (n: number) => {
+    if (hijri) setHm(({ y, m }) => { const k = y * 12 + (m - 1) + n; return { y: Math.floor(k / 12), m: (k % 12) + 1 }; });
+    else setYm(({ y, m }) => { const d = new Date(y, m - 1 + n, 1); return { y: d.getFullYear(), m: d.getMonth() + 1 }; });
+  };
+  // Switching keeps the place in time: the Hijri month of the shown Gregorian month (its middle), or the other way round.
+  const toggle = () => {
+    if (!hijri) { const h = toHijri(new Date(ym.y, ym.m - 1, 15), hijriOffset); setHm({ y: h.y, m: h.m }); }
+    else { const d = fromHijri({ y: hm.y, m: hm.m, d: 15 }, hijriOffset); setYm({ y: d.getFullYear(), m: d.getMonth() + 1 }); }
+    setPrefs({ prayerMonthHijri: !hijri });
+  };
+  const short = (d: Date) => `${d.getDate()} ${MONTH[lang][d.getMonth()].slice(0, 3).toLowerCase()}`;
+  let title: string, span: string;
+  if (!hijri) {
+    const first = toHijri(new Date(ym.y, ym.m - 1, 1), hijriOffset), last = toHijri(new Date(ym.y, ym.m, 0), hijriOffset);
+    title = `${MONTH[lang][ym.m - 1]} ${ym.y}`;
+    span = first.m === last.m ? `${MONTHS[first.m - 1].tr} ${first.y}` : `${MONTHS[first.m - 1].tr} – ${MONTHS[last.m - 1].tr} ${last.y}`;
+  } else {
+    title = `${MONTHS[hm.m - 1].tr} ${hm.y}`;
+    const a = dates[0], b = dates[dates.length - 1];
+    span = a && b ? `${short(a)}${a.getFullYear() !== b.getFullYear() ? ` ${a.getFullYear()}` : ''} – ${short(b)} ${b.getFullYear()}` : '';
+  }
 
   const navBtn = (label: string, n: number, a11y: string) => (
     <Pressable accessibilityRole="button" accessibilityLabel={a11y} onPress={() => step(n)} hitSlop={6}
@@ -54,10 +105,11 @@ export default function PrayerMonthScreen({ onBack }: { onBack: () => void }) {
       <Header title={t.monthTimesTitle} sub={`${place.name} · Muslim World League · ʿaṣr ${school === 'hanafi' ? 'Ḥanafī' : t.asrStandard}`} onBack={onBack} />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: theme.card, borderRadius: 18, borderWidth: 1, borderColor: theme.line, padding: 8 }}>
         {navBtn('‹', -1, t.monthTimesPrev)}
-        <View style={{ flex: 1, alignItems: 'center' }}>
-          <Text style={{ fontSize: 17, fontWeight: '700', color: theme.ink }}>{`${MONTH[lang][ym.m - 1]} ${ym.y}`}</Text>
-          <Text style={{ fontSize: 12, color: theme.primary }}>{hijriSpan}</Text>
-        </View>
+        <Pressable accessibilityRole="button" accessibilityLabel={`${title} · ${hijri ? t.monthTimesToGreg : t.monthTimesToHijri}`} onPress={toggle}
+          style={({ pressed }) => ({ flex: 1, alignItems: 'center', paddingVertical: 2, borderRadius: 12, borderWidth: 1, borderStyle: 'dashed', borderColor: theme.primary + '66', opacity: pressed ? 0.7 : 1 })}>
+          <Text style={{ fontSize: 17, fontWeight: '700', color: theme.ink }}>{title}</Text>
+          <Text style={{ fontSize: 12, color: theme.primary }}>{span}</Text>
+        </Pressable>
         {navBtn('›', 1, t.monthTimesNext)}
       </View>
 
@@ -70,18 +122,19 @@ export default function PrayerMonthScreen({ onBack }: { onBack: () => void }) {
         </View>
         {!days ? <ActivityIndicator color={theme.primary} style={{ marginTop: 24 }} /> : (
           <ScrollView ref={scroll} showsVerticalScrollIndicator={false}>
-            {days.map((d, i) => {
-              const date = new Date(ym.y, ym.m - 1, i + 1);
+            {days.map(({ date, day: d }, i) => {
               const today = d.date === todayKey, fri = date.getDay() === 5;
               const h = toHijri(date, hijriOffset);
+              const big = hijri ? h.d : date.getDate();
+              const small = hijri ? short(date) : h.d === 1 ? MONTHS[h.m - 1].tr.split(' ')[0] : String(h.d);
               return (
-                <View key={d.date} accessible accessibilityLabel={`${date.getDate()} ${WD[lang][date.getDay()]} · ${PRAYERS.map(k => `${PRAYER_TR[k]} ${hhmm(d.times[k])}`).join(', ')}`}
+                <View key={d.date} accessible accessibilityLabel={`${date.getDate()} ${MONTH[lang][date.getMonth()]} · ${h.d} ${MONTHS[h.m - 1].tr} · ${WD[lang][date.getDay()]} · ${PRAYERS.map(k => `${PRAYER_TR[k]} ${hhmm(d.times[k])}`).join(', ')}`}
                   style={{ height: ROW, flexDirection: 'row', alignItems: 'center', backgroundColor: today ? theme.primary + '24' : i % 2 ? theme.bg : 'transparent',
                     borderTopWidth: today ? 1 : 0, borderBottomWidth: 1, borderColor: today ? theme.primary : theme.line }}>
                   <View style={{ width: 46, alignItems: 'center' }}>
-                    <RNText style={{ fontSize: 14, fontWeight: '700', color: today ? theme.primary : theme.ink, lineHeight: 16 }}>{date.getDate()}</RNText>
+                    <RNText style={{ fontSize: 14, fontWeight: '700', color: today ? theme.primary : theme.ink, lineHeight: 16 }}>{big}</RNText>
                     <RNText style={{ fontSize: 10, fontWeight: fri ? '700' : '400', color: fri ? theme.primary : theme.muted, lineHeight: 12 }}>{WD[lang][date.getDay()]}</RNText>
-                    <RNText numberOfLines={1} style={{ fontSize: 8.5, color: theme.muted, opacity: 0.8, lineHeight: 11 }}>{h.d === 1 ? MONTHS[h.m - 1].tr.split(' ')[0] : h.d}</RNText>
+                    <RNText numberOfLines={1} style={{ fontSize: 8.5, color: theme.muted, opacity: 0.8, lineHeight: 11 }}>{small}</RNText>
                   </View>
                   {PRAYERS.map(k => (
                     <RNText key={k} style={[cell, { fontSize: 13, fontWeight: k === 'sunrise' ? '400' : '600', color: k === 'sunrise' ? theme.muted : theme.ink }]}>{hhmm(d.times[k])}</RNText>
