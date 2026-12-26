@@ -14,8 +14,16 @@ import kotlin.random.Random
  * Screen saver (phone settings › Display › Screen saver › Alif): a clock and today's prayer times in the widget's
  * look on black. With Alif's light theme the card is toned down and the screen dimmed, so it does not dazzle at night.
  * The card moves a little every minute so nothing burns into the screen.
+ * It only stays when Alif was open (in front) as the screen went off; otherwise it ends at once and the screen sleeps.
  */
 class AlifDream : DreamService() {
+  companion object {
+    /** Alif is in front (set from AlifNativeModule's activity events; false when the app's process is not running). */
+    @Volatile var appInFront = false
+    /** When Alif last left the front (SystemClock.elapsedRealtime), so a dream that starts just after still counts. */
+    @Volatile var leftFrontAt = 0L
+    fun allowed() = appInFront || android.os.SystemClock.elapsedRealtime() - leftFrontAt < 5_000L
+  }
   private val handler = Handler(Looper.getMainLooper())
   private val tick = object : Runnable {
     override fun run() { fill(); handler.postDelayed(this, 60_000L) }
@@ -23,6 +31,7 @@ class AlifDream : DreamService() {
 
   override fun onAttachedToWindow() {
     super.onAttachedToWindow()
+    if (!allowed()) { finish(); return }
     isInteractive = false
     isFullscreen = true
     setContentView(R.layout.alif_dream)
@@ -30,6 +39,7 @@ class AlifDream : DreamService() {
 
   override fun onDreamingStarted() {
     super.onDreamingStarted()
+    if (!allowed()) { finish(); return }
     handler.post(tick)
   }
 
