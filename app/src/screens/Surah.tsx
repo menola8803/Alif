@@ -4,6 +4,7 @@ import { useFastScroll } from '../fastScroll';
 import { usePinchZoom, useZoom, ZoomCtx } from '../pinchZoom';
 import * as Clipboard from 'expo-clipboard';
 import { useApp } from '../store';
+import { useReadingAwake } from '../readingAwake';
 import { Ayah, SURAHS, SurahText, fetchSurah, pickEdition } from '../core/quran';
 import { Result } from '../core/engine';
 import { transliterate } from '../core/translit';
@@ -187,6 +188,7 @@ function Player({ n }: { n: number }) {
 }
 
 export default function Surah({ n, ayah, onBack, go }: { n: number; ayah?: number; onBack: () => void; go: (r: Route) => void }) {
+  useReadingAwake();
   const app = useApp();
   const lib = useQuran();
   const { t, theme, lang, editions, scheme, mode, showTranslit, showTranslation, setPrefs, tajweed, wbw, hifz, hifzRepeat, arabicSize } = app;

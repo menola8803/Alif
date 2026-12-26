@@ -3,6 +3,7 @@ import { ActivityIndicator, FlatList, View } from 'react-native';
 import { useFastScroll } from '../fastScroll';
 import { usePinchZoom, ZoomCtx } from '../pinchZoom';
 import { useApp } from '../store';
+import { useReadingAwake } from '../readingAwake';
 import { useQuran } from '../library';
 import { useRecitation } from '../recitation';
 import { Ayah, SURAHS } from '../core/quran';
@@ -17,6 +18,7 @@ type Item = { k: 'head'; surah: number } | { k: 'ayah'; surah: number; a: Ayah }
 
 /** One part (juz) of the Qur'an, read straight through: the sūras in it, with a heading where each sūra begins. */
 export default function JuzScreen({ n, onBack, go }: { n: number; onBack: () => void; go: (r: Route) => void }) {
+  useReadingAwake();
   const { t, theme, scheme, mode, showTranslit, setPrefs, arabicSize } = useApp();
   const lib = useQuran();
   const rec = useRecitation();

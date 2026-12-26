@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.24
+- **Ingen skärmsläckare mitt i läsningen:** skärmen hålls tänd i Koranen (sura och juzʾ), Daily Awrad och månadens övningar, så varken Alifs eller telefonens skärmsläckare startar medan du läser. Brytare under Inställningar › Widget och skärmsläckare › Håll skärmen tänd när du läser (på från början).
+
 ## 0.5.23
 - **Bönetider per månad:** tryck på raden med bönetider på Idag (eller Inställningar › Bönetider) för hela månadens tider dag för dag, med veckodag, hijri-dag och dagens rad i guld. ‹ › byter månad. Tryck på månadsnamnet för att växla mellan vanlig månad och hijri-månad; valet sparas.
 - **Aviseringar per bön:** slås nu av och på genom att hålla fingret på bönen i raden.
