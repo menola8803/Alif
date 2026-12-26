@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.5.24
+- **Daily Awrad – enklare att räkna 1500:** Dhikr av Namnet Allāh (med tungan och i hjärtat) räknar 100 per tryck – ett tryck 100, två 200 … upp till 1500 (eller 2500/5000).
 - **Ingen skärmsläckare mitt i läsningen:** skärmen hålls tänd i Koranen (sura och juzʾ), Daily Awrad och månadens övningar, så varken Alifs eller telefonens skärmsläckare startar medan du läser. Brytare under Inställningar › Widget och skärmsläckare › Håll skärmen tänd när du läser (på från början).
 
 ## 0.5.23

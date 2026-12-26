@@ -17,6 +17,7 @@ export type AwradStep = {
   meaning?: L;
   note?: L;
   optional?: boolean;
+  per?: number;                          // one tap counts this many (the 1500s count in hundreds)
   part: 1 | 2;                           // part one or part two of the awrad
 };
 
@@ -90,13 +91,13 @@ export const AWRAD: AwradStep[] = [
     meaning: { sv: 'Allah, den absoluta Sanningen.', en: 'Allah, the Absolute Truth.' },
   },
   {
-    id: 'ismdhat', count: per(1500, 2500, 5000), part: 2,
+    id: 'ismdhat', count: per(1500, 2500, 5000), per: 100, part: 2,
     title: { sv: 'Dhikr av det härliga Namnet: Allāh (med tungan)', en: 'Dhikr of the Glorious Name: Allāh (by tongue)' },
     arabic: 'ٱللَّهُ ٱللَّهُ',
     note: { sv: 'Minst 1500 gånger; kan ökas till 2500 eller 5000.', en: 'At least 1500 times; it can be increased to 2500 or 5000.' },
   },
   {
-    id: 'ismqalb', count: per(1500, 2500, 5000), part: 2,
+    id: 'ismqalb', count: per(1500, 2500, 5000), per: 100, part: 2,
     title: { sv: 'Dhikr av det härliga Namnet: Allāh (i hjärtat)', en: 'Dhikr of the Glorious Name: Allāh (by heart)' },
     arabic: 'ٱللَّهُ ٱللَّهُ',
     note: { sv: 'Tyst, i hjärtat, lika många gånger som med tungan.', en: 'Silently, by heart, as many times as by tongue.' },

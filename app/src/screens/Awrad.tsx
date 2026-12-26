@@ -43,7 +43,7 @@ function Step({ s, n, need, onTap, onUndo }: { s: AwradStep; n: number; need: nu
       {translit ? <Text selectable style={{ fontSize: 15, lineHeight: 22, color: theme.accent, fontWeight: '500' }}>{translit}</Text> : null}
       {meaning && showTranslation ? <Body muted>{meaning}</Body> : null}
       {s.note ? <Text style={{ fontSize: 13, lineHeight: 19, color: theme.muted, fontStyle: 'italic' }}>{s.note[lang]}</Text> : null}
-      {need > 1 && !done ? <Text style={{ fontSize: 12, color: theme.muted }}>{n > 0 ? `${t.tapToCount} · ${t.holdToReset}` : t.tapToCount}</Text> : done ? <Text style={{ fontSize: 12, color: theme.muted }}>{t.holdToReset}</Text> : null}
+      {need > 1 && !done ? <Text style={{ fontSize: 12, color: theme.muted }}>{`${s.per ? t.tapCountsPer.replace('{n}', String(s.per)) : t.tapToCount}${n > 0 ? ` · ${t.holdToReset}` : ''}`}</Text> : done ? <Text style={{ fontSize: 12, color: theme.muted }}>{t.holdToReset}</Text> : null}
     </Pressable>
   );
 }
@@ -98,7 +98,7 @@ export default function Awrad({ onBack, onReminder }: { onBack: () => void; onRe
           return (
             <React.Fragment key={s.id}>
               {head ? <Text style={{ fontSize: 12, fontWeight: '700', letterSpacing: 1.2, color: theme.accent, marginTop: i ? 10 : 0 }}>{(s.part === 1 ? t.awradPart1 : t.awradPart2).toUpperCase()}</Text> : null}
-              <Step s={s} n={n} need={need(s)} onTap={() => set(s.id, n >= need(s) ? n : n + 1)} onUndo={() => { if (n > 0) { Vibration.vibrate(40); set(s.id, 0); } }} />
+              <Step s={s} n={n} need={need(s)} onTap={() => set(s.id, Math.min(need(s), n + (s.per ?? 1)))} onUndo={() => { if (n > 0) { Vibration.vibrate(40); set(s.id, 0); } }} />
             </React.Fragment>
           );
         })}
