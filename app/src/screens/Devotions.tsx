@@ -1,5 +1,5 @@
-import React from 'react';
-import { Linking, ScrollView, View } from 'react-native';
+import React, { useState } from 'react';
+import { Linking, Pressable, ScrollView, View } from 'react-native';
 import { useApp } from '../store';
 import { Route } from '../nav';
 import { KHATM, KHATM_SOURCES } from '../core/khatm';
@@ -81,6 +81,7 @@ export function DurudScreen({ onBack, go }: { onBack: () => void; go: (r: Route)
  *  opening from the Naqshbandi pages. No counters. */
 export function ReadingsScreen({ onBack, go }: { onBack: () => void; go: (r: Route) => void }) {
   const { t, theme, lang } = useApp();
+  const [open, setOpen] = useState('');
   return (
     <Screen>
       <Header title={t.readTitle} sub={t.readSub} onBack={onBack} />
@@ -98,6 +99,20 @@ export function ReadingsScreen({ onBack, go }: { onBack: () => void; go: (r: Rou
               {r.awrad ? <SmallBtn title={t.readInApp} onPress={() => go({ name: 'awrad' })} /> : null}
               {r.links.map(l => <SmallBtn key={l.url} title={l.name} onPress={() => openSource(go, l.url, r.title)} />)}
             </View>
+            {r.songs ? (
+              <Pressable accessibilityRole="button" accessibilityState={{ expanded: open === r.id }} onPress={() => setOpen(open === r.id ? '' : r.id)}
+                style={{ flexDirection: 'row', alignItems: 'center', minHeight: 40, borderTopWidth: 1, borderTopColor: theme.line, marginTop: 4 }}>
+                <Text style={{ flex: 1, fontSize: 14, fontWeight: '700', color: theme.primary }}>{t.readSongs.replace('{n}', String(r.songs.length))}</Text>
+                <Text style={{ fontSize: 16, color: theme.primary }}>{open === r.id ? '⌃' : '⌄'}</Text>
+              </Pressable>
+            ) : null}
+            {r.songs && open === r.id ? r.songs.map(x => (
+              <Pressable key={x.url} accessibilityRole="button" accessibilityLabel={x.tr} onPress={() => go({ name: 'article', url: x.url, title: x.tr })}
+                style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44, paddingHorizontal: 10, borderRadius: 12, backgroundColor: theme.chip, opacity: pressed ? 0.8 : 1 })}>
+                <Text style={{ flex: 1, fontSize: 13.5, color: theme.ink }}>{x.tr}</Text>
+                <Arabic size={16} selectable={false}>{x.ar}</Arabic>
+              </Pressable>
+            )) : null}
           </Card>
         ))}
       </ScrollView>

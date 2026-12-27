@@ -2,7 +2,11 @@
 // they open from the Naqshbandi pages (nurmuhammad.com first, as the person asked) inside Alif, or a PDF in the
 // browser. No counters here – these are read, not counted.
 type T = { sv: string; en: string };
-export type Reading = { id: string; title: string; ar: string; what: T; when: T; links: { name: string; url: string }[]; awrad?: boolean };
+export type Reading = { id: string; title: string; ar: string; what: T; when: T; links: { name: string; url: string }[]; awrad?: boolean;
+  // Nasheeds and qaṣīdas sung with it, each on its own page (Arabic, transliteration, English)
+  songs?: { ar: string; tr: string; url: string }[] };
+
+const NASHEED = 'https://mawlid.se/nasheed/';
 
 export const READINGS: Reading[] = [
   { id: 'daily', title: 'Daily Dhikr (Daily Awrad)', ar: 'الأَوْرَاد اليَوْمِيَّة', awrad: true,
@@ -19,9 +23,22 @@ export const READINGS: Reading[] = [
     when: { sv: 'Dagens del. Den ingår i Istanbul-utgåvan av Naqshbandi-wirderna tillsammans med Dalāʾil al-Khayrāt.', en: 'The day’s part. It is in the Istanbul edition of the Naqshbandi litanies together with Dalāʾil al-Khayrāt.' },
     links: [{ name: 'Sufi Hub – Dalailul Khayrat och de fem wirderna', url: 'https://sufihub.com/a-guide-to-dalailul-khayrat/' }] },
   { id: 'mawlid', title: 'Mawlid', ar: 'المَوْلِد النَّبَوِيّ',
-    what: { sv: 'Berättelsen om Profetens ﷺ födelse och liv i poesi och prosa, med ṣalawāt och qiyām (man står upp för att hälsa honom ﷺ).', en: 'The story of the Prophet’s ﷺ birth and life in poetry and prose, with ṣalawāt and qiyām (standing to greet him ﷺ).' },
+    what: { sv: 'Berättelsen om Profetens ﷺ födelse och liv i poesi och prosa, med ṣalawāt och qiyām (man står upp för att hälsa honom ﷺ). Här finns Mawlid al-Ḍiyāʾ al-Lāmiʿ av Ḥabīb ʿUmar bin Ḥafīẓ och 17 nasheeds som sjungs på Mawlid – arabiska, translitteration och engelska på den svenska sidan mawlid.se.', en: 'The story of the Prophet’s ﷺ birth and life in poetry and prose, with ṣalawāt and qiyām (standing to greet him ﷺ). Below are the Mawlid al-Ḍiyāʾ al-Lāmiʿ of Ḥabīb ʿUmar bin Ḥafīẓ and 17 nasheeds sung at the Mawlid – Arabic, transliteration and English on mawlid.se.' },
     when: { sv: 'Särskilt natten till 12 Rabīʿ al-Awwal och i samlingar under hela Rabīʿ al-Awwal – men den kan läsas när som helst.', en: 'Especially the night before 12 Rabīʿ al-Awwal and in gatherings through Rabīʿ al-Awwal – but it can be read at any time.' },
-    links: [{ name: 'mawlid.ca (nurmuhammad.com)', url: 'https://mawlid.ca' }, { name: 'Sufi Hub – Guide to Mawlid Nabi', url: 'https://sufihub.com/guide-to-mawlid-nabi/' }] },
+    links: [{ name: 'mawlid.se – Mawlid al-Ḍiyāʾ al-Lāmiʿ', url: 'https://mawlid.se/mawlid/diya-al-lami' },
+      { name: 'mawlid.se – Mawlid & Nasheed', url: 'https://mawlid.se/nasheed' },
+      { name: 'mawlid.ca (nurmuhammad.com)', url: 'https://mawlid.ca' }, { name: 'Sufi Hub – Guide to Mawlid Nabi', url: 'https://sufihub.com/guide-to-mawlid-nabi/' }],
+    songs: ([
+      ['أَنْتَ فِينَا', 'Anta Fīnā', 'anta-fina'], ['أَسْمَاءُ اللهِ الْحُسْنَى', 'Asmāʾ al-Ḥusnā (Kirāya)', 'asma-al-husna-kiraya'],
+      ['السَّلَامُ عَلَيْكَ', 'As-salāmu ʿalayk (Zayn al-Anbiyāʾ)', 'assalamu-aleyk'], ['البُرْدَة: الفَصْلُ العَاشِر', 'al-Burda, faṣl 10', 'burdah-10'],
+      ['بُشْرَى لَنَا', 'Bushrā Lanā', 'bushra-lana'], ['إِنَّ فِي الْجَنَّةِ نَهْرًا مِنْ لَبَنْ', 'Inna fil-Jannati Nahran min Laban', 'inna-fil-jannati'],
+      ['مَحْبُوبِي بِالوِصَالْ', 'Maḥbūbī bil-Wiṣāl', 'mahbubi-bil-wisal'], ['مُحَمَّدِيَّة', 'Muḥammadiyya', 'muhammadiya'],
+      ['قَدْ كَفَانِي', 'Qad Kafānī', 'qad-kafani'], ['قَمَرٌ', 'Qamarun', 'qamarun'],
+      ['سَلَامٌ عَلَىٰ قَبْرٍ', 'Salāmun ʿalā Qabrin', 'salamun-ala-qabrin'], ['صَلَاةُ اللّٰهِ سَلَامُ اللّٰه', 'Ṣalāt al-Badriyya', 'salat-al-badariyyah'],
+      ['صَلَوَاتٌ طَيِّبَاتٌ', 'Ṣalawātun Ṭayyibātun', 'salawatun-tayyibatun'], ['صَلَّى اللهُ عَلَى مُحَمَّد', 'Ṣallallāhu ʿalā Muḥammad', 'sallallahu-ala-muhammad'],
+      ['طَلَعَ الْبَدْرُ عَلَيْنَا', 'Ṭalaʿa al-Badru ʿAlaynā', 'tala-al-badru'], ['طَالَمَا أَشْكُو غَرَامِي', 'Ṭālamā Ashkū Gharāmī', 'talama-ashku-gharami'],
+      ['يَا إِمَامَ الرُّسْلِ', 'Yā Imāma r-Rusli', 'ya-imama-rusli'],
+    ] as const).map(([ar, tr, id]) => ({ ar, tr, url: NASHEED + id })) },
   { id: 'burda', title: 'Qaṣīdat al-Burda', ar: 'قَصِيدَةُ البُرْدَة',
     what: { sv: 'Imām al-Būṣīrīs (d. 695 AH) dikt till Profetens ﷺ lov. Han skrev den när han var sjuk och såg i en dröm Profeten ﷺ lägga sin mantel (burda) över honom. Refrängen: ”Mawlāya ṣalli wa sallim dāʾiman abadan …”.', en: 'Imām al-Būṣīrī’s (d. 695 AH) poem in praise of the Prophet ﷺ. He wrote it when he was ill and saw in a dream the Prophet ﷺ lay his mantle (burda) over him. The refrain: “Mawlāya ṣalli wa sallim dāʾiman abadan …”.' },
     when: { sv: 'I samlingar, särskilt på torsdagskvällar och i Rabīʿ al-Awwal.', en: 'In gatherings, especially on Thursday nights and in Rabīʿ al-Awwal.' },

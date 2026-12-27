@@ -4,7 +4,7 @@ The app shows the section for a new version in the language chosen in Settings. 
 
 ## 0.5.24
 - **The Golden Chain:** all 41 masters from the Prophet ﷺ to Shaykh Muḥammad ʿĀdil, with simple biographies, ʿurs days and Read more on nurmuhammad.com. Your own pictures (up to three side by side) at the top with the same fade as on Today.
-- **Khatm al-Khwājagān** step by step with counters. **Durūd sharīf:** six ṣalawāt with counters and goals. **Readings:** Daily Dhikr, Dalāʾil al-Khayrāt, Ḥizb al-Aʿẓam, Mawlid, Burda and al-Hamziyya – explained simply, the texts open from the Naqshbandi pages. All reached from tiles at the top of the Dhikr tab.
+- **Khatm al-Khwājagān** step by step with counters. **Durūd sharīf:** six ṣalawāt with counters and goals. **Readings:** Daily Dhikr, Dalāʾil al-Khayrāt, Ḥizb al-Aʿẓam, Mawlid, Burda and al-Hamziyya – explained simply, under Mawlid also the Mawlid al-Ḍiyāʾ al-Lāmiʿ and 17 nasheeds from mawlid.se, the texts open from the Naqshbandi pages. All reached from tiles at the top of the Dhikr tab.
 - **Reminders** (Settings, off by default): sunna fasts, blessed nights and ʿurs days, the evening before.
 - **The month’s practices – all twelve months:** browse with ‹ › to see what is recited each Hijri month: Muḥarram, Ṣafar, Rabīʿ al-Awwal, Rajab, Shaʿbān, Ramaḍān, Shawwāl, Dhū al-Qaʿda and Dhū al-Ḥijja, with daily counters, special days with dates, fasting and sources. Months without practices of their own say so. The card on Today shows for every month with practices.
 - **Daily Awrad – easier to count 1500:** the dhikr of the Name Allāh (by tongue and by heart) counts 100 per tap – one tap 100, two 200 … up to 1500 (or 2500/5000).

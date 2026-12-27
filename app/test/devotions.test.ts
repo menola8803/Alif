@@ -34,3 +34,6 @@ ok(r5 && r5.body.includes('I kväll: al-Isrāʾ'), `evening reminder for Miʿrā
 ok(rem.every(r => r.at.getHours() === 20 && r.at.getTime() > now.getTime()), 'reminders at 20:00 in the future');
 ok(new Set(rem.map(r => r.id)).size === rem.length, 'one reminder per evening');
 console.log('devotions: all ok');
+const m = READINGS.find(r => r.id === 'mawlid')!;
+ok(m.songs?.length === 17 && m.songs.every(s => s.url.startsWith('https://mawlid.se/nasheed/') && s.ar && s.tr), '17 nasheeds');
+console.log('mawlid: ok');
