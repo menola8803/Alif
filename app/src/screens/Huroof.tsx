@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { ActivityIndicator, Image, Modal, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Image, Linking, Modal, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { useApp } from '../store';
 import { Route } from '../nav';
@@ -231,6 +231,8 @@ export default function HuroofScreen({ onBack, go }: { onBack: () => void; go: (
 }
 
 /** The whole article, shown inside Alif (needs internet). Links inside it are not followed. */
+const siteOf = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').split(/[/?#]/)[0].toLowerCase();
+
 export function ArticleScreen({ onBack, url = HUROOF_SOURCE, title = 'Secrets of Muqattaʿat' }: { onBack: () => void; url?: string; title?: string }) {
   const { t, theme } = useApp();
   const [err, setErr] = useState(false);
@@ -248,8 +250,13 @@ export function ArticleScreen({ onBack, url = HUROOF_SOURCE, title = 'Secrets of
           <WebView key={key} source={{ uri: url }} startInLoadingState
             renderLoading={() => <View style={{ position: 'absolute', inset: 0, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={theme.primary} /></View>}
             onError={() => setErr(true)} onHttpError={e => { if (e.nativeEvent.statusCode >= 500) setErr(true); }}
-            // Only the article itself: links inside it are not followed.
-            onShouldStartLoadWithRequest={r => r.url.split('#')[0].replace(/\/$/, '') === url.replace(/\/$/, '') || r.url.startsWith('about:')}
+            // Pages on the same site open here (a short link like ?p=3343 is forwarded to the page's own address);
+            // PDFs open in the browser; other sites are not followed.
+            onShouldStartLoadWithRequest={r => {
+              if (r.url.startsWith('about:')) return true;
+              if (/\.pdf(\?|$)/i.test(r.url)) { Linking.openURL(r.url).catch(() => {}); return false; }
+              return siteOf(r.url) === siteOf(url);
+            }}
             setSupportMultipleWindows={false} allowsLinkPreview={false} />
         )}
       </View>

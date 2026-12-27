@@ -31,6 +31,12 @@ export type Route =
   | { name: 'nightClock' }
   | { name: 'huroof' }
   | { name: 'month' }
+  | { name: 'chain' }
+  | { name: 'shaykh'; n: number }
+  | { name: 'khatm' }
+  | { name: 'durud' }
+  | { name: 'readings' }
+  | { name: 'events' }
   | { name: 'prayerMonth' }
   | { name: 'pictures' }
   | { name: 'article'; url?: string; title?: string }

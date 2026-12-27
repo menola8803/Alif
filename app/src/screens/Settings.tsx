@@ -24,7 +24,7 @@ import { uses12h } from '../reminder';
 import { RECITERS } from '../core/recite';
 
 export default function Settings({ go, onBack }: { go: (r: Route) => void; onBack: () => void }) {
-  const { t, theme, lang, scheme, mode, apiKey, editions, reminderOn, reminderHour, reminderMinute, engine, place, school, hijriAdjust, setPrefs, updateTag, history, reciter, micOn, widgetStyle, dhikrVolume, quranPinch } = useApp();
+  const { t, theme, lang, scheme, mode, apiKey, editions, reminderOn, reminderHour, reminderMinute, engine, place, school, hijriAdjust, setPrefs, updateTag, history, reciter, micOn, widgetStyle, dhikrVolume, quranPinch, evFast, evNights, evUrs } = useApp();
   const version = Constants.expoConfig?.version ?? '0.0.0';
   const newer = !!updateTag && isNewer(updateTag, version);
   return (
@@ -61,6 +61,7 @@ export default function Settings({ go, onBack }: { go: (r: Route) => void; onBac
         <Card>
           <Row title={t.historyTitle} sub={t.historySub} right={String(history.length)} onPress={() => go({ name: 'history' })} />
           <Row title={t.picTitle} sub={t.picSub} onPress={() => go({ name: 'pictures' })} />
+          <Row title={t.settingsEvents} sub={t.settingsEventsSub} right={[evFast, evNights, evUrs].filter(Boolean).length ? t.on : t.off} onPress={() => go({ name: 'events' })} />
           <Row title={t.widgetTitle} sub={t.widgetSub} right={widgetStyle === 'times' ? t.widgetTimes : t.widgetFull} onPress={() => go({ name: 'widgetSettings' })} />
           <Row title={t.micTitle} sub={t.micSub} right={micOn ? t.on : t.off} onPress={() => go({ name: 'micSettings' })} />
           {AlifNativeModule ? <View style={{ paddingVertical: 6, gap: 2 }}>

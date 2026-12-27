@@ -1,6 +1,9 @@
 # Changelog
 
 ## 0.5.24
+- **Den gyllene kedjan:** alla 41 mästare från Profeten ﷺ till Shaykh Muḥammad ʿĀdil, med enkel historik, ʿurs-dagar och Läs mer på nurmuhammad.com. Egna bilder (upp till tre bredvid varandra) överst med samma toning som på Idag.
+- **Khatm al-Khwājagān** steg för steg med räknare. **Durūd sharīf:** sex ṣalawāt med räknare och mål. **Läsningar:** Daily Dhikr, Dalāʾil al-Khayrāt, Ḥizb al-Aʿẓam, Mawlid, Burda och al-Hamziyya – enkelt förklarat, texterna öppnas från Naqshbandi-sidorna. Allt nås från rutor överst i fliken Dhikr.
+- **Påminnelser** (Inställningar, av från början): sunna-fasta, välsignade nätter och ʿurs-dagar, kvällen före.
 - **Månadens övningar – alla tolv månader:** bläddra med ‹ › för att se vad som reciteras varje hijri-månad: Muḥarram, Ṣafar, Rabīʿ al-Awwal, Rajab, Shaʿbān, Ramaḍān, Shawwāl, Dhū al-Qaʿda och Dhū al-Ḥijja, med dagliga räknare, särskilda dagar med datum, fasta och källor. Månader utan egna övningar säger det. Kortet på Idag visas för varje månad med övningar.
 - **Daily Awrad – enklare att räkna 1500:** Dhikr av Namnet Allāh (med tungan och i hjärtat) räknar 100 per tryck – ett tryck 100, två 200 … upp till 1500 (eller 2500/5000).
 - **Ingen skärmsläckare mitt i läsningen:** skärmen hålls tänd i flikarna Koranen och Lär dig (och sidorna därifrån), i Daily Awrad och i månadens övningar (Rajab m.fl.), så varken Alifs eller telefonens skärmsläckare startar medan du läser. Brytare under Inställningar › Widget och skärmsläckare › Håll skärmen tänd när du läser (på från början).

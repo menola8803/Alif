@@ -235,7 +235,7 @@ export function WidgetSettingsScreen({ onBack, go }: { onBack: () => void; go: (
  * screen), Today (the top of Today) or Awrad (under the Daily Awrad title); the choices show as labels in the corner.
  * Tap a picture with labels to take its choices away. Pictures are read in from Download/Alif/Pictures.
  */
-type Role = 'startImg' | 'todayImg' | 'awradImg';
+type Role = 'startImg' | 'todayImg' | 'awradImg' | 'chainImg1' | 'chainImg2' | 'chainImg3';
 export function PicturesScreen({ onBack }: { onBack: () => void }) {
   const app = useApp();
   const { t, theme, setPrefs, picFolderMade } = app;
@@ -248,7 +248,8 @@ export function PicturesScreen({ onBack }: { onBack: () => void }) {
   const [menu, setMenu] = useState<string | null>(null);
   const lib = useMemo(() => libraryPictures(), [ver]); // eslint-disable-line react-hooks/exhaustive-deps
   const all = [...PICTURES, ...lib];
-  const ROLES: [Role, string, string][] = [['startImg', t.picRoleStart, 'animated'], ['todayImg', t.picRoleToday, 'none'], ['awradImg', t.picRoleAwrad, 'none']];
+  const ROLES: [Role, string, string][] = [['startImg', t.picRoleStart, 'animated'], ['todayImg', t.picRoleToday, 'none'], ['awradImg', t.picRoleAwrad, 'none'],
+    ['chainImg1', t.picRoleChain.replace('{n}', '1'), 'none'], ['chainImg2', t.picRoleChain.replace('{n}', '2'), 'none'], ['chainImg3', t.picRoleChain.replace('{n}', '3'), 'none']];
   const rolesOf = (id: string) => ROLES.filter(([k]) => app[k] === id);
   const toggle = (id: string, k: Role, empty: string) => setPrefs({ [k]: app[k] === id ? empty : id } as never);
   const clear = (id: string) => setPrefs(Object.fromEntries(rolesOf(id).map(([k, , empty]) => [k, empty])) as never);

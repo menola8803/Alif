@@ -28,6 +28,11 @@ type Saved = {
   quranZoom: number;                   // pinch zoom of the Qur'an text (1 = arabicSize as set)
   prayerMonthHijri: boolean;           // Prayer times by month: show a Hijri month (tap the month's name to switch)
   readingAwake: boolean;               // keep the screen on while reading (sūra, juzʾ, Daily Awrad, month) – on by default
+  chainImg1: string; chainImg2: string; chainImg3: string; // the pictures at the top of the Golden Chain (1–3, side by side)
+  evFast: boolean; evNights: boolean; evUrs: boolean;   // reminders: sunna fasts, blessed nights, ʿurs days (all off by default)
+  evHour: number; evMinute: number;    // when the reminders come (the evening before)
+  durudDay: string; durudCounts: Record<string, number>; durudGoal: Record<string, number>;
+  khatmCounts: Record<string, number>;
   dreamOn: boolean;                    // Alif's screen saver (Android DreamService) – off by default
   quranPinch: boolean;                 // pinch with two fingers to zoom the Qur'an (turned on under Settings)
   showTranslit: boolean; showTranslation: boolean; // in the Qur'an reader
@@ -101,7 +106,7 @@ const MAX_HISTORY = 200;
 const phoneLang = (): Lang => { try { return getLocales()[0]?.languageCode === 'sv' ? 'sv' : 'en'; } catch { return 'en'; } };
 const empty = (): Saved => ({
   themeName: 'dark', lang: phoneLang(), scheme: 'academic', mode: 'tajwid', model: DEFAULT_MODEL, editions: {},
-  arabicSize: 30, quranZoom: 1, quranPinch: false, dreamOn: false, readingAwake: true, prayerMonthHijri: false, showTranslit: true, showTranslation: true, history: [],
+  arabicSize: 30, quranZoom: 1, quranPinch: false, dreamOn: false, chainImg1: 'none', chainImg2: 'none', chainImg3: 'none', evFast: false, evNights: false, evUrs: false, evHour: 20, evMinute: 0, durudDay: '', durudCounts: {}, durudGoal: {}, khatmCounts: {}, readingAwake: true, prayerMonthHijri: false, showTranslit: true, showTranslation: true, history: [],
   awradLevel: 'mubtadi', reminderOn: true, reminderHour: 21, reminderMinute: 0, awradDay: '', awradCounts: {}, monthDay: '', monthCounts: {}, popupDay: '',
   engine: 'auto', ocrEngine: 'auto', live: true, ihdaShaykh: 'none',
   place: DEFAULT_PLACE, useLocation: false, school: 'hanafi', highLat: 'angle',

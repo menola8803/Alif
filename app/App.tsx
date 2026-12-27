@@ -36,6 +36,9 @@ import QiblaScreen from './src/screens/Qibla';
 import HijriScreen from './src/screens/Hijri';
 import MonthScreen from './src/screens/Month';
 import PrayerMonthScreen from './src/screens/PrayerMonth';
+import ChainScreen, { ShaykhScreen } from './src/screens/Chain';
+import { DurudScreen, KhatmScreen, ReadingsScreen } from './src/screens/Devotions';
+import { EventsManager, EventsScreen } from './src/events';
 import ManualScreen, { HistoryScreen, PrivacyScreen } from './src/screens/Manual';
 import { ReminderManager } from './src/reminder';
 import Settings, { AboutScreen, AiScreen, EditionScreen, LanguageScreen, ThemeScreen, TranslitScreen, UpdateScreen } from './src/screens/Settings';
@@ -105,7 +108,7 @@ function Content({ splashDone }: { splashDone: boolean }) {
     return () => { s.remove(); try { AlifNativeModule?.screenAwake(false, -1); } catch {} };
   }, [reading, readingAwake]);
   const reminder = <ReminderManager openAwrad={openAwrad} active={splashDone && r.name !== 'awrad'} />;
-  return <>{reminder}{screen()}</>;
+  return <>{reminder}<EventsManager />{screen()}</>;
   function screen() {
     switch (r.name) {
       case 'surah': return <Surah key={`${r.n}:${r.ayah ?? ''}`} n={r.n} ayah={r.ayah} onBack={pop} go={push} />;
@@ -139,6 +142,12 @@ function Content({ splashDone }: { splashDone: boolean }) {
       case 'widgetSettings': return <WidgetSettingsScreen onBack={pop} go={push} />;
       case 'nightClock': return <NightClockScreen onBack={pop} />;
       case 'pictures': return <PicturesScreen onBack={pop} />;
+      case 'chain': return <ChainScreen onBack={pop} go={push} />;
+      case 'shaykh': return <ShaykhScreen key={r.n} n={r.n} onBack={pop} go={push} />;
+      case 'khatm': return <KhatmScreen onBack={pop} go={push} />;
+      case 'durud': return <DurudScreen onBack={pop} go={push} />;
+      case 'readings': return <ReadingsScreen onBack={pop} go={push} />;
+      case 'events': return <EventsScreen onBack={pop} />;
       case 'prayerMonth': return <PrayerMonthScreen onBack={pop} />;
       case 'month': return <MonthScreen onBack={pop} go={push} />;
       case 'huroof': return <HuroofScreen onBack={pop} go={push} />;
@@ -183,7 +192,7 @@ function Root() {
 }
 
 /** Pages where the screen stays on while reading (with the Qur'an and Learn tabs). */
-const READING: string[] = ['surah', 'juz', 'awrad', 'month', 'letter', 'signs', 'cards', 'huroof', 'article'];
+const READING: string[] = ['surah', 'juz', 'awrad', 'month', 'khatm', 'durud', 'chain', 'shaykh', 'readings', 'letter', 'signs', 'cards', 'huroof', 'article'];
 
 export default function App() {
   return (

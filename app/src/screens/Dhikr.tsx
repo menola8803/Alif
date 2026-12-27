@@ -43,6 +43,19 @@ export default function Dhikr({ go, onGear, glow, focused = true }: { go: (r: Ro
     <View style={{ flex: 1 }}>
     <ScrollView ref={sref} onScroll={sticky.onScroll} scrollEventThrottle={sticky.scrollEventThrottle} contentContainerStyle={{ gap: 12, paddingBottom: TAB_SPACE }} showsVerticalScrollIndicator={false}>
       <PageTitle title={t.tabDhikr} sub={t.dhikrSub} onGear={onGear} glow={glow} />
+      {/* The Naqshbandi pages: two small tiles per row */}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        {([
+          ['durud', t.durudTitle, 'صَلَوَات'], ['month', t.monthPracticesTitle, 'الأَشْهُر'], ['chain', t.chainTitle, 'السِّلْسِلَة'],
+          ['khatm', t.khatmTitle, 'الخَتْم'], ['readings', t.readTitle, 'الأَوْرَاد'],
+        ] as const).map(([name, title, ar]) => (
+          <Pressable key={name} accessibilityRole="button" accessibilityLabel={title} onPress={() => go({ name } as Route)}
+            style={({ pressed }) => ({ width: '48.5%', flexGrow: name === 'readings' ? 1 : 0, minHeight: 62, borderRadius: 16, borderWidth: 1, borderColor: theme.line, backgroundColor: theme.card, paddingHorizontal: 12, paddingVertical: 8, justifyContent: 'center', opacity: pressed ? 0.8 : 1 })}>
+            <Arabic size={16} selectable={false} color={theme.primary} style={{ lineHeight: 26 }}>{ar}</Arabic>
+            <Text numberOfLines={1} style={{ fontSize: 13.5, fontWeight: '700', color: theme.ink }}>{title}</Text>
+          </Pressable>
+        ))}
+      </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }} style={{ flexGrow: 0, flexShrink: 0 }}>
         {DHIKR.map(x => (
           <Pressable key={x.id} accessibilityRole="button" accessibilityState={{ selected: x.id === d.id }} onPress={() => setPrefs({ dhikrSel: x.id })}
