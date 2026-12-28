@@ -3,7 +3,7 @@
 The app shows the section for a new version in the language chosen in Settings. Keep this file in step with CHANGELOG.md.
 
 ## 0.5.26
-- **Picture in the Qurʾān:** choose your own picture for the Qurʾān under Settings › Pictures – it shows under the title of the Qurʾān tab, edge to edge with a fade.
+- **A picture on every page:** under Settings › Pictures you can now choose your own picture for the Qurʾān, Translate, Learn, Dhikr, Durūd sharīf, The month’s practices, Khatm al-Khwājagān and Readings – it shows under the page’s title, edge to edge with the same fade as on Today.
 - **Clearer names:** the picture roles for the chain are now Golden Chain, left, middle and right.
 
 ## 0.5.25

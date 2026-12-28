@@ -5,6 +5,7 @@ import Svg, { Circle, Defs, Line, LinearGradient, Path, RadialGradient, Rect, St
 import { useApp } from './store';
 import { PRAYERS, PRAYER_TR, PrayerDay, PrayerName, SALAH } from './core/prayer';
 import { HOME_FOCUS, HOME_IMAGES } from './homeImages';
+import { pictureFor } from './pictures';
 
 const pt = (minutes: number, r: number, c: number) => {
   const a = ((minutes / 60 - 12) / 24) * 2 * Math.PI;
@@ -158,6 +159,13 @@ export function HomeArt({ index, height }: { index: number; height: number }) {
  * A picture from edge to edge (the page's ScrollView must reach the screen's edges and pad its content by 16), cropped
  * around its subject and fading into the page colour at the top and the bottom.
  */
+/** A page's own picture (Settings › Pictures): edge to edge under the title with the fade above and below, or nothing. */
+export function RolePicture({ id }: { id: string | undefined }) {
+  const { width } = useWindowDimensions();
+  const p = !id || id === 'none' ? null : pictureFor(id);
+  return p ? <PictureBand src={p.src} focus={p.focus} height={Math.min(width * 0.55, 240)} /> : null;
+}
+
 export function PictureBand({ src, focus = 0.5, height, children }: { src: import('react-native').ImageSourcePropType; focus?: number; height: number; children?: React.ReactNode }) {
   const { theme } = useApp();
   const { width } = useWindowDimensions();

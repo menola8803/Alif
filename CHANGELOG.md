@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.5.26
-- **Bild i Koranen:** välj en egen bild för Koranen under Inställningar › Bilder – den visas under rubriken i fliken Koranen, kant till kant med toning.
+- **Bild på varje sida:** under Inställningar › Bilder kan du nu välja en egen bild för Koranen, Översätt, Lär dig, Dhikr, Durūd sharīf, Månadens övningar, Khatm al-Khwājagān och Läsningar – den visas under sidans rubrik, kant till kant med samma toning som på Idag.
 - **Tydligare namn:** bildrollerna för kedjan heter nu Gyllene kedjan, vänster, mitten och höger.
 
 ## 0.5.25

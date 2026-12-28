@@ -5,6 +5,7 @@ import { Asset } from 'expo-asset';
 import { File, Paths } from 'expo-file-system';
 import * as IntentLauncher from 'expo-intent-launcher';
 import * as Sharing from 'expo-sharing';
+import { RolePicture } from '../today';
 import { useApp } from '../store';
 import { Route } from '../nav';
 import { LETTERS, SIGNS, questionsFor } from '../core/learn';
@@ -54,15 +55,16 @@ function CornerMenu() {
 }
 
 export default function Learn({ go, onGear, glow }: { go: (r: Route) => void; onGear: () => void; glow: boolean }) {
-  const { t, theme, learnDone } = useApp();
+  const { t, theme, learnDone, learnImg } = useApp();
   const { width } = useWindowDimensions();
   const [bookErr, setBookErr] = useState(false);
   const sticky = useStickyTitle();
   const sref = useRef<React.ComponentRef<typeof ScrollView>>(null);
   return (
     <View style={{ flex: 1 }}>
-    <ScrollView ref={sref} onScroll={sticky.onScroll} scrollEventThrottle={sticky.scrollEventThrottle} contentContainerStyle={{ gap: 12, paddingBottom: TAB_SPACE }} showsVerticalScrollIndicator={false}>
+    <ScrollView ref={sref} onScroll={sticky.onScroll} scrollEventThrottle={sticky.scrollEventThrottle} style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 12, paddingBottom: TAB_SPACE, paddingHorizontal: 16 }} showsVerticalScrollIndicator={false}>
       <PageTitle title={t.tabLearn} sub={t.learnSub} onGear={onGear} glow={glow} right={<CornerMenu />} />
+      <RolePicture id={learnImg} />
       <Card style={{ alignItems: 'center' }}>
         <Image source={OVERVIEW} style={{ width: width - 66, height: Math.round((width - 66) * 415 / 467), borderRadius: 12 }} resizeMode="contain" />
         <Text style={{ fontSize: 12, color: theme.muted }}>{t.bookCredit}</Text>

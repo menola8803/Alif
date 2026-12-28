@@ -3,6 +3,7 @@ import { ActivityIndicator, Image, LayoutChangeEvent, PanResponder, ScrollView, 
 import * as ImagePicker from 'expo-image-picker';
 import * as DocumentPicker from 'expo-document-picker';
 import * as Clipboard from 'expo-clipboard';
+import { RolePicture } from '../today';
 import { useApp } from '../store';
 import { Route } from '../nav';
 import { Result } from '../core/engine';
@@ -18,12 +19,13 @@ export type TranslateMode = 'write' | 'listen' | 'image' | 'camera' | 'file';
 
 /** The Translate tab: write, a picture, the camera or a file – chosen at the top. */
 export default function Translate({ go, openSurah, onGear, glow, mode, setMode }: { go: (r: Route) => void; openSurah: (s: number, a: number) => void; onGear: () => void; glow: boolean; mode: TranslateMode; setMode: (m: TranslateMode) => void }) {
-  const { t } = useApp();
+  const { t, translateImg } = useApp();
   const [sent, setSent] = useState<{ text: string; at: number } | undefined>();
   const toWrite = (text: string) => { setSent({ text, at: Date.now() }); setMode('write'); };
   return (
     <View style={{ flex: 1, gap: 12 }}>
       <PageTitle title={t.tabTranslate} onGear={onGear} glow={glow} />
+      <RolePicture id={translateImg} />
       <Segmented<TranslateMode> options={[['write', t.modeWrite], ['listen', t.modeListen], ['image', t.modeImage], ['camera', t.modeCamera], ['file', t.modeFile]]} value={mode} onChange={setMode} />
       <View style={{ flex: 1 }}>
         {mode === 'write' ? <TextScreen go={go} openSurah={openSurah} hideTitle initial={sent} /> : null}

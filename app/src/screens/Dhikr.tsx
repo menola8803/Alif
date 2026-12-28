@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AppState, Pressable, ScrollView, Vibration, View } from 'react-native';
 import { AlifNativeModule } from '../../modules/alif-native';
 import Svg, { Circle } from 'react-native-svg';
+import { RolePicture } from '../today';
 import { useApp } from '../store';
 import { Route } from '../nav';
 import { DHIKR, targetOf } from '../core/dhikr';
@@ -12,7 +13,7 @@ const TARGETS = [33, 99, 100, 313, 1000];
 
 /** Dhikr counter (tap the circle; a short buzz each time and a longer one at the goal), Daily Awrad and ṣalawāt. */
 export default function Dhikr({ go, onGear, glow, focused = true }: { go: (r: Route) => void; onGear: () => void; glow: boolean; focused?: boolean }) {
-  const { t, theme, lang, dhikrSel, dhikrCounts, dhikrTargets, setPrefs, dhikrVolume } = useApp();
+  const { t, theme, lang, dhikrSel, dhikrCounts, dhikrTargets, setPrefs, dhikrVolume, dhikrImg } = useApp();
   const d = DHIKR.find(x => x.id === dhikrSel) ?? DHIKR[0];
   const count = dhikrCounts[d.id] ?? 0;
   const target = targetOf(d, dhikrTargets);
@@ -41,8 +42,9 @@ export default function Dhikr({ go, onGear, glow, focused = true }: { go: (r: Ro
 
   return (
     <View style={{ flex: 1 }}>
-    <ScrollView ref={sref} onScroll={sticky.onScroll} scrollEventThrottle={sticky.scrollEventThrottle} contentContainerStyle={{ gap: 12, paddingBottom: TAB_SPACE }} showsVerticalScrollIndicator={false}>
+    <ScrollView ref={sref} onScroll={sticky.onScroll} scrollEventThrottle={sticky.scrollEventThrottle} style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 12, paddingBottom: TAB_SPACE, paddingHorizontal: 16 }} showsVerticalScrollIndicator={false}>
       <PageTitle title={t.tabDhikr} sub={t.dhikrSub} onGear={onGear} glow={glow} />
+      <RolePicture id={dhikrImg} />
       {/* The Naqshbandi pages: two small tiles per row */}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
         {([

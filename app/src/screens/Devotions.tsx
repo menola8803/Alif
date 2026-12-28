@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Linking, Pressable, ScrollView, View } from 'react-native';
+import { RolePicture } from '../today';
 import { useApp } from '../store';
 import { Route } from '../nav';
 import { KHATM, KHATM_SOURCES } from '../core/khatm';
@@ -17,13 +18,14 @@ export function openSource(go: (r: Route) => void, url: string, title: string) {
 
 /** Khatm al-Khwājagān step by step: each step counts; the counts stay until "Start over". */
 export function KhatmScreen({ onBack, go }: { onBack: () => void; go: (r: Route) => void }) {
-  const { t, theme, lang, khatmCounts, setPrefs } = useApp();
+  const { t, theme, lang, khatmCounts, setPrefs, khatmImg } = useApp();
   const set = (id: string, v: number) => setPrefs({ khatmCounts: { ...khatmCounts, [id]: Math.max(0, v) } });
   const done = KHATM.every(s => (khatmCounts[s.id] ?? 0) >= s.count);
   return (
     <Screen>
       <Header title={t.khatmTitle} sub={t.khatmSub} onBack={onBack} />
-      <ScrollView contentContainerStyle={{ gap: 12, paddingBottom: 16 }} showsVerticalScrollIndicator={false}>
+      <ScrollView style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 12, paddingBottom: 16, paddingHorizontal: 16 }} showsVerticalScrollIndicator={false}>
+        <RolePicture id={khatmImg} />
         <Card><Body muted>{t.khatmIntro}</Body></Card>
         {KHATM.map((s, i) => {
           const n = khatmCounts[s.id] ?? 0;
@@ -49,14 +51,15 @@ const GOALS = [10, 33, 100];
 
 /** Durūd sharīf: six ṣalawāt with counters (start over every day) and a goal to pick. */
 export function DurudScreen({ onBack, go }: { onBack: () => void; go: (r: Route) => void }) {
-  const { t, theme, lang, durudDay, durudCounts, durudGoal, setPrefs } = useApp();
+  const { t, theme, lang, durudDay, durudCounts, durudGoal, setPrefs, durudImg } = useApp();
   const today = dayKey(new Date());
   const counts = durudDay === today ? durudCounts : {};
   const set = (id: string, v: number) => setPrefs({ durudDay: today, durudCounts: { ...counts, [id]: Math.max(0, v) } });
   return (
     <Screen>
       <Header title={t.durudTitle} sub={t.durudSub} onBack={onBack} />
-      <ScrollView contentContainerStyle={{ gap: 12, paddingBottom: 16 }} showsVerticalScrollIndicator={false}>
+      <ScrollView style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 12, paddingBottom: 16, paddingHorizontal: 16 }} showsVerticalScrollIndicator={false}>
+        <RolePicture id={durudImg} />
         <Text style={{ fontSize: 12.5, color: theme.muted, lineHeight: 18 }}>{t.durudHelp}</Text>
         {DURUD.map(d => {
           const n = counts[d.id] ?? 0;
@@ -80,12 +83,13 @@ export function DurudScreen({ onBack, go }: { onBack: () => void; go: (r: Route)
 /** The readings – Daily Dhikr, Dalāʾil al-Khayrāt, Ḥizb al-Aʿẓam, Mawlid, Burda – explained simply, with the texts
  *  opening from the Naqshbandi pages. No counters. */
 export function ReadingsScreen({ onBack, go }: { onBack: () => void; go: (r: Route) => void }) {
-  const { t, theme, lang } = useApp();
+  const { t, theme, lang, readingsImg } = useApp();
   const [open, setOpen] = useState('');
   return (
     <Screen>
       <Header title={t.readTitle} sub={t.readSub} onBack={onBack} />
-      <ScrollView contentContainerStyle={{ gap: 12, paddingBottom: 16 }} showsVerticalScrollIndicator={false}>
+      <ScrollView style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 12, paddingBottom: 16, paddingHorizontal: 16 }} showsVerticalScrollIndicator={false}>
+        <RolePicture id={readingsImg} />
         {READINGS.map(r => (
           <Card key={r.id} style={{ gap: 8 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>

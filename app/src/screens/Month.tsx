@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, Vibration, View } from 'react-native';
+import { RolePicture } from '../today';
 import { useApp } from '../store';
 import { usePrayer } from '../prayer';
 import { Route } from '../nav';
@@ -43,7 +44,7 @@ function Counter({ p, day, n, onTap, onReset, onOpen, onSurah, active }: { p: Pr
  * that is going on; other months show what is done and when.
  */
 export default function MonthScreen({ onBack, go }: { onBack: () => void; go: (r: Route) => void }) {
-  const { t, theme, lang, monthDay, monthCounts, setPrefs } = useApp();
+  const { t, theme, lang, monthDay, monthCounts, setPrefs, monthImg } = useApp();
   const { now, hijriOffset } = usePrayer();
   const h = toHijri(now, hijriOffset);
   const [hm, setHm] = useState(() => { const c = practiceMonth(now, hijriOffset); return c ? { y: c.y, m: c.p.m } : { y: h.y, m: h.m }; });
@@ -97,7 +98,8 @@ export default function MonthScreen({ onBack, go }: { onBack: () => void; go: (r
           <View key={i} style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: i + 1 === hm.m ? theme.primary : MONTH_PRACTICES[i + 1] ? theme.good : theme.line }} />
         ))}
       </View>
-      <ScrollView contentContainerStyle={{ gap: 12, paddingBottom: 12 }} showsVerticalScrollIndicator={false}>
+      <ScrollView style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 12, paddingBottom: 12, paddingHorizontal: 16 }} showsVerticalScrollIndicator={false}>
+        <RolePicture id={monthImg} />
         {!p ? (
           <Card style={{ gap: 6 }}>
             <Text style={{ fontSize: 16, fontWeight: '700', color: theme.ink }}>{t.monthNone}</Text>
