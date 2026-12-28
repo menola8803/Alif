@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
+import { RolePicture } from '../today';
 import { useApp } from '../store';
 import { usePrayer } from '../prayer';
 import { MONTHS, SPECIAL_DAYS, fromHijri, monthLength, toHijri } from '../core/hijri';
@@ -9,7 +10,7 @@ import { RamadanYears } from './RamadanYears';
 
 /** Hijri calendar: a month with the Swedish/English dates under the Hijri ones, and the twelve months with their names. */
 export default function HijriScreen({ onBack, tab: firstTab }: { onBack: () => void; tab?: 'month' | 'ramadan' }) {
-  const { t, theme, lang } = useApp();
+  const { t, theme, lang, hijriImg, ramadanImg } = useApp();
   const { hijriOffset, now } = usePrayer();
   const today = toHijri(now, hijriOffset);
   const [view, setView] = useState({ y: today.y, m: today.m });
@@ -44,7 +45,9 @@ export default function HijriScreen({ onBack, tab: firstTab }: { onBack: () => v
   return (
     <Screen>
       <Header title={t.hijriCalendar} sub={`${today.d} ${MONTHS[today.m - 1].tr} ${today.y}`} onBack={onBack} />
-      <ScrollView contentContainerStyle={{ gap: 12, paddingBottom: 12 }} showsVerticalScrollIndicator={false}>
+      <ScrollView style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 12, paddingBottom: 12, paddingHorizontal: 16 }} showsVerticalScrollIndicator={false}>
+        {/* Own picture per tab (Settings › Pictures › Hijri calendar / Ramaḍān) */}
+        <RolePicture id={tab === 'ramadan' ? ramadanImg : hijriImg} />
         <View style={{ flexDirection: 'row', gap: 8 }}>
           {(['month', 'ramadan'] as const).map(k => (
             <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: tab === k }} onPress={() => setTab(k)}
