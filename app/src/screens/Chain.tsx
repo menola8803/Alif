@@ -2,6 +2,7 @@ import React from 'react';
 import { Image, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { RolePicture } from '../today';
 import { useApp } from '../store';
 import { usePrayer } from '../prayer';
 import { Route } from '../nav';
@@ -98,7 +99,7 @@ export default function ChainScreen({ onBack, go }: { onBack: () => void; go: (r
 
 /** One master: Arabic name, number, life, ʿurs (with the next date), a simple biography, ‹ › to the neighbours. */
 export function ShaykhScreen({ n: first, onBack, go }: { n: number; onBack: () => void; go: (r: Route) => void }) {
-  const { t, theme, lang } = useApp();
+  const { t, theme, lang, shaykhImg } = useApp();
   const [n, setN] = React.useState(first); // ‹ › move within the page, so Back goes straight back to the chain
   const { now, hijriOffset } = usePrayer();
   const s = CHAIN.find(x => x.n === n) ?? CHAIN[0];
@@ -123,7 +124,8 @@ export function ShaykhScreen({ n: first, onBack, go }: { n: number; onBack: () =
   return (
     <Screen>
       <Header title={s.name} sub={t.chainNo.replace('{n}', String(s.n))} onBack={onBack} />
-      <ScrollView contentContainerStyle={{ gap: 12, paddingBottom: 16 }} showsVerticalScrollIndicator={false}>
+      <ScrollView style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 12, paddingBottom: 16, paddingHorizontal: 16 }} showsVerticalScrollIndicator={false}>
+        <RolePicture id={shaykhImg} />
         <Card style={{ gap: 6 }}>
           <Arabic size={26} center color={theme.primary}>{s.ar}</Arabic>
           {row(t.chainLife, s.life[lang])}

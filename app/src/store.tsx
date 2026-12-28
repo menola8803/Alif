@@ -95,6 +95,12 @@ type Saved = {
   dhikrImg: string;
   hijriImg: string;
   ramadanImg: string;
+  prayerMonthImg: string;
+  huroofImg: string;
+  shaykhImg: string;
+  eventsImg: string;
+  settingsImg: string;
+  manualImg: string;
   translateImg: string;
   learnImg: string;
   durudImg: string;
@@ -128,7 +134,7 @@ const empty = (): Saved => ({
   dhikrSel: 'subhan', dhikrCounts: {}, dhikrTargets: {},
   updateTag: '', updateChecked: 0, homeImg: -1, notifV2: false,
   reciter: 'ar.husary', wifiOnly: true, tajweed: false, wbw: false, hifz: false, hifzRepeat: 1, learnCards: {},
-  micOn: false, micOnlyPhone: true, listenTranslit: true, dhikrVolume: false, myMosques: [], hiddenMosques: [], widgetStyle: 'full', lockPrayer: false, quranView: 'surah', startImg: 'minaret', todayImg: 'minaret', quranImg: 'none', dhikrImg: 'none', hijriImg: 'none', ramadanImg: 'none', translateImg: 'none', learnImg: 'none', durudImg: 'none', monthImg: 'none', khatmImg: 'none', readingsImg: 'none', awradImg: 'none', picFolderMade: false, prayerAdjust: {}, updateAuto: true, lastRunVersion: '', ramadanView: 'ring', ramFrom: 0, ramTo: 2050, ramFromH: 0, ramToH: 0, ramEra: 'greg', prayerSound: 'default', prayerSoundName: '', fajrAdhan: true, prayerAlarm: false, awradSound: 'default', awradSoundName: '', awradAlarm: false,
+  micOn: false, micOnlyPhone: true, listenTranslit: true, dhikrVolume: false, myMosques: [], hiddenMosques: [], widgetStyle: 'full', lockPrayer: false, quranView: 'surah', startImg: 'minaret', todayImg: 'minaret', quranImg: 'none', dhikrImg: 'none', hijriImg: 'none', ramadanImg: 'none', prayerMonthImg: 'none', huroofImg: 'none', shaykhImg: 'none', eventsImg: 'none', settingsImg: 'none', manualImg: 'none', translateImg: 'none', learnImg: 'none', durudImg: 'none', monthImg: 'none', khatmImg: 'none', readingsImg: 'none', awradImg: 'none', picFolderMade: false, prayerAdjust: {}, updateAuto: true, lastRunVersion: '', ramadanView: 'ring', ramFrom: 0, ramTo: 2050, ramFromH: 0, ramToH: 0, ramEra: 'greg', prayerSound: 'default', prayerSoundName: '', fajrAdhan: true, prayerAlarm: false, awradSound: 'default', awradSoundName: '', awradAlarm: false,
 });
 
 type Prefs = Omit<Saved, 'history'>;

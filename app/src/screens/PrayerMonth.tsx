@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text as RNText, View } from 'react-native';
+import { RolePicture } from '../today';
 import { useApp } from '../store';
 import { usePrayer } from '../prayer';
 import { hhmm, PRAYERS, PRAYER_TR, PrayerDay, PrayerName, prayerNow, ymd } from '../core/prayer';
@@ -19,7 +20,7 @@ const ROW = 50;
  * Tap the month's name to switch between the Gregorian month and the Hijri month (kept for next time).
  */
 export default function PrayerMonthScreen({ onBack }: { onBack: () => void }) {
-  const { t, theme, lang, place, school, prayerMonthHijri: hijri, setPrefs } = useApp();
+  const { t, theme, lang, place, school, prayerMonthHijri: hijri, setPrefs, prayerMonthImg } = useApp();
   const { monthDays, now, hijriOffset } = usePrayer();
   const [ym, setYm] = useState(() => ({ y: now.getFullYear(), m: now.getMonth() + 1 }));
   const [hm, setHm] = useState(() => { const h = toHijri(now, hijriOffset); return { y: h.y, m: h.m }; });
@@ -119,6 +120,8 @@ export default function PrayerMonthScreen({ onBack }: { onBack: () => void }) {
   return (
     <Screen>
       <Header title={t.monthTimesTitle} sub={`${place.name} · Muslim World League · ʿaṣr ${school === 'hanafi' ? 'Ḥanafī' : t.asrStandard}`} onBack={onBack} />
+      {/* Own picture (Settings › Pictures): a lower band here, so the table keeps its room */}
+      <RolePicture id={prayerMonthImg} small />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: theme.card, borderRadius: 18, borderWidth: 1, borderColor: theme.line, padding: 8 }}>
         {navBtn('‹', -1, t.monthTimesPrev)}
         <Pressable accessibilityRole="button" accessibilityLabel={`${title} · ${hijri ? t.monthTimesToGreg : t.monthTimesToHijri}`} onPress={toggle}

@@ -2,7 +2,7 @@
 
 ## 0.5.26
 - **Bönen nu, även över midnatt:** efter ʿIshāʾ får morgondagens Fajr guldkanten som nästa bön, och före Fajr är gårdagens ʿIshāʾ markerad med NU.
-- **Bild på varje sida:** under Inställningar › Bilder kan du nu välja en egen bild för Koranen, Översätt, Lär dig, Dhikr, Hijri-kalendern, Ramaḍān, Durūd sharīf, Månadens övningar, Khatm al-Khwājagān och Läsningar – den visas under sidans rubrik, kant till kant med samma toning som på Idag.
+- **Bild på varje sida:** under Inställningar › Bilder kan du nu välja en egen bild för Koranen, Översätt, Lär dig, Dhikr, Hijri-kalendern, Ramaḍān, Bönetider per månad, Ḥurūf, Durūd sharīf, Månadens övningar, Khatm al-Khwājagān, Läsningar, en mästare i kedjan, Påminnelser, Inställningar och manualen – den visas under sidans rubrik, kant till kant med samma toning som på Idag.
 - **Tydligare namn:** bildrollerna för kedjan heter nu Gyllene kedjan, vänster, mitten och höger.
 
 ## 0.5.25

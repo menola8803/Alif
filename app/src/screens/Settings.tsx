@@ -3,6 +3,7 @@ import { ActivityIndicator, Linking, Platform, ScrollView, View } from 'react-na
 import Constants from 'expo-constants';
 import { File, Paths } from 'expo-file-system';
 import * as IntentLauncher from 'expo-intent-launcher';
+import { RolePicture } from '../today';
 import { useApp } from '../store';
 import { Route } from '../nav';
 import { MODELS, askClaude, textBlock } from '../core/engine';
@@ -24,13 +25,14 @@ import { uses12h } from '../reminder';
 import { RECITERS } from '../core/recite';
 
 export default function Settings({ go, onBack }: { go: (r: Route) => void; onBack: () => void }) {
-  const { t, theme, lang, scheme, mode, apiKey, editions, reminderOn, reminderHour, reminderMinute, engine, place, school, hijriAdjust, setPrefs, updateTag, history, reciter, micOn, widgetStyle, dhikrVolume, quranPinch, evFast, evNights, evUrs } = useApp();
+  const { t, theme, lang, scheme, mode, apiKey, editions, reminderOn, reminderHour, reminderMinute, engine, place, school, hijriAdjust, setPrefs, updateTag, history, reciter, micOn, widgetStyle, dhikrVolume, quranPinch, evFast, evNights, evUrs, settingsImg } = useApp();
   const version = Constants.expoConfig?.version ?? '0.0.0';
   const newer = !!updateTag && isNewer(updateTag, version);
   return (
     <Screen>
       <Header title={t.settings} sub={t.settingsSub} onBack={onBack} />
-      <ScrollView contentContainerStyle={{ gap: 14, paddingBottom: 8 }} showsVerticalScrollIndicator={false}>
+      <ScrollView style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 14, paddingBottom: 8, paddingHorizontal: 16 }} showsVerticalScrollIndicator={false}>
+        <RolePicture id={settingsImg} />
         {newer ? (
           <Pressable accessibilityRole="button" onPress={() => go({ name: 'update' })}>
             <Card style={{ borderColor: theme.primary, borderWidth: 2 }}>

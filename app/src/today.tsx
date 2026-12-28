@@ -160,10 +160,10 @@ export function HomeArt({ index, height }: { index: number; height: number }) {
  * around its subject and fading into the page colour at the top and the bottom.
  */
 /** A page's own picture (Settings › Pictures): edge to edge under the title with the fade above and below, or nothing. */
-export function RolePicture({ id }: { id: string | undefined }) {
+export function RolePicture({ id, small }: { id: string | undefined; small?: boolean }) {
   const { width } = useWindowDimensions();
   const p = !id || id === 'none' ? null : pictureFor(id);
-  return p ? <PictureBand src={p.src} focus={p.focus} height={Math.min(width * 0.55, 240)} /> : null;
+  return p ? <PictureBand src={p.src} focus={p.focus} height={small ? Math.min(width * 0.4, 170) : Math.min(width * 0.55, 240)} /> : null;
 }
 
 export function PictureBand({ src, focus = 0.5, height, children }: { src: import('react-native').ImageSourcePropType; focus?: number; height: number; children?: React.ReactNode }) {

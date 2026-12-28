@@ -1,17 +1,19 @@
 import React from 'react';
 import { ScrollView } from 'react-native';
 import Constants from 'expo-constants';
+import { RolePicture } from '../today';
 import { useApp } from '../store';
 import { MANUAL } from '../manual';
 import { Body, Card, Header, Label, Screen, Text } from '../ui';
 import History from './History';
 
 export default function ManualScreen({ onBack }: { onBack: () => void }) {
-  const { t, theme, lang } = useApp();
+  const { t, theme, lang, manualImg } = useApp();
   return (
     <Screen>
       <Header title={t.manual} sub={`${t.version} ${Constants.expoConfig?.version ?? ''}`} onBack={onBack} />
-      <ScrollView contentContainerStyle={{ gap: 12, paddingBottom: 12 }} showsVerticalScrollIndicator={false}>
+      <ScrollView style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 12, paddingBottom: 12, paddingHorizontal: 16 }} showsVerticalScrollIndicator={false}>
+        <RolePicture id={manualImg} />
         {MANUAL[lang].map(s => (
           <Card key={s.title}>
             <Label>{s.title}</Label>

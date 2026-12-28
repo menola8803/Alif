@@ -4,7 +4,7 @@ The app shows the section for a new version in the language chosen in Settings. 
 
 ## 0.5.26
 - **The prayer now, also across midnight:** after ʿIshāʾ tomorrow’s Fajr gets the gold border as the next prayer, and before Fajr yesterday’s ʿIshāʾ is marked NOW.
-- **A picture on every page:** under Settings › Pictures you can now choose your own picture for the Qurʾān, Translate, Learn, Dhikr, the Hijri calendar, Ramaḍān, Durūd sharīf, The month’s practices, Khatm al-Khwājagān and Readings – it shows under the page’s title, edge to edge with the same fade as on Today.
+- **A picture on every page:** under Settings › Pictures you can now choose your own picture for the Qurʾān, Translate, Learn, Dhikr, the Hijri calendar, Ramaḍān, Prayer times by month, Ḥurūf, Durūd sharīf, The month’s practices, Khatm al-Khwājagān, Readings, a master of the chain, Reminders, Settings and the manual – it shows under the page’s title, edge to edge with the same fade as on Today.
 - **Clearer names:** the picture roles for the chain are now Golden Chain, left, middle and right.
 
 ## 0.5.25

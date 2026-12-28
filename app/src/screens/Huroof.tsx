@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { ActivityIndicator, Image, Linking, Modal, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { WebView } from 'react-native-webview';
+import { RolePicture } from '../today';
 import { useApp } from '../store';
 import { Route } from '../nav';
 import { ABU_BAKR, HADITH_SUMS, HUROOF_DUA_URL, HUROOF_SOURCE, H_HUMILITY, H_LETTERS, H_SECTIONS, LETTERS_SOURCE, LETTER_ARTICLES, MISSING7, OPENERS, openersWith } from '../core/huroof';
@@ -15,7 +16,7 @@ const TREE_RATIO = 542 / 300;
  * chips jumps to each), with the picture, the letters and the tables; at the end a button opens the whole article.
  */
 export default function HuroofScreen({ onBack, go }: { onBack: () => void; go: (r: Route) => void }) {
-  const { t, theme, lang } = useApp();
+  const { t, theme, lang, huroofImg } = useApp();
   const look = useButtonLook();
   const { width, height } = useWindowDimensions();
   const [big, setBig] = useState(false);
@@ -189,7 +190,8 @@ export default function HuroofScreen({ onBack, go }: { onBack: () => void; go: (
   return (
     <Screen>
       <Header title={t.huroofTitle} sub={t.huroofSub} onBack={onBack} right={<Arabic size={24} selectable={false} color={theme.primary} style={{ lineHeight: 42 }}>حُرُوف</Arabic>} />
-      <ScrollView ref={scroll} contentContainerStyle={{ gap: 12, paddingBottom: 24 }} showsVerticalScrollIndicator={false}>
+      <ScrollView ref={scroll} style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 12, paddingBottom: 24, paddingHorizontal: 16 }} showsVerticalScrollIndicator={false}>
+        <RolePicture id={huroofImg} />
         {/* Contents: tap a part to jump to it. */}
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
           {H_SECTIONS.map((sec, i) => (

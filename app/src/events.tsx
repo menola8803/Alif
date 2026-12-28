@@ -4,6 +4,7 @@
 import React, { useEffect, useMemo } from 'react';
 import { Platform, Pressable, ScrollView, View } from 'react-native';
 import * as Notifications from 'expo-notifications';
+import { RolePicture } from './today';
 import { useApp } from './store';
 import { usePrayer } from './prayer';
 import { upcomingEvents, reminderEvenings } from './core/events';
@@ -56,7 +57,7 @@ const WD: Record<'sv' | 'en', string[]> = { sv: ['sön', 'mån', 'tis', 'ons', '
 
 /** Settings › Reminders: three switches, the time, and what is coming. */
 export function EventsScreen({ onBack }: { onBack: () => void }) {
-  const { t, theme, lang, evFast, evNights, evUrs, evHour, evMinute, setPrefs } = useApp();
+  const { t, theme, lang, evFast, evNights, evUrs, evHour, evMinute, setPrefs, eventsImg } = useApp();
   const { now, hijriOffset } = usePrayer();
   const coming = useMemo(() => upcomingEvents(now, hijriOffset, { fast: evFast, nights: evNights, urs: evUrs }, 45).slice(0, 14),
     [now.toDateString(), hijriOffset, evFast, evNights, evUrs]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -72,7 +73,8 @@ export function EventsScreen({ onBack }: { onBack: () => void }) {
   return (
     <Screen>
       <Header title={t.evTitle} sub={t.evSub} onBack={onBack} />
-      <ScrollView contentContainerStyle={{ gap: 12, paddingBottom: 16 }} showsVerticalScrollIndicator={false}>
+      <ScrollView style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 12, paddingBottom: 16, paddingHorizontal: 16 }} showsVerticalScrollIndicator={false}>
+        <RolePicture id={eventsImg} />
         <Card style={{ gap: 4 }}>
           <Toggle title={t.evFast} on={evFast} onChange={v => turn('evFast', v)} />{sub(t.evFastSub)}
           <Toggle title={t.evNights} on={evNights} onChange={v => turn('evNights', v)} />{sub(t.evNightsSub)}
