@@ -84,22 +84,23 @@ export default function MonthScreen({ onBack, go }: { onBack: () => void; go: (r
   return (
     <Screen>
       <Header title={month.tr} sub={`${t.monthSub} · ${hm.y} AH`} onBack={onBack} />
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: theme.card, borderRadius: 18, borderWidth: 1, borderColor: theme.line, padding: 8 }}>
-        {navBtn('‹', -1, t.monthPrev)}
-        <View style={{ flex: 1, alignItems: 'center' }}>
-          <Text style={{ fontSize: 17, fontWeight: '700', color: theme.ink }}>{`${month.tr} ${hm.y}`}</Text>
-          <Text style={{ fontSize: 12, color: theme.primary }}>{[range, when].filter(Boolean).join(' · ')}</Text>
-        </View>
-        {navBtn('›', 1, t.monthNext)}
-      </View>
-      {/* Twelve dots: the month shown in gold, months with practices in green */}
-      <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 5, marginTop: -6 }}>
-        {MONTHS.map((_, i) => (
-          <View key={i} style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: i + 1 === hm.m ? theme.primary : MONTH_PRACTICES[i + 1] ? theme.good : theme.line }} />
-        ))}
-      </View>
       <ScrollView style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 12, paddingBottom: 12, paddingHorizontal: 16 }} showsVerticalScrollIndicator={false}>
+        {/* Own picture (Settings › Pictures › The month’s practices) above the month, then ‹ month › – they scroll with the page */}
         <RolePicture id={monthImg} />
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: theme.card, borderRadius: 18, borderWidth: 1, borderColor: theme.line, padding: 8 }}>
+          {navBtn('‹', -1, t.monthPrev)}
+          <View style={{ flex: 1, alignItems: 'center' }}>
+            <Text style={{ fontSize: 17, fontWeight: '700', color: theme.ink }}>{`${month.tr} ${hm.y}`}</Text>
+            <Text style={{ fontSize: 12, color: theme.primary }}>{[range, when].filter(Boolean).join(' · ')}</Text>
+          </View>
+          {navBtn('›', 1, t.monthNext)}
+        </View>
+        {/* Twelve dots: the month shown in gold, months with practices in green */}
+        <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 5, marginTop: -6 }}>
+          {MONTHS.map((_, i) => (
+            <View key={i} style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: i + 1 === hm.m ? theme.primary : MONTH_PRACTICES[i + 1] ? theme.good : theme.line }} />
+          ))}
+        </View>
         {!p ? (
           <Card style={{ gap: 6 }}>
             <Text style={{ fontSize: 16, fontWeight: '700', color: theme.ink }}>{t.monthNone}</Text>
