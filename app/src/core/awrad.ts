@@ -103,7 +103,7 @@ export const AWRAD: AwradStep[] = [
     note: { sv: 'Tyst, i hjärtat, lika många gånger som med tungan.', en: 'Silently, by heart, as many times as by tongue.' },
   },
   {
-    id: 'salawat', count: per(100, 300, 1000), countMTF: per(300, 500, 2000), part: 2,
+    id: 'salawat', count: per(100, 300, 1000), countMTF: per(300, 500, 2000), per: 10, part: 2,
     title: { sv: 'Ṣalawāt över Profeten ﷺ', en: 'Ṣalawāt upon the Prophet ﷺ' },
     arabic: SALAWAT_AWRAD2,
     meaning: SALAWAT_MEANING,
