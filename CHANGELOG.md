@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.25
+- **Bönen nu:** i Bönetider per månad har bönen som gäller nu en guldruta med NU och nästa bön en tunn guldkant på dagens rad. Markeringen flyttar sig av sig själv.
+
 ## 0.5.24
 - **Den gyllene kedjan:** alla 41 mästare från Profeten ﷺ till Shaykh Muḥammad ʿĀdil, med enkel historik, ʿurs-dagar och Läs mer på nurmuhammad.com. Egna bilder (upp till tre bredvid varandra) överst med samma toning som på Idag.
 - **Khatm al-Khwājagān** steg för steg med räknare. **Durūd sharīf:** sex ṣalawāt med räknare och mål. **Läsningar:** Daily Dhikr, Dalāʾil al-Khayrāt, Ḥizb al-Aʿẓam, Mawlid, Burda och al-Hamziyya – enkelt förklarat, under Mawlid även Mawlid al-Ḍiyāʾ al-Lāmiʿ och 17 nasheeds från mawlid.se, texterna öppnas från Naqshbandi-sidorna. Allt nås från rutor överst i fliken Dhikr.

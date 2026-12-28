@@ -1,0 +1,12 @@
+import { prayerNow, PrayerDay } from '../src/core/prayer';
+const ok = (c: unknown, m: string) => { if (!c) { console.error('FAIL', m); process.exit(1); } };
+const m = (h: number, mi: number) => h * 60 + mi;
+const d: PrayerDay = { date: '2026-12-28', times: { fajr: m(6, 5), sunrise: m(8, 46), dhuhr: m(11, 50), asr: m(12, 45), maghrib: m(14, 54), isha: m(17, 27) } };
+const r = (h: number, mi: number) => prayerNow(m(h, mi), d);
+ok(r(16, 3).cur === 'maghrib' && r(16, 3).next === 'isha', '16:03 → Maghrib now, ʿIshāʾ next');
+ok(r(5, 0).cur === null && r(5, 0).next === 'fajr', 'before Fajr');
+ok(r(7, 0).cur === 'fajr' && r(7, 0).next === 'dhuhr', 'Fajr until sunrise');
+ok(r(9, 0).cur === null && r(9, 0).next === 'dhuhr', 'none between sunrise and Ẓuhr');
+ok(r(11, 50).cur === 'dhuhr', 'Ẓuhr from its minute');
+ok(r(22, 0).cur === 'isha' && r(22, 0).next === null, 'after ʿIshāʾ');
+console.log('prayernow: all ok');

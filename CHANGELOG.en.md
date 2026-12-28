@@ -2,6 +2,9 @@
 
 The app shows the section for a new version in the language chosen in Settings. Keep this file in step with CHANGELOG.md.
 
+## 0.5.25
+- **The prayer now:** in Prayer times by month, the prayer whose time it is has a gold box with NOW and the next prayer a thin gold border on today’s row. The marking moves by itself.
+
 ## 0.5.24
 - **The Golden Chain:** all 41 masters from the Prophet ﷺ to Shaykh Muḥammad ʿĀdil, with simple biographies, ʿurs days and Read more on nurmuhammad.com. Your own pictures (up to three side by side) at the top with the same fade as on Today.
 - **Khatm al-Khwājagān** step by step with counters. **Durūd sharīf:** six ṣalawāt with counters and goals. **Readings:** Daily Dhikr, Dalāʾil al-Khayrāt, Ḥizb al-Aʿẓam, Mawlid, Burda and al-Hamziyya – explained simply, under Mawlid also the Mawlid al-Ḍiyāʾ al-Lāmiʿ and 17 nasheeds from mawlid.se, the texts open from the Naqshbandi pages. All reached from tiles at the top of the Dhikr tab.

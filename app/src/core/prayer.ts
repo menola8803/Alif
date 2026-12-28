@@ -134,6 +134,17 @@ export function calcDay(date: Date, p: Place, o: PrayerOpts, tz = -new Date(date
   return { date: ymd(date), times: { fajr: m(fajr), sunrise: m(sunrise), dhuhr: m(dhuhr), asr: m(asr), maghrib: m(sunset), isha: m(isha) } };
 }
 
+// ---- The prayer now ----
+// On today's row: the prayer whose time it is (the last of the five that has begun; Fajr ends at sunrise, so
+// between sunrise and Ẓuhr there is none) and the next one today (none after ʿIshāʾ).
+export function prayerNow(mins: number, day: PrayerDay): { cur: PrayerName | null; next: PrayerName | null } {
+  let cur: PrayerName | null = null;
+  for (const k of SALAH) if (day.times[k] <= mins) cur = k;
+  if (cur === 'fajr' && mins >= day.times.sunrise) cur = null;
+  const next = SALAH.find(k => day.times[k] > mins) ?? null;
+  return { cur, next };
+}
+
 // ---- Next prayer ----
 
 /** The next of the five prayers from `now` (looks into tomorrow after ʿIshāʾ). */

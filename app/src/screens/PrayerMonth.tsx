@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text as RNText, View } from 'react-native';
 import { useApp } from '../store';
 import { usePrayer } from '../prayer';
-import { hhmm, PRAYERS, PRAYER_TR, PrayerDay, ymd } from '../core/prayer';
+import { hhmm, PRAYERS, PRAYER_TR, PrayerDay, prayerNow, ymd } from '../core/prayer';
 import { fromHijri, MONTHS, toHijri } from '../core/hijri';
 import { Header, Screen, Text } from '../ui';
 
@@ -15,6 +15,7 @@ const ROW = 50;
 
 /**
  * The prayer times of a whole month, day by day (‹ › change month). Today is marked and scrolled to.
+ * On today's row the prayer whose time it is has a gold box with "now" and the next one a thin gold border.
  * Tap the month's name to switch between the Gregorian month and the Hijri month (kept for next time).
  */
 export default function PrayerMonthScreen({ onBack }: { onBack: () => void }) {
@@ -127,8 +128,9 @@ export default function PrayerMonthScreen({ onBack }: { onBack: () => void }) {
               const h = toHijri(date, hijriOffset);
               const big = hijri ? h.d : date.getDate();
               const small = hijri ? short(date) : h.d === 1 ? MONTHS[h.m - 1].tr.split(' ')[0] : String(h.d);
+              const pn = today ? prayerNow(now.getHours() * 60 + now.getMinutes(), d) : { cur: null, next: null };
               return (
-                <View key={d.date} accessible accessibilityLabel={`${date.getDate()} ${MONTH[lang][date.getMonth()]} · ${h.d} ${MONTHS[h.m - 1].tr} · ${WD[lang][date.getDay()]} · ${PRAYERS.map(k => `${PRAYER_TR[k]} ${hhmm(d.times[k])}`).join(', ')}`}
+                <View key={d.date} accessible accessibilityLabel={`${date.getDate()} ${MONTH[lang][date.getMonth()]} · ${h.d} ${MONTHS[h.m - 1].tr} · ${WD[lang][date.getDay()]} · ${PRAYERS.map(k => `${PRAYER_TR[k]} ${hhmm(d.times[k])}${k === pn.cur ? ` (${t.monthTimesNow})` : k === pn.next ? ` (${t.monthTimesNextPrayer})` : ''}`).join(', ')}`}
                   style={{ height: ROW, flexDirection: 'row', alignItems: 'center', backgroundColor: today ? theme.primary + '24' : i % 2 ? theme.bg : 'transparent',
                     borderTopWidth: today ? 1 : 0, borderBottomWidth: 1, borderColor: today ? theme.primary : theme.line }}>
                   <View style={{ width: 46, alignItems: 'center' }}>
@@ -136,9 +138,23 @@ export default function PrayerMonthScreen({ onBack }: { onBack: () => void }) {
                     <RNText style={{ fontSize: 10, fontWeight: fri ? '700' : '400', color: fri ? theme.primary : theme.muted, lineHeight: 12 }}>{WD[lang][date.getDay()]}</RNText>
                     <RNText numberOfLines={1} style={{ fontSize: 8.5, color: theme.muted, opacity: 0.8, lineHeight: 11 }}>{small}</RNText>
                   </View>
-                  {PRAYERS.map(k => (
-                    <RNText key={k} style={[cell, { fontSize: 13, fontWeight: k === 'sunrise' ? '400' : '600', color: k === 'sunrise' ? theme.muted : theme.ink }]}>{hhmm(d.times[k])}</RNText>
-                  ))}
+                  {PRAYERS.map(k => {
+                    const txt = <RNText style={[cell, { flex: 0, fontSize: 13, fontWeight: k === pn.cur ? '800' : k === 'sunrise' ? '400' : '600', color: k === pn.cur ? theme.onPrimary : k === 'sunrise' ? theme.muted : theme.ink }]}>{hhmm(d.times[k])}</RNText>;
+                    if (k === pn.cur) return (
+                      <View key={k} style={{ flex: 1, alignItems: 'center' }}>
+                        <View style={{ alignItems: 'center', paddingHorizontal: 4, paddingVertical: 2, borderRadius: 8, backgroundColor: theme.primary }}>
+                          {txt}
+                          <RNText style={{ fontSize: 8.5, fontWeight: '800', color: theme.onPrimary, lineHeight: 10, letterSpacing: 0.5 }}>{t.monthTimesNow.toUpperCase()}</RNText>
+                        </View>
+                      </View>
+                    );
+                    if (k === pn.next) return (
+                      <View key={k} style={{ flex: 1, alignItems: 'center' }}>
+                        <View style={{ paddingHorizontal: 3, paddingVertical: 3, borderRadius: 8, borderWidth: 1, borderColor: theme.primary }}>{txt}</View>
+                      </View>
+                    );
+                    return <View key={k} style={{ flex: 1, alignItems: 'center' }}>{txt}</View>;
+                  })}
                 </View>
               );
             })}
