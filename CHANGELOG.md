@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.26
+- **Bild i Koranen:** välj en egen bild för Koranen under Inställningar › Bilder – den visas under rubriken i fliken Koranen, kant till kant med toning.
+- **Tydligare namn:** bildrollerna för kedjan heter nu Gyllene kedjan, vänster, mitten och höger.
+
 ## 0.5.25
 - **Bönen nu:** i Bönetider per månad har bönen som gäller nu en guldruta med NU och nästa bön en tunn guldkant på dagens rad. Markeringen flyttar sig av sig själv.
 

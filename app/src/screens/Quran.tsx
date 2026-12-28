@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, ScrollView, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { useApp } from '../store';
 import { SURAHS } from '../core/quran';
@@ -9,6 +9,8 @@ import { SurahDownload } from '../quranParts';
 import { useRecitation } from '../recitation';
 import { Arabic, Card, PageTitle, Segmented, SmallBtn, TAB_SPACE, Text, TextInput } from '../ui';
 import { JUZ, SAJDA, juzRange } from '../core/juz';
+import { pictureFor } from '../pictures';
+import { PictureBand } from '../today';
 
 /** Eight-pointed star with a number in it (verse and sūra numbers). */
 export function StarNum({ n, size = 40, hideNumber }: { n: number; size?: number; hideNumber?: boolean }) {
@@ -24,7 +26,9 @@ export function StarNum({ n, size = 40, hideNumber }: { n: number; size?: number
 }
 
 export default function Quran({ open, openJuz, onAwrad, onGear, glow }: { open: (n: number, ayah?: number) => void; openJuz: (n: number) => void; onAwrad: () => void; onGear: () => void; glow: boolean }) {
-  const { t, theme, lastRead, bookmarks, quranView, setPrefs } = useApp();
+  const { t, theme, lastRead, bookmarks, quranView, setPrefs, quranImg } = useApp();
+  const { width } = useWindowDimensions();
+  const pic = quranImg === 'none' ? null : pictureFor(quranImg);
   const lib = useQuran();
   const rec = useRecitation();
   const [q, setQ] = useState('');
@@ -37,6 +41,8 @@ export default function Quran({ open, openJuz, onAwrad, onGear, glow }: { open: 
   return (
     <View style={{ flex: 1, gap: 12 }}>
       <PageTitle title={t.quranTitle} sub={t.quranSub} onGear={onGear} glow={glow} />
+      {/* Own picture under the title (Settings › Pictures › Qurʾān), edge to edge with the fade above and below */}
+      {pic ? <PictureBand src={pic.src} focus={pic.focus} height={Math.min(width * 0.55, 240)} /> : null}
       {lastRead ? (
         <Pressable accessibilityRole="button" onPress={() => open(lastRead.n, lastRead.ayah)}
           style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 20, borderWidth: 1, borderColor: theme.line, backgroundColor: theme.card, opacity: pressed ? 0.85 : 1 })}>

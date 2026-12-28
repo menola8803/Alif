@@ -2,6 +2,10 @@
 
 The app shows the section for a new version in the language chosen in Settings. Keep this file in step with CHANGELOG.md.
 
+## 0.5.26
+- **Picture in the Qurʾān:** choose your own picture for the Qurʾān under Settings › Pictures – it shows under the title of the Qurʾān tab, edge to edge with a fade.
+- **Clearer names:** the picture roles for the chain are now Golden Chain, left, middle and right.
+
 ## 0.5.25
 - **The prayer now:** in Prayer times by month, the prayer whose time it is has a gold box with NOW and the next prayer a thin gold border on today’s row. The marking moves by itself.
 
