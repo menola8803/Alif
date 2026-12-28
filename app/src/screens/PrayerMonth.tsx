@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text as RNText, View } from 'react-native';
 import { useApp } from '../store';
 import { usePrayer } from '../prayer';
-import { hhmm, PRAYERS, PRAYER_TR, PrayerDay, prayerNow, ymd } from '../core/prayer';
+import { hhmm, PRAYERS, PRAYER_TR, PrayerDay, PrayerName, prayerNow, ymd } from '../core/prayer';
 import { fromHijri, MONTHS, toHijri } from '../core/hijri';
 import { Header, Screen, Text } from '../ui';
 
@@ -15,7 +15,7 @@ const ROW = 50;
 
 /**
  * The prayer times of a whole month, day by day (‹ › change month). Today is marked and scrolled to.
- * On today's row the prayer whose time it is has a gold box with "now" and the next one a thin gold border.
+ * The prayer whose time it is has a gold box with "now" and the next one a thin gold border (after ʿIshāʾ: tomorrow's Fajr).
  * Tap the month's name to switch between the Gregorian month and the Hijri month (kept for next time).
  */
 export default function PrayerMonthScreen({ onBack }: { onBack: () => void }) {
@@ -93,6 +93,21 @@ export default function PrayerMonthScreen({ onBack }: { onBack: () => void }) {
     span = a && b ? `${short(a)}${a.getFullYear() !== b.getFullYear() ? ` ${a.getFullYear()}` : ''} – ${short(b)} ${b.getFullYear()}` : '';
   }
 
+  // Which row and prayer is now, and which is next. After ʿIshāʾ the next one is tomorrow's Fajr (on the next row),
+  // and before Fajr the prayer whose time it is is yesterday's ʿIshāʾ (on the row above).
+  const mark: Record<string, { cur?: PrayerName; next?: PrayerName }> = {};
+  const todayRow = days?.find(x => x.day.date === todayKey);
+  if (todayRow) {
+    const mins = now.getHours() * 60 + now.getMinutes();
+    const pn = prayerNow(mins, todayRow.day);
+    const yKey = ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1));
+    const tKey = ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+    if (pn.cur) mark[todayKey] = { cur: pn.cur };
+    else if (mins < todayRow.day.times.fajr) mark[yKey] = { cur: 'isha' };
+    if (pn.next) mark[todayKey] = { ...mark[todayKey], next: pn.next };
+    else mark[tKey] = { ...mark[tKey], next: 'fajr' };
+  }
+
   const navBtn = (label: string, n: number, a11y: string) => (
     <Pressable accessibilityRole="button" accessibilityLabel={a11y} onPress={() => step(n)} hitSlop={6}
       style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 12, borderWidth: 1, borderColor: theme.primary + '88', backgroundColor: theme.chip, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.7 : 1 })}>
@@ -128,7 +143,7 @@ export default function PrayerMonthScreen({ onBack }: { onBack: () => void }) {
               const h = toHijri(date, hijriOffset);
               const big = hijri ? h.d : date.getDate();
               const small = hijri ? short(date) : h.d === 1 ? MONTHS[h.m - 1].tr.split(' ')[0] : String(h.d);
-              const pn = today ? prayerNow(now.getHours() * 60 + now.getMinutes(), d) : { cur: null, next: null };
+              const pn = mark[d.date] ?? {};
               return (
                 <View key={d.date} accessible accessibilityLabel={`${date.getDate()} ${MONTH[lang][date.getMonth()]} · ${h.d} ${MONTHS[h.m - 1].tr} · ${WD[lang][date.getDay()]} · ${PRAYERS.map(k => `${PRAYER_TR[k]} ${hhmm(d.times[k])}${k === pn.cur ? ` (${t.monthTimesNow})` : k === pn.next ? ` (${t.monthTimesNextPrayer})` : ''}`).join(', ')}`}
                   style={{ height: ROW, flexDirection: 'row', alignItems: 'center', backgroundColor: today ? theme.primary + '24' : i % 2 ? theme.bg : 'transparent',
