@@ -77,11 +77,11 @@ export function DalailPartScreen({ id, onBack, go }: { id: string; onBack: () =>
     return () => { setPrefs({ dalailPos: { ...(dalailPos ?? {}), [id]: pos.current } }); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const onViewable = useRef(({ viewableItems }: { viewableItems: { index: number | null }[] }) => {
-    const first = viewableItems[0]?.index;
+  const onViewable = useRef(({ viewableItems }: { viewableItems: { item: Row }[] }) => {
+    const idx = viewableItems.map(v => Number(v.item.key));
     // Read to the end: next time the part opens from the start.
-    if (viewableItems.some(v => v.index === rowsLen.current - 1)) pos.current = 0;
-    else if (typeof first === 'number') pos.current = first;
+    if (idx.includes(rowsLen.current - 1)) pos.current = 0;
+    else if (idx.length) pos.current = idx[0];
   });
 
   const render = ({ item: r }: { item: Row }) => {
