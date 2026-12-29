@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef } from 'react';
-import { FlatList, Pressable, ScrollView, View, ViewToken } from 'react-native';
+import { FlatList, Pressable, ScrollView, View } from 'react-native';
 import { useApp } from '../store';
 import { Route } from '../nav';
 import { AFTER, BEFORE, DAYS, DalailItem, dalailPart, nextPart, pieces, todayPart } from '../core/dalail';
@@ -77,7 +77,7 @@ export function DalailPartScreen({ id, onBack, go }: { id: string; onBack: () =>
     return () => { setPrefs({ dalailPos: { ...(dalailPos ?? {}), [id]: pos.current } }); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const onViewable = useRef(({ viewableItems }: { viewableItems: ViewToken[] }) => {
+  const onViewable = useRef(({ viewableItems }: { viewableItems: { index: number | null }[] }) => {
     const first = viewableItems[0]?.index;
     // Read to the end: next time the part opens from the start.
     if (viewableItems.some(v => v.index === rowsLen.current - 1)) pos.current = 0;
