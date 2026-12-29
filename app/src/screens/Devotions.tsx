@@ -106,7 +106,7 @@ export function ReadingsScreen({ onBack, go }: { onBack: () => void; go: (r: Rou
             {r.songs ? (
               <Pressable accessibilityRole="button" accessibilityState={{ expanded: open === r.id }} onPress={() => setOpen(open === r.id ? '' : r.id)}
                 style={{ flexDirection: 'row', alignItems: 'center', minHeight: 40, borderTopWidth: 1, borderTopColor: theme.line, marginTop: 4 }}>
-                <Text style={{ flex: 1, fontSize: 14, fontWeight: '700', color: theme.primary }}>{t.readSongs.replace('{n}', String(r.songs.length))}</Text>
+                <Text style={{ flex: 1, fontSize: 14, fontWeight: '700', color: theme.primary }}>{(r.list === 'parts' ? t.readParts : t.readSongs).replace('{n}', String(r.songs.length))}</Text>
                 <Text style={{ fontSize: 16, color: theme.primary }}>{open === r.id ? '⌃' : '⌄'}</Text>
               </Pressable>
             ) : null}

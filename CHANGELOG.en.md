@@ -3,6 +3,7 @@
 The app shows the section for a new version in the language chosen in Settings. Keep this file in step with CHANGELOG.md.
 
 ## 0.5.26
+- **Dalāʾil al-Khayrāt:** all parts from dalailalkhayrat.com – opening duʿāʾ, intention, the Names, ḥizb 1–8 and closing duʿāʾ – with Arabic, transliteration, English and audio, inside Alif.
 - **Daily Awrad:** the ṣalawāt (100/300/1000) count 10 per tap.
 - **The prayer now, also across midnight:** after ʿIshāʾ tomorrow’s Fajr gets the gold border as the next prayer, and before Fajr yesterday’s ʿIshāʾ is marked NOW.
 - **A picture on every page:** under Settings › Pictures you can now choose your own picture for the Qurʾān, Translate, Learn, Dhikr, the Hijri calendar, Ramaḍān, Prayer times by month, Ḥurūf, Durūd sharīf, The month’s practices, Khatm al-Khwājagān, Readings, a master of the chain, Reminders, Settings and the manual – it shows under the page’s title, edge to edge with the same fade as on Today.

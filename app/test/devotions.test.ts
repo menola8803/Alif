@@ -37,3 +37,6 @@ console.log('devotions: all ok');
 const m = READINGS.find(r => r.id === 'mawlid')!;
 ok(m.songs?.length === 17 && m.songs.every(s => s.url.startsWith('https://mawlid.se/nasheed/') && s.ar && s.tr), '17 nasheeds');
 console.log('mawlid: ok');
+const dl = READINGS.find(r => r.id === 'dalail')!;
+ok(dl.list === 'parts' && dl.songs?.length === 13 && dl.songs.every(s => s.url.startsWith('https://www.dalailalkhayrat.com/')), 'dalail parts');
+console.log('dalail: ok');
