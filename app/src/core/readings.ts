@@ -6,7 +6,9 @@ export type Reading = { id: string; title: string; ar: string; what: T; when: T;
   // Nasheeds and qaṣīdas sung with it, each on its own page (Arabic, transliteration, English)
   songs?: { ar: string; tr: string; url: string }[];
   // What the list is called: nasheeds (default) or the parts of a book
-  list?: 'parts' };
+  list?: 'parts';
+  // A reader inside Alif for the whole text
+  reader?: 'dalail' };
 
 const DALAIL = 'https://www.dalailalkhayrat.com/';
 
@@ -20,26 +22,11 @@ export const READINGS: Reading[] = [
   { id: 'dalail', title: 'Dalāʾil al-Khayrāt', ar: 'دَلَائِلُ الخَيْرَات',
     what: { sv: 'Imām al-Jazūlīs (d. 870 AH) samling av ṣalawāt över Profeten ﷺ – en av de mest lästa i världen. Den är delad i delar för veckans dagar.', en: 'Imām al-Jazūlī’s (d. 870 AH) collection of ṣalawāt upon the Prophet ﷺ – one of the most read in the world. It is divided into parts for the days of the week.' },
     when: { sv: 'En del (ḥizb) om dagen – en del av Naqshbandi-vägens dagliga övningar. Om man inte hinner: ṣalawāt 100 gånger i stället.', en: 'One part (ḥizb) a day – part of the daily practice of the Naqshbandi Way. If there is no time: ṣalawāt 100 times instead.' },
-    links: [{ name: 'dalailalkhayrat.com', url: DALAIL },
+    links: [{ name: 'dalailalkhayrat.com (ljud / audio)', url: DALAIL },
       { name: 'nurmuhammad.com – Dalailul Khairat (PDF)', url: 'https://nurmuhammad.com/wp-content/uploads/DALAILUKhairat-Transliteration_English.pdf' },
       { name: 'Sufi Hub – A Guide to Dalailul Khayrat', url: 'https://sufihub.com/a-guide-to-dalailul-khayrat/' }],
-    // Each part on its own page at dalailalkhayrat.com: Arabic, transliteration and English, with audio
-    list: 'parts',
-    songs: ([
-      ['دُعَاءُ الافْتِتَاح', 'Duʿāʾ al-Iftitāḥ', 'duas.php?dua=opening'],
-      ['دُعَاءُ النِّيَّة', 'Niyya', 'duas.php?dua=intention'],
-      ['أَسْمَاءُ اللّٰهِ الحُسْنَى', 'Asmāʾ Allāh al-Ḥusnā', 'names.php?names=Allah'],
-      ['أَسْمَاءُ النَّبِيِّ ﷺ', 'Asmāʾ an-Nabī ﷺ', 'names.php?names=RasoolSAW'],
-      ['الحِزْبُ الأَوَّل', 'Ḥizb 1', 'parts.php?part=1'],
-      ['الحِزْبُ الثَّانِي', 'Ḥizb 2', 'parts.php?part=2'],
-      ['الحِزْبُ الثَّالِث', 'Ḥizb 3', 'parts.php?part=3'],
-      ['الحِزْبُ الرَّابِع', 'Ḥizb 4', 'parts.php?part=4'],
-      ['الحِزْبُ الخَامِس', 'Ḥizb 5', 'parts.php?part=5'],
-      ['الحِزْبُ السَّادِس', 'Ḥizb 6', 'parts.php?part=6'],
-      ['الحِزْبُ السَّابِع', 'Ḥizb 7', 'parts.php?part=7'],
-      ['الحِزْبُ الثَّامِن', 'Ḥizb 8', 'parts.php?part=8'],
-      ['دُعَاءُ الخَتْم', 'Duʿāʾ al-Khatm', 'duas.php?dua=completion'],
-    ] as const).map(([ar, tr, id]) => ({ ar, tr, url: DALAIL + id })) },
+    // Read in Alif (screens/Dalail.tsx): the Arabic with transliteration, like the Qurʾān
+    reader: 'dalail' },
   { id: 'hizb', title: 'Ḥizb al-Aʿẓam', ar: 'الحِزْبُ الأَعْظَم',
     what: { sv: 'Mullā ʿAlī al-Qārīs (d. 1014 AH) samling av duʿā ur Koranen och ḥadīth – ”den största wirden”. Den är delad i sju delar, en för varje veckodag.', en: 'Mullā ʿAlī al-Qārī’s (d. 1014 AH) collection of duʿās from the Qurʾān and ḥadīth – “the supreme wird”. It is divided into seven parts, one for each day of the week.' },
     when: { sv: 'Dagens del. Den ingår i Istanbul-utgåvan av Naqshbandi-wirderna tillsammans med Dalāʾil al-Khayrāt.', en: 'The day’s part. It is in the Istanbul edition of the Naqshbandi litanies together with Dalāʾil al-Khayrāt.' },

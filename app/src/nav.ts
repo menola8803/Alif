@@ -36,6 +36,8 @@ export type Route =
   | { name: 'khatm' }
   | { name: 'durud' }
   | { name: 'readings' }
+  | { name: 'dalail' }
+  | { name: 'dalailPart'; id: string }
   | { name: 'events' }
   | { name: 'prayerMonth' }
   | { name: 'pictures' }

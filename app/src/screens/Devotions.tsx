@@ -101,6 +101,7 @@ export function ReadingsScreen({ onBack, go }: { onBack: () => void; go: (r: Rou
             <Body muted>{r.when[lang]}</Body>
             <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
               {r.awrad ? <SmallBtn title={t.readInApp} onPress={() => go({ name: 'awrad' })} /> : null}
+              {r.reader === 'dalail' ? <SmallBtn title={t.dalailRead} onPress={() => go({ name: 'dalail' })} /> : null}
               {r.links.map(l => <SmallBtn key={l.url} title={l.name} onPress={() => openSource(go, l.url, r.title)} />)}
             </View>
             {r.songs ? (

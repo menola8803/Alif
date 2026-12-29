@@ -235,7 +235,7 @@ export function WidgetSettingsScreen({ onBack, go }: { onBack: () => void; go: (
  * screen), Today (the top of Today) or Awrad (under the Daily Awrad title); the choices show as labels in the corner.
  * Tap a picture with labels to take its choices away. Pictures are read in from Download/Alif/Pictures.
  */
-type Role = 'startImg' | 'todayImg' | 'quranImg' | 'translateImg' | 'learnImg' | 'dhikrImg' | 'hijriImg' | 'ramadanImg' | 'prayerMonthImg' | 'huroofImg' | 'shaykhImg' | 'eventsImg' | 'settingsImg' | 'manualImg' | 'awradImg' | 'durudImg' | 'monthImg' | 'khatmImg' | 'readingsImg' | 'chainImg1' | 'chainImg2' | 'chainImg3';
+type Role = 'startImg' | 'todayImg' | 'quranImg' | 'translateImg' | 'learnImg' | 'dhikrImg' | 'hijriImg' | 'ramadanImg' | 'dalailImg' | 'prayerMonthImg' | 'huroofImg' | 'shaykhImg' | 'eventsImg' | 'settingsImg' | 'manualImg' | 'awradImg' | 'durudImg' | 'monthImg' | 'khatmImg' | 'readingsImg' | 'chainImg1' | 'chainImg2' | 'chainImg3';
 export function PicturesScreen({ onBack }: { onBack: () => void }) {
   const app = useApp();
   const { t, theme, setPrefs, picFolderMade } = app;
@@ -249,7 +249,7 @@ export function PicturesScreen({ onBack }: { onBack: () => void }) {
   const lib = useMemo(() => libraryPictures(), [ver]); // eslint-disable-line react-hooks/exhaustive-deps
   const all = [...PICTURES, ...lib];
   const ROLES: [Role, string, string][] = [['startImg', t.picRoleStart, 'animated'], ['todayImg', t.picRoleToday, 'none'], ['quranImg', t.picRoleQuran, 'none'], ['translateImg', t.tabTranslate, 'none'], ['learnImg', t.tabLearn, 'none'], ['dhikrImg', t.tabDhikr, 'none'], ['hijriImg', t.hijriCalendar, 'none'], ['ramadanImg', t.ramTab, 'none'], ['prayerMonthImg', t.monthTimesTitle, 'none'], ['huroofImg', t.huroofTitle, 'none'],
-    ['awradImg', t.picRoleAwrad, 'none'], ['durudImg', t.durudTitle, 'none'], ['monthImg', t.monthPracticesTitle, 'none'], ['khatmImg', t.khatmTitle, 'none'], ['readingsImg', t.readTitle, 'none'], ['shaykhImg', t.picRoleShaykh, 'none'], ['eventsImg', t.evTitle, 'none'], ['settingsImg', t.settings, 'none'], ['manualImg', t.manual, 'none'],
+    ['awradImg', t.picRoleAwrad, 'none'], ['durudImg', t.durudTitle, 'none'], ['monthImg', t.monthPracticesTitle, 'none'], ['khatmImg', t.khatmTitle, 'none'], ['readingsImg', t.readTitle, 'none'], ['dalailImg', 'Dalāʾil al-Khayrāt', 'none'], ['shaykhImg', t.picRoleShaykh, 'none'], ['eventsImg', t.evTitle, 'none'], ['settingsImg', t.settings, 'none'], ['manualImg', t.manual, 'none'],
     ['chainImg1', t.picRoleChainL, 'none'], ['chainImg2', t.picRoleChainM, 'none'], ['chainImg3', t.picRoleChainR, 'none']];
   const rolesOf = (id: string) => ROLES.filter(([k]) => app[k] === id);
   const toggle = (id: string, k: Role, empty: string) => setPrefs({ [k]: app[k] === id ? empty : id } as never);

@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.5.26
-- **Dalāʾil al-Khayrāt:** alla delar från dalailalkhayrat.com – öppningsduʿā, avsikt, namnen, ḥizb 1–8 och avslutande duʿā – med arabiska, translitteration, engelska och ljud, i Alif.
+- **Dalāʾil al-Khayrāt i Alif:** hela boken på arabiska – före, veckans sju delar (dagens i guld) och efter – med translitteration under varje stycke som i Koranen, samma brytare och zoom, och läsningen fortsätter där du slutade.
 - **Daily Awrad:** ṣalawāt (100/300/1000) räknas 10 per tryck.
 - **Bönen nu, även över midnatt:** efter ʿIshāʾ får morgondagens Fajr guldkanten som nästa bön, och före Fajr är gårdagens ʿIshāʾ markerad med NU.
 - **Bild på varje sida:** under Inställningar › Bilder kan du nu välja en egen bild för Koranen, Översätt, Lär dig, Dhikr, Hijri-kalendern, Ramaḍān, Bönetider per månad, Ḥurūf, Durūd sharīf, Månadens övningar, Khatm al-Khwājagān, Läsningar, en mästare i kedjan, Påminnelser, Inställningar och manualen – den visas under sidans rubrik, kant till kant med samma toning som på Idag.

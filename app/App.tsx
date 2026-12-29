@@ -38,6 +38,7 @@ import MonthScreen from './src/screens/Month';
 import PrayerMonthScreen from './src/screens/PrayerMonth';
 import ChainScreen, { ShaykhScreen } from './src/screens/Chain';
 import { DurudScreen, KhatmScreen, ReadingsScreen } from './src/screens/Devotions';
+import DalailScreen, { DalailPartScreen } from './src/screens/Dalail';
 import { EventsManager, EventsScreen } from './src/events';
 import ManualScreen, { HistoryScreen, PrivacyScreen } from './src/screens/Manual';
 import { ReminderManager } from './src/reminder';
@@ -147,6 +148,8 @@ function Content({ splashDone }: { splashDone: boolean }) {
       case 'khatm': return <KhatmScreen onBack={pop} go={push} />;
       case 'durud': return <DurudScreen onBack={pop} go={push} />;
       case 'readings': return <ReadingsScreen onBack={pop} go={push} />;
+      case 'dalail': return <DalailScreen onBack={pop} go={push} />;
+      case 'dalailPart': return <DalailPartScreen key={r.id} id={r.id} onBack={pop} go={push} />;
       case 'events': return <EventsScreen onBack={pop} />;
       case 'prayerMonth': return <PrayerMonthScreen onBack={pop} />;
       case 'month': return <MonthScreen onBack={pop} go={push} />;
@@ -192,7 +195,7 @@ function Root() {
 }
 
 /** Pages where the screen stays on while reading (with the Qur'an and Learn tabs). */
-const READING: string[] = ['surah', 'juz', 'awrad', 'month', 'khatm', 'durud', 'chain', 'shaykh', 'readings', 'letter', 'signs', 'cards', 'huroof', 'article'];
+const READING: string[] = ['surah', 'juz', 'awrad', 'month', 'khatm', 'durud', 'chain', 'shaykh', 'readings', 'dalail', 'dalailPart', 'letter', 'signs', 'cards', 'huroof', 'article'];
 
 export default function App() {
   return (
