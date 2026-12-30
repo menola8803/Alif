@@ -2,6 +2,9 @@
 
 The app shows the section for a new version in the language chosen in Settings. Keep this file in step with CHANGELOG.md.
 
+## 0.5.27
+- **Pictures:** the "Use for" menu fits the screen – two choices per row and the list scrolls, so every choice (the Golden Chain too) can be reached.
+
 ## 0.5.26
 - **Dalāʾil al-Khayrāt in Alif:** the whole book in Arabic – before, the seven parts of the week (today’s in gold) and after – with transliteration under every piece as in the Qurʾān, the same switches and zoom, and reading goes on where you stopped.
 - **Daily Awrad:** the ṣalawāt (100/300/1000) count 10 per tap.

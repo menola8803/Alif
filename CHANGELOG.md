@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.27
+- **Bilder:** menyn "Använd till" får plats på skärmen – två val per rad och listan rullar, så alla val (också Gyllene kedjan) går att nå.
+
 ## 0.5.26
 - **Dalāʾil al-Khayrāt i Alif:** hela boken på arabiska – före, veckans sju delar (dagens i guld) och efter – med translitteration under varje stycke som i Koranen, samma brytare och zoom, och läsningen fortsätter där du slutade.
 - **Daily Awrad:** ṣalawāt (100/300/1000) räknas 10 per tryck.
