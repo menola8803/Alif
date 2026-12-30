@@ -102,7 +102,7 @@ export function DalailPartScreen({ id, onBack, go }: { id: string; onBack: () =>
           <StarNum n={r.n ?? 0} size={34} />
           <View style={{ flex: 1 }}><Arabic size={Math.round(arabicSize * z)}>{a}</Arabic></View>
         </View>
-        {showTranslit ? <Text selectable style={{ fontSize: 15.5 * z, lineHeight: 23 * z, color: theme.accent, fontWeight: '500' }}>{transliterate(a, { scheme, mode })}</Text> : null}
+        {showTranslit && !p.plain ? <Text selectable style={{ fontSize: 15.5 * z, lineHeight: 23 * z, color: theme.accent, fontWeight: '500' }}>{transliterate(a, { scheme, mode })}</Text> : null}
         {showTranslation && r.item.en ? <Body style={{ fontSize: 15 * z, lineHeight: 22 * z }}>{lang === 'sv' ? r.item.sv ?? r.item.en : r.item.en}</Body> : null}
       </View>
     );
@@ -127,7 +127,7 @@ export function DalailPartScreen({ id, onBack, go }: { id: string; onBack: () =>
             ListHeaderComponent={
               <View style={{ gap: 10, paddingBottom: 6 }}>
                 <Card style={{ paddingVertical: 10, gap: 0 }}>
-                  <Toggle title={t.showTranslit} on={showTranslit} onChange={v => setPrefs({ showTranslit: v })} />
+                  {!p.plain ? <Toggle title={t.showTranslit} on={showTranslit} onChange={v => setPrefs({ showTranslit: v })} /> : null}
                   {hasEn ? <Toggle title={t.dalailMeaning} on={showTranslation} onChange={v => setPrefs({ showTranslation: v })} /> : null}
                   {p.plain ? <Text style={{ fontSize: 12.5, color: theme.muted, paddingVertical: 6 }}>{t.dalailPlain}</Text> : null}
                   {mw ? <View style={{ flexDirection: 'row', paddingTop: 8 }}><SmallBtn title={t.dalailMW} onPress={() => Linking.openURL(muhammadanWay(mw)).catch(() => {})} /></View> : null}
