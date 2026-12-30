@@ -56,6 +56,17 @@ export const READINGS: Reading[] = [
     what: { sv: 'Al-Būṣīrīs andra stora dikt om Profeten ﷺ, som nurmuhammad.com rekommenderar i Rabīʿ al-Awwal.', en: 'Al-Būṣīrī’s other great poem on the Prophet ﷺ, which nurmuhammad.com recommends in Rabīʿ al-Awwal.' },
     when: { sv: 'Rabīʿ al-Awwal.', en: 'Rabīʿ al-Awwal.' },
     links: [{ name: 'nurmuhammad.com – Al Qasidatul Hamziya (PDF)', url: 'https://nurmuhammad.com/wp-content/uploads/Al-Qasidatul-Hamziya-20250903-.pdf' }] },
+  { id: 'iksir', title: 'Durūd Iksīr al-Aʿẓam', ar: 'دُرُودُ إِكْسِيرِ الأَعْظَم',
+    what: { sv: '”Den största elixiren”: en lång ṣalawāt tillägnad Sayyidinā al-Ghawth al-Aʿẓam (ʿAbd al-Qādir al-Jīlānī). Varje rad ber om välsignelse över Profeten ﷺ, en välsignelse genom vilken Allāh tar emot våra böner, förlåter synder och stärker tron.', en: '“The greatest elixir”: a long ṣalawāt dedicated to Sayyidinā al-Ghawth al-Aʿẓam (ʿAbd al-Qādir al-Jīlānī). Each line asks blessings on the Prophet ﷺ, a blessing through which Allāh accepts our prayers, forgives sins and strengthens faith.' },
+    when: { sv: 'Med Dalāʾil al-Khayrāt, i samlingen i Muhammadan Way.', en: 'With Dalāʾil al-Khayrāt, in the Muhammadan Way collection.' },
+    links: [{ name: 'Muhammadan Way (nurmuhammad.com)', url: muhammadanWay(12) }] },
+  { id: 'ibnarabi', title: 'Duʿāʾ Ibn al-ʿArabī', ar: 'دُعَاءُ ابْنِ العَرَبِي',
+    what: { sv: 'Ḥizb ad-Dawr al-Aʿlā av Shaykh al-Akbar Muḥyiddīn Ibn al-ʿArabī: en duʿā om skydd – ”O Levande, O Självbestående, hos Dig söker jag skydd” – med Allāhs namn två och två.', en: 'Ḥizb ad-Dawr al-Aʿlā of Shaykh al-Akbar Muḥyiddīn Ibn al-ʿArabī: a duʿāʾ for protection – “O Ever-Living, O Self-Subsisting, in You I seek protection” – with the Names of Allāh two by two.' },
+    when: { sv: 'En eller två gånger om dagen.', en: 'Once or twice a day.' },
+    links: [{ name: 'Muhammadan Way (nurmuhammad.com)', url: muhammadanWay(13) }] },
 ];
 
 export const isPdf = (url: string) => /\.pdf(\?|$)/i.test(url);
+export const isOutside = (url: string) => url.startsWith('https://app.nurmuhammad.com/');
+/** A part of the Dalāʾil collection in the Muhammadan Way app (nurmuhammad.com): 1–7 the days, 8 Monday part 2, 9 the intention, 10 the Names of Allāh, 11 the names of the Prophet ﷺ, 12 Durūd Iksīr al-Aʿẓam, 13 Duʿāʾ Ibn al-ʿArabī. */
+export function muhammadanWay(n: number) { return `https://app.nurmuhammad.com/app/dalailulkhairat/${n}/1`; }

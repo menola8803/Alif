@@ -2,6 +2,11 @@
 
 The app shows the section for a new version in the language chosen in Settings. Keep this file in step with CHANGELOG.md.
 
+## 0.5.28
+- **Dalāʾil al-Khayrāt, more:** the eighth part (Monday, part 2), al-Wāḥid and al-Aḥad that were missing among the Names of Allāh, and the meaning of all the Names of Allāh in English and Swedish.
+- **Muhammadan Way:** the button English in Muhammadan Way in every part opens the same part in nurmuhammad.com’s app with English.
+- **Readings:** Durūd Iksīr al-Aʿẓam and Duʿāʾ Ibn al-ʿArabī (Ḥizb ad-Dawr al-Aʿlā).
+
 ## 0.5.27
 - **Pictures:** the "Use for" menu fits the screen – two choices per row and the list scrolls, so every choice (the Golden Chain too) can be reached.
 

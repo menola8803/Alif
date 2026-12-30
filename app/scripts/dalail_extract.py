@@ -33,4 +33,20 @@ for pid, f, sv, en in PARTS:
         items.append({'h': t} if m.group(1).startswith('h') else {'a': t})
     res.append({'id': pid, 'sv': sv, 'en': en, 'ar': ar_title, 'items': items})
     print(pid, ar_title, len(items), sum(1 for i in items if 'h' in i), file=sys.stderr)
+# --- Fixes and additions ---
+import sys as _s; _s.path.insert(0, __import__('os').path.dirname(__file__)); from names_meanings import M
+allah = next(p for p in res if p['id'] == 'allah')
+# This copy lacks al-Wāḥid and al-Aḥad (after al-Mājid), as in the OpenITI text of the book
+i = next(k for k, x in enumerate(allah['items']) if x.get('a', '').startswith('المَاجِدُ'))
+allah['items'][i+1:i+1] = [{'a': 'الوَاحِدُ جَلَّ جَلَالُهُ'}, {'a': 'الأَحَدُ جَلَّ جَلَالُهُ'}]
+# Meanings of Allāh and the 99 Names
+k = 0
+for x in allah['items']:
+    if 'جَلَّ جَلَال' in x.get('a', '') and k < len(M):
+        x['en'], x['sv'] = M[k]; k += 1
+assert k == 100, k
+# The eighth part (read on the second Monday): missing in this copy; from OpenITI (0870Jazuli.DalailKhayrat.IAC00117-ara2), without vowels
+h8 = json.load(open(sys.argv[3], encoding='utf-8'))
+mon2 = {'id': 'mon2', 'sv': 'Måndag, del 2', 'en': 'Monday, part 2', 'ar': 'الحِزْبُ الثَّامِن', 'plain': True, 'items': [{'a': clean(x)} for x in h8]}
+res.insert(next(k for k, p in enumerate(res) if p['id'] == 'sun') + 1, mon2)
 open(out, 'w', encoding='utf-8').write(json.dumps(res, ensure_ascii=False))

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.28
+- **Dalāʾil al-Khayrāt, mer:** den åttonde delen (Måndag, del 2), al-Wāḥid och al-Aḥad som saknades bland Allāhs namn, och betydelsen av alla Allāhs namn på svenska och engelska.
+- **Muhammadan Way:** knappen Engelska i Muhammadan Way i varje del öppnar samma del i nurmuhammad.coms app med engelska.
+- **Läsningar:** Durūd Iksīr al-Aʿẓam och Duʿāʾ Ibn al-ʿArabī (Ḥizb ad-Dawr al-Aʿlā).
+
 ## 0.5.27
 - **Bilder:** menyn "Använd till" får plats på skärmen – två val per rad och listan rullar, så alla val (också Gyllene kedjan) går att nå.
 

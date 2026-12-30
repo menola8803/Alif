@@ -5,14 +5,15 @@ import { useApp } from '../store';
 import { Route } from '../nav';
 import { KHATM, KHATM_SOURCES } from '../core/khatm';
 import { DURUD } from '../core/durud';
-import { READINGS, isPdf } from '../core/readings';
+import { READINGS, isOutside, isPdf } from '../core/readings';
 import { dayKey } from '../core/awrad';
 import { CountCard } from '../countCard';
 import { Arabic, Body, Btn, Card, Header, Label, Screen, SmallBtn, Text } from '../ui';
 
 /** Opens a source: a web page inside Alif, a PDF in the browser (Alif's page view does not show PDFs). */
 export function openSource(go: (r: Route) => void, url: string, title: string) {
-  if (isPdf(url)) Linking.openURL(url).catch(() => {});
+  // PDFs, and the Muhammadan Way app's links (they open that app when it is on the phone), go outside Alif
+  if (isPdf(url) || isOutside(url)) Linking.openURL(url).catch(() => {});
   else go({ name: 'article', url, title });
 }
 

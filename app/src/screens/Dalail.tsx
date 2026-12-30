@@ -1,13 +1,14 @@
 import React, { useEffect, useMemo, useRef } from 'react';
-import { FlatList, Pressable, ScrollView, View } from 'react-native';
+import { FlatList, Linking, Pressable, ScrollView, View } from 'react-native';
 import { useApp } from '../store';
 import { Route } from '../nav';
-import { AFTER, BEFORE, DAYS, DalailItem, dalailPart, nextPart, pieces, todayPart } from '../core/dalail';
+import { AFTER, BEFORE, DAYS, DalailItem, EIGHTH, MW, dalailPart, nextPart, pieces, todayPart } from '../core/dalail';
+import { muhammadanWay } from '../core/readings';
 import { transliterate } from '../core/translit';
 import { usePinchZoom, ZoomCtx } from '../pinchZoom';
 import { RolePicture } from '../today';
 import { StarNum } from './Quran';
-import { Arabic, Body, Btn, Card, Header, Label, Screen, Text, Toggle } from '../ui';
+import { Arabic, Body, Btn, Card, Header, Label, Screen, SmallBtn, Text, Toggle } from '../ui';
 
 /** Dalāʾil al-Khayrāt: before reading, the seven parts of the week (today's in gold), after reading. */
 export default function DalailScreen({ onBack, go }: { onBack: () => void; go: (r: Route) => void }) {
@@ -43,6 +44,7 @@ export default function DalailScreen({ onBack, go }: { onBack: () => void; go: (
         {BEFORE.map(id => row(id))}
         <Label>{t.dalailWeek}</Label>
         {DAYS.map((id, i) => row(id, i + 1))}
+        {row(EIGHTH, 8)}
         <Label>{t.dalailAfter}</Label>
         {AFTER.map(id => row(id))}
         <Text style={{ fontSize: 12, color: theme.muted, marginTop: 6 }}>{t.dalailSource}</Text>
@@ -66,6 +68,7 @@ export function DalailPartScreen({ id, onBack, go }: { id: string; onBack: () =>
   }, [p]);
   const rowsLen = useRef(rows.length);
   const hasEn = p.items.some(x => 'a' in x && x.en);
+  const mw = MW[id];
   const next = nextPart(id);
   const nextP = next ? dalailPart(next) : null;
 
@@ -100,7 +103,7 @@ export function DalailPartScreen({ id, onBack, go }: { id: string; onBack: () =>
           <View style={{ flex: 1 }}><Arabic size={Math.round(arabicSize * z)}>{a}</Arabic></View>
         </View>
         {showTranslit ? <Text selectable style={{ fontSize: 15.5 * z, lineHeight: 23 * z, color: theme.accent, fontWeight: '500' }}>{transliterate(a, { scheme, mode })}</Text> : null}
-        {showTranslation && r.item.en ? <Body style={{ fontSize: 15 * z, lineHeight: 22 * z }}>{r.item.en}</Body> : null}
+        {showTranslation && r.item.en ? <Body style={{ fontSize: 15 * z, lineHeight: 22 * z }}>{lang === 'sv' ? r.item.sv ?? r.item.en : r.item.en}</Body> : null}
       </View>
     );
   };
@@ -125,7 +128,9 @@ export function DalailPartScreen({ id, onBack, go }: { id: string; onBack: () =>
               <View style={{ gap: 10, paddingBottom: 6 }}>
                 <Card style={{ paddingVertical: 10, gap: 0 }}>
                   <Toggle title={t.showTranslit} on={showTranslit} onChange={v => setPrefs({ showTranslit: v })} />
-                  {hasEn ? <Toggle title={t.showTranslation} on={showTranslation} onChange={v => setPrefs({ showTranslation: v })} /> : null}
+                  {hasEn ? <Toggle title={t.dalailMeaning} on={showTranslation} onChange={v => setPrefs({ showTranslation: v })} /> : null}
+                  {p.plain ? <Text style={{ fontSize: 12.5, color: theme.muted, paddingVertical: 6 }}>{t.dalailPlain}</Text> : null}
+                  {mw ? <View style={{ flexDirection: 'row', paddingTop: 8 }}><SmallBtn title={t.dalailMW} onPress={() => Linking.openURL(muhammadanWay(mw)).catch(() => {})} /></View> : null}
                 </Card>
                 <Arabic size={Math.round(30 * z)} center color={theme.primary}>{p.ar}</Arabic>
               </View>
