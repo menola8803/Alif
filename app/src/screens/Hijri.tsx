@@ -47,7 +47,8 @@ export default function HijriScreen({ onBack, tab: firstTab }: { onBack: () => v
       <Header title={t.hijriCalendar} sub={`${today.d} ${MONTHS[today.m - 1].tr} ${today.y}`} onBack={onBack} />
       <ScrollView style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 12, paddingBottom: 12, paddingHorizontal: 16 }} showsVerticalScrollIndicator={false}>
         {/* Own picture per tab (Settings › Pictures › Hijri calendar / Ramaḍān) */}
-        <RolePicture id={tab === 'ramadan' ? ramadanImg : hijriImg} />
+        {/* Ramaḍān has its own picture if one is chosen, otherwise the Hijri calendar's */}
+        <RolePicture id={tab === 'ramadan' && ramadanImg !== 'none' ? ramadanImg : hijriImg} />
         <View style={{ flexDirection: 'row', gap: 8 }}>
           {(['month', 'ramadan'] as const).map(k => (
             <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: tab === k }} onPress={() => setTab(k)}
