@@ -16,7 +16,8 @@ export function Text({ style, ...rest }: TextProps) {
   const { theme } = useApp();
   const f = StyleSheet.flatten(style) ?? {};
   const fam = familyFor(theme, f.fontWeight, f.fontFamily);
-  return <RNText {...rest} style={[style, fam ? { fontFamily: fam, fontWeight: undefined } : null]} />;
+  // Selected text is marked in Alif's gold everywhere, not Android's grey box
+  return <RNText selectionColor={theme.primary + '40'} {...rest} style={[style, fam ? { fontFamily: fam, fontWeight: undefined } : null]} />;
 }
 export function TextInput({ style, ...rest }: TextInputProps) {
   const { theme } = useApp();
@@ -30,7 +31,8 @@ export function Arabic({ children, size, color, style, selectable = true, center
   const { theme, arabicSize } = useApp();
   const fs = size ?? arabicSize;
   return (
-    <RNText selectable={selectable} style={[{ fontFamily: theme.fonts.arabic, fontSize: fs, lineHeight: Math.round(fs * 1.9), color: color ?? theme.arabicInk, writingDirection: 'rtl', textAlign: center ? 'center' : 'right' }, style]}>
+    // Marked (selected) text in Alif's gold, never Android's grey box
+    <RNText selectable={selectable} selectionColor={theme.primary + '40'} style={[{ fontFamily: theme.fonts.arabic, fontSize: fs, lineHeight: Math.round(fs * 1.9), color: color ?? theme.arabicInk, writingDirection: 'rtl', textAlign: center ? 'center' : 'right' }, style]}>
       {children}
     </RNText>
   );

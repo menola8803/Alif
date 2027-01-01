@@ -92,7 +92,7 @@ export function ReminderManager({ openAwrad, active }: { openAwrad: () => void; 
       <View style={{ flex: 1, backgroundColor: 'rgba(5,10,11,0.72)', justifyContent: 'center', padding: 24 }}>
         <View style={{ backgroundColor: theme.card, borderRadius: 26, borderWidth: 1, borderColor: theme.primary, padding: 22, gap: 12 }}>
           <Text style={{ fontSize: 12, fontWeight: '700', letterSpacing: 1.4, color: theme.accent, textAlign: 'center' }}>{formatTime(reminderHour, reminderMinute, uses12h()).toUpperCase()} · DAILY AWRAD</Text>
-          <Arabic center size={24} color={theme.primary}>{SALAWAT_SAYYIDINA}</Arabic>
+          <Arabic center size={24} color={theme.primary} selectable={false}>{SALAWAT_SAYYIDINA}</Arabic>
           <Text style={{ fontSize: 22, fontWeight: '700', color: theme.ink, textAlign: 'center' }}>{t.awradPopupTitle}</Text>
           <Text style={{ fontSize: 15, lineHeight: 22, color: theme.muted, textAlign: 'center' }}>{t.awradPopupBody}</Text>
           <Btn title={t.awradOpen} onPress={() => { close(); open.current(); }} />

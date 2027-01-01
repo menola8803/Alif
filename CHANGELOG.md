@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.5.28
+- **Markerad text i guld:** när text markeras (t.ex. för att kopiera) syns den i Alifs guldton i stället för Androids grå ruta, i hela appen. Påminnelsen om Daily Awrad markerar inte texten alls.
 - **Välj bild per plats:** tryck på en plats i listan under Inställningar › Bilder, så visas alla bilder i ett rutnät som rullar – ett tryck väljer.
 - **Bildmenyn:** en liten bild vid ett val visar vilken bild som används där nu, och ✓ visar den här bildens val.
 - **Ramadan:** utan egen Ramadan-bild visas Hijri-kalenderns bild även på fliken Ramadan.

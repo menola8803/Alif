@@ -3,6 +3,7 @@
 The app shows the section for a new version in the language chosen in Settings. Keep this file in step with CHANGELOG.md.
 
 ## 0.5.28
+- **Selected text in gold:** when text is selected (e.g. to copy) it shows in Alif’s gold instead of Android’s grey box, in the whole app. The Daily Awrad reminder does not select its text at all.
 - **Choose a picture per place:** tap a place in the list under Settings › Pictures and all pictures show in a grid that scrolls – one tap chooses.
 - **The picture menu:** a small picture by a choice shows which picture is used there now, and ✓ shows this picture’s choices.
 - **Ramadan:** without its own Ramadan picture, the Hijri calendar’s picture shows on the Ramadan tab too.
