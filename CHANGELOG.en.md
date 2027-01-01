@@ -3,6 +3,7 @@
 The app shows the section for a new version in the language chosen in Settings. Keep this file in step with CHANGELOG.md.
 
 ## 0.5.28
+- **Ramadan:** without its own Ramadan picture, the Hijri calendar’s picture shows on the Ramadan tab too.
 - **The whole picture on every page:** the band follows the picture’s own proportions – a wide picture gives a lower band, a tall one is as high as on Today – so the picture is not cut. Soft fade only at the edges.
 - **Dalāʾil al-Khayrāt, more:** the eighth part (Monday, part 2), al-Wāḥid and al-Aḥad that were missing among the Names of Allāh, and the meaning of all the Names of Allāh in English and Swedish.
 - **Muhammadan Way:** the button English in Muhammadan Way in every part opens the same part in nurmuhammad.com’s app with English.
