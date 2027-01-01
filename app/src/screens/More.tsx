@@ -247,6 +247,7 @@ export function PicturesScreen({ onBack }: { onBack: () => void }) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
   const [menu, setMenu] = useState<string | null>(null);
+  const [pick, setPick] = useState<Role | null>(null); // the place whose picture is being chosen
   const lib = useMemo(() => libraryPictures(), [ver]); // eslint-disable-line react-hooks/exhaustive-deps
   const all = [...PICTURES, ...lib];
   const ROLES: [Role, string, string][] = [['startImg', t.picRoleStart, 'animated'], ['todayImg', t.picRoleToday, 'none'], ['quranImg', t.picRoleQuran, 'none'], ['translateImg', t.tabTranslate, 'none'], ['learnImg', t.tabLearn, 'none'], ['dhikrImg', t.tabDhikr, 'none'], ['hijriImg', t.hijriCalendar, 'none'], ['ramadanImg', t.ramTab, 'none'], ['prayerMonthImg', t.monthTimesTitle, 'none'], ['huroofImg', t.huroofTitle, 'none'],
@@ -292,13 +293,16 @@ export function PicturesScreen({ onBack }: { onBack: () => void }) {
       <Header title={t.picTitle} sub={t.picSub} onBack={onBack} />
       <ScrollView contentContainerStyle={{ gap: 12, paddingBottom: 16 }} showsVerticalScrollIndicator={false}>
         <Card style={{ gap: 4 }}>
+          {/* Tap a place to choose its picture */}
           {ROLES.map(([k, label]) => (
-            <View key={k} style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 40 }}>
-              <Text style={{ fontSize: 14, color: theme.muted }}>{label}</Text>
+            <Pressable key={k} accessibilityRole="button" accessibilityLabel={`${label}: ${pictureFor(app[k]) ? t.picPicture : pictureName(app[k], names)}`} onPress={() => setPick(k)}
+              style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 46, opacity: pressed ? 0.7 : 1 })}>
+              <Text style={{ flex: 1, fontSize: 14.5, color: theme.ink }}>{label}</Text>
               {pictureFor(app[k])
-                ? <Image source={pictureFor(app[k])!.src} resizeMode="cover" accessibilityLabel={label} style={{ width: 56, height: 36, borderRadius: 6, borderWidth: 1, borderColor: theme.line }} />
-                : <Text style={{ fontSize: 14, fontWeight: '600', color: theme.ink }}>{pictureName(app[k], names)}</Text>}
-            </View>
+                ? <Image source={pictureFor(app[k])!.src} resizeMode="cover" style={{ width: 56, height: 36, borderRadius: 6, borderWidth: 1, borderColor: theme.line }} />
+                : <Text style={{ fontSize: 13.5, color: theme.muted }}>{pictureName(app[k], names)}</Text>}
+              <Text style={{ fontSize: 18, color: theme.primary }}>›</Text>
+            </Pressable>
           ))}
           <Text style={{ fontSize: 12.5, color: theme.muted, lineHeight: 18, marginTop: 4 }}>{t.picHowRoles}</Text>
         </Card>
@@ -335,6 +339,43 @@ export function PicturesScreen({ onBack }: { onBack: () => void }) {
           {lib.length ? <Text style={{ fontSize: 12, color: theme.muted }}>{t.picLibCount.replace('{n}', String(lib.length))}</Text> : null}
         </Card>
       </ScrollView>
+
+      {/* Choose the picture for one place: every picture in a grid that scrolls; a tap chooses it and closes */}
+      <Modal visible={!!pick} transparent animationType="fade" onRequestClose={() => setPick(null)}>
+        <Pressable style={{ flex: 1, backgroundColor: 'rgba(5,10,11,0.75)', justifyContent: 'center', padding: 16 }} onPress={() => setPick(null)}>
+          <Pressable onPress={() => {}} style={{ maxHeight: win.height * 0.9, backgroundColor: theme.card, borderRadius: 20, borderWidth: 1, borderColor: theme.line, padding: 14, gap: 10 }}>
+            {pick ? (() => {
+              const [, label, empty] = ROLES.find(x => x[0] === pick)!;
+              const cur = app[pick];
+              const pc = (width - 32 - 28 - 12) / 3;
+              const choose = (id: string) => { setPrefs({ [pick]: id } as never); setPick(null); };
+              return (
+                <>
+                  <Text style={{ fontSize: 16, fontWeight: '700', color: theme.ink }}>{t.picFor.replace('{x}', label)}</Text>
+                  <ScrollView style={{ flexShrink: 1 }} contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }} showsVerticalScrollIndicator>
+                    {all.map(p => {
+                      const on = cur === p.id;
+                      const used = ROLES.filter(([k2]) => k2 !== pick && app[k2] === p.id);
+                      return (
+                        <Pressable key={p.id} accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={`${t.picPicture}${used.length ? ` · ${used.map(x => x[1]).join(', ')}` : ''}`} onPress={() => choose(p.id)}
+                          style={{ width: pc, height: pc * 1.25, borderRadius: 10, overflow: 'hidden', borderWidth: on ? 2 : 1, borderColor: on ? theme.tabActive : theme.line }}>
+                          <Image source={p.src} resizeMode="cover" style={{ width: '100%', height: '100%' }} />
+                          {on ? <View style={{ position: 'absolute', top: 4, right: 4, width: 20, height: 20, borderRadius: 10, backgroundColor: theme.tabActive, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 12, fontWeight: '800', color: theme.bg }}>✓</Text></View> : null}
+                          {used.length ? <View style={{ position: 'absolute', left: 4, bottom: 4, right: 4, alignItems: 'flex-start' }}><Text numberOfLines={1} style={{ fontSize: 10, color: theme.ink, backgroundColor: 'rgba(15,27,29,0.85)', borderRadius: 6, paddingHorizontal: 5, overflow: 'hidden' }}>{used.map(x => x[1]).join(', ')}</Text></View> : null}
+                        </Pressable>
+                      );
+                    })}
+                  </ScrollView>
+                  <View style={{ flexDirection: 'row', gap: 8 }}>
+                    <View style={{ flex: 1 }}><Btn kind="danger" title={pictureName(empty, names)} onPress={() => choose(empty)} /></View>
+                    <View style={{ flex: 1 }}><Btn kind="secondary" title={t.picDone} onPress={() => setPick(null)} /></View>
+                  </View>
+                </>
+              );
+            })() : null}
+          </Pressable>
+        </Pressable>
+      </Modal>
 
       {/* What the held picture is used for */}
       <Modal visible={!!menu} transparent animationType="fade" onRequestClose={() => setMenu(null)}>

@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.5.28
+- **Välj bild per plats:** tryck på en plats i listan under Inställningar › Bilder, så visas alla bilder i ett rutnät som rullar – ett tryck väljer.
 - **Bildmenyn:** en liten bild vid ett val visar vilken bild som används där nu, och ✓ visar den här bildens val.
 - **Ramadan:** utan egen Ramadan-bild visas Hijri-kalenderns bild även på fliken Ramadan.
 - **Hela bilden på varje sida:** bandet följer bildens egna proportioner – en bred bild ger ett lägre band, en hög bild blir lika hög som på Idag – så bilden inte klipps. Mjuk toning bara i kanterna.

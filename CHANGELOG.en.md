@@ -3,6 +3,7 @@
 The app shows the section for a new version in the language chosen in Settings. Keep this file in step with CHANGELOG.md.
 
 ## 0.5.28
+- **Choose a picture per place:** tap a place in the list under Settings › Pictures and all pictures show in a grid that scrolls – one tap chooses.
 - **The picture menu:** a small picture by a choice shows which picture is used there now, and ✓ shows this picture’s choices.
 - **Ramadan:** without its own Ramadan picture, the Hijri calendar’s picture shows on the Ramadan tab too.
 - **The whole picture on every page:** the band follows the picture’s own proportions – a wide picture gives a lower band, a tall one is as high as on Today – so the picture is not cut. Soft fade only at the edges.
