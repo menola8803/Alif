@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.5.28
+- **Hela bilden på varje sida:** bandet följer bildens egna proportioner – en bred bild ger ett lägre band, en hög bild blir lika hög som på Idag – så bilden inte klipps. Mjuk toning bara i kanterna.
 - **Dalāʾil al-Khayrāt, mer:** den åttonde delen (Måndag, del 2), al-Wāḥid och al-Aḥad som saknades bland Allāhs namn, och betydelsen av alla Allāhs namn på svenska och engelska.
 - **Muhammadan Way:** knappen Engelska i Muhammadan Way i varje del öppnar samma del i nurmuhammad.coms app med engelska.
 - **Läsningar:** Durūd Iksīr al-Aʿẓam och Duʿāʾ Ibn al-ʿArabī (Ḥizb ad-Dawr al-Aʿlā).

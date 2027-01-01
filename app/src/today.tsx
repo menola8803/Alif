@@ -1,5 +1,5 @@
 // Parts of the Today page: the prayer-time clock and the picture with the ṣalawāt.
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Image, Pressable, Text as RNText, useWindowDimensions, View } from 'react-native';
 import Svg, { Circle, Defs, Line, LinearGradient, Path, RadialGradient, Rect, Stop, Text as SvgText } from 'react-native-svg';
 import { useApp } from './store';
@@ -159,17 +159,35 @@ export function HomeArt({ index, height }: { index: number; height: number }) {
  * A picture from edge to edge (the page's ScrollView must reach the screen's edges and pad its content by 16), cropped
  * around its subject and fading into the page colour at the top and the bottom.
  */
-/** A page's own picture (Settings › Pictures): edge to edge under the title with the fade above and below, or nothing. */
+/**
+ * A page's own picture (Settings › Pictures) under the title, edge to edge: the band follows the picture's own
+ * proportions, so a short (wide) picture gives a low band and the whole picture shows; a tall one stops at the
+ * height of Today's picture (1.15 × the width) and shows from its top. Soft fade only at the top and bottom edges.
+ * `small` (Prayer times by month) keeps a low band so the table has room.
+ */
 export function RolePicture({ id, small }: { id: string | undefined; small?: boolean }) {
   const { width } = useWindowDimensions();
   const p = !id || id === 'none' ? null : pictureFor(id);
-  return p ? <PictureBand src={p.src} focus={p.focus} height={small ? Math.min(width * 0.4, 170) : Math.min(width * 0.55, 240)} /> : null;
+  const uri = p && typeof p.src === 'object' && p.src !== null && 'uri' in p.src ? (p.src as { uri: string }).uri : null;
+  const [ratio, setRatio] = useState<number | null>(null);
+  useEffect(() => {
+    setRatio(null);
+    if (!p) return;
+    if (typeof p.src === 'number') { const d = Image.resolveAssetSource(p.src); if (d?.width && d?.height) setRatio(d.height / d.width); }
+    else if (uri) Image.getSize(uri, (w, h) => { if (w && h) setRatio(h / w); }, () => setRatio(0.75));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, uri]);
+  if (!p) return null;
+  if (small) return <PictureBand src={p.src} focus={p.focus} height={Math.min(width * 0.4, 170)} />;
+  const h = Math.round(width * Math.min(ratio ?? 0.75, 1.15));
+  return <PictureBand src={p.src} focus={0} height={h} soft known={uri ? ratio : null} />;
 }
 
-export function PictureBand({ src, focus = 0.5, height, children }: { src: import('react-native').ImageSourcePropType; focus?: number; height: number; children?: React.ReactNode }) {
+export function PictureBand({ src, focus = 0.5, height, children, soft, known }: { src: import('react-native').ImageSourcePropType; focus?: number; height: number; children?: React.ReactNode; soft?: boolean; known?: number | null }) {
   const { theme } = useApp();
   const { width } = useWindowDimensions();
-  const dim = typeof src === 'number' ? Image.resolveAssetSource(src) : null;
+  // A picture from the phone whose size is known is laid out like a bundled one (the width filled, from its top)
+  const dim = typeof src === 'number' ? Image.resolveAssetSource(src) : known ? { width: 1, height: known } : null;
   const ratio = dim?.width && dim?.height ? dim.height / dim.width : 1.6;
   let w = width, h = width * ratio;
   if (h < height) { h = height; w = height / ratio; }
@@ -182,14 +200,26 @@ export function PictureBand({ src, focus = 0.5, height, children }: { src: impor
         : <Image source={src} resizeMode="cover" style={{ position: 'absolute', left: 0, top: 0, width, height }} />}
       <Svg width="100%" height="100%" style={{ position: 'absolute' }} preserveAspectRatio="none" viewBox="0 0 100 100">
         <Defs>
-          <LinearGradient id="pb" x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0" stopColor={bg} stopOpacity={1} />
-            <Stop offset="0.22" stopColor={bg} stopOpacity={0.45} />
-            <Stop offset="0.45" stopColor={bg} stopOpacity={0} />
-            <Stop offset="0.6" stopColor={bg} stopOpacity={0} />
-            <Stop offset="0.82" stopColor={bg} stopOpacity={0.6} />
-            <Stop offset="1" stopColor={bg} stopOpacity={1} />
-          </LinearGradient>
+          {soft ? (
+            // The whole picture: fade only at the edges, so nothing in it is hidden
+            <LinearGradient id="pb" x1="0" y1="0" x2="0" y2="1">
+              <Stop offset="0" stopColor={bg} stopOpacity={1} />
+              <Stop offset="0.06" stopColor={bg} stopOpacity={0.5} />
+              <Stop offset="0.14" stopColor={bg} stopOpacity={0} />
+              <Stop offset="0.82" stopColor={bg} stopOpacity={0} />
+              <Stop offset="0.93" stopColor={bg} stopOpacity={0.6} />
+              <Stop offset="1" stopColor={bg} stopOpacity={1} />
+            </LinearGradient>
+          ) : (
+            <LinearGradient id="pb" x1="0" y1="0" x2="0" y2="1">
+              <Stop offset="0" stopColor={bg} stopOpacity={1} />
+              <Stop offset="0.22" stopColor={bg} stopOpacity={0.45} />
+              <Stop offset="0.45" stopColor={bg} stopOpacity={0} />
+              <Stop offset="0.6" stopColor={bg} stopOpacity={0} />
+              <Stop offset="0.82" stopColor={bg} stopOpacity={0.6} />
+              <Stop offset="1" stopColor={bg} stopOpacity={1} />
+            </LinearGradient>
+          )}
         </Defs>
         <Rect x={0} y={0} width={100} height={100} fill="url(#pb)" />
       </Svg>
