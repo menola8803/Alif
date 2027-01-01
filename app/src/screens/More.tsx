@@ -342,14 +342,18 @@ export function PicturesScreen({ onBack }: { onBack: () => void }) {
           {/* Many choices: two per row, and the list scrolls inside the box, which never grows past the screen */}
           <Pressable onPress={() => {}} style={{ maxHeight: win.height * 0.86, backgroundColor: theme.card, borderRadius: 20, borderWidth: 1, borderColor: theme.line, padding: 16, gap: 10 }}>
             <Text style={{ fontSize: 16, fontWeight: '700', color: theme.ink }}>{t.picUseFor}</Text>
+            <Text style={{ fontSize: 12.5, color: theme.muted, marginTop: -4 }}>{t.picUseHint}</Text>
             <ScrollView style={{ flexShrink: 1 }} contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }} showsVerticalScrollIndicator>
             {menu ? ROLES.map(([k, label, empty]) => {
               const on = app[k] === menu;
+              const other = !on && app[k] !== empty ? pictureFor(app[k]) : null;
               return (
                 <Pressable key={k} accessibilityRole="button" accessibilityState={{ selected: on }} onPress={() => toggle(menu, k, empty)}
                   style={{ width: '48.5%', minHeight: 48, borderRadius: 14, borderWidth: 1, borderColor: on ? theme.tabActive : look.border, backgroundColor: on ? theme.chip : look.bg, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 6 }}>
                   <Text style={{ flex: 1, fontSize: 13.5, lineHeight: 18, fontWeight: on ? '800' : '600', color: look.fg }}>{label}</Text>
-                  {on ? <Text style={{ fontSize: 15, color: look.fg }}>✓</Text> : null}
+                  {/* ✓ = this picture; a small picture = another one is used there now (choosing this one replaces it) */}
+                  {on ? <Text style={{ fontSize: 15, color: look.fg }}>✓</Text>
+                    : other ? <Image source={other.src} resizeMode="cover" accessibilityLabel={t.picOther} style={{ width: 34, height: 24, borderRadius: 5, borderWidth: 1, borderColor: theme.line }} /> : null}
                 </Pressable>
               );
             }) : null}

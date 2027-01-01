@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.5.28
+- **Bildmenyn:** en liten bild vid ett val visar vilken bild som används där nu, och ✓ visar den här bildens val.
 - **Ramadan:** utan egen Ramadan-bild visas Hijri-kalenderns bild även på fliken Ramadan.
 - **Hela bilden på varje sida:** bandet följer bildens egna proportioner – en bred bild ger ett lägre band, en hög bild blir lika hög som på Idag – så bilden inte klipps. Mjuk toning bara i kanterna.
 - **Dalāʾil al-Khayrāt, mer:** den åttonde delen (Måndag, del 2), al-Wāḥid och al-Aḥad som saknades bland Allāhs namn, och betydelsen av alla Allāhs namn på svenska och engelska.
