@@ -161,8 +161,8 @@ export function HomeArt({ index, height }: { index: number; height: number }) {
  */
 /**
  * A page's own picture (Settings › Pictures) under the title, edge to edge: the band follows the picture's own
- * proportions, so a short (wide) picture gives a low band and the whole picture shows; a tall one stops at the
- * height of Today's picture (1.15 × the width) and shows from its top. Soft fade only at the top and bottom edges.
+ * proportions, so the whole picture shows: a short (wide) picture gives a low band, a tall one – up to a whole
+ * phone photo (1.8 × the width) – a tall band; only taller ones are cut, from their top. Soft fade only at the top and bottom edges.
  * `small` (Prayer times by month) keeps a low band so the table has room.
  */
 export function RolePicture({ id, small }: { id: string | undefined; small?: boolean }) {
@@ -179,7 +179,8 @@ export function RolePicture({ id, small }: { id: string | undefined; small?: boo
   }, [id, uri]);
   if (!p) return null;
   if (small) return <PictureBand src={p.src} focus={p.focus} height={Math.min(width * 0.4, 170)} />;
-  const h = Math.round(width * Math.min(ratio ?? 0.75, 1.15));
+  // Up to a whole phone photo (9:16 = 1.78); only taller pictures are cut, from their top
+  const h = Math.round(width * Math.min(ratio ?? 0.75, 1.8));
   return <PictureBand src={p.src} focus={0} height={h} soft known={uri ? ratio : null} />;
 }
 

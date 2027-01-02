@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.29
+- **Höga bilder visas hela:** bandet anpassar sig efter bildens höjd, så även ett helt mobilfoto (stående) syns från topp till botten. Bara ännu högre bilder klipps.
+
 ## 0.5.28
 - **Markerad text i guld:** när text markeras (t.ex. för att kopiera) syns den i Alifs guldton i stället för Androids grå ruta, i hela appen. Påminnelsen om Daily Awrad markerar inte texten alls.
 - **Välj bild per plats:** tryck på en plats i listan under Inställningar › Bilder, så visas alla bilder i ett rutnät som rullar – ett tryck väljer.

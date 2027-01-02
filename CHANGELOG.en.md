@@ -2,6 +2,9 @@
 
 The app shows the section for a new version in the language chosen in Settings. Keep this file in step with CHANGELOG.md.
 
+## 0.5.29
+- **Tall pictures show whole:** the band adapts to the picture’s height, so even a whole (portrait) phone photo shows from top to bottom. Only even taller pictures are cut.
+
 ## 0.5.28
 - **Selected text in gold:** when text is selected (e.g. to copy) it shows in Alif’s gold instead of Android’s grey box, in the whole app. The Daily Awrad reminder does not select its text at all.
 - **Choose a picture per place:** tap a place in the list under Settings › Pictures and all pictures show in a grid that scrolls – one tap chooses.
