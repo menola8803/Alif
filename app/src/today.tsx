@@ -179,20 +179,23 @@ export function RolePicture({ id, small }: { id: string | undefined; small?: boo
   }, [id, uri]);
   if (!p) return null;
   if (small) return <PictureBand src={p.src} focus={p.focus} height={Math.min(width * 0.4, 170)} />;
-  // Up to a whole phone photo (9:16 = 1.78); only taller pictures are cut, from their top
-  const h = Math.round(width * Math.min(ratio ?? 0.75, 1.8));
-  return <PictureBand src={p.src} focus={0} height={h} soft known={uri ? ratio : null} />;
+  // Up to a whole phone photo (9:16 = 1.78) the width is filled; a still taller (narrower) picture is shown whole
+  // at that height, narrower than the screen, with the same fade at its sides as above and below
+  const r = ratio ?? 0.75;
+  const h = Math.round(width * Math.min(r, 1.8));
+  return <PictureBand src={p.src} focus={0} height={h} soft fit={r > 1.8} known={uri ? ratio : null} />;
 }
 
-export function PictureBand({ src, focus = 0.5, height, children, soft, known }: { src: import('react-native').ImageSourcePropType; focus?: number; height: number; children?: React.ReactNode; soft?: boolean; known?: number | null }) {
+export function PictureBand({ src, focus = 0.5, height, children, soft, known, fit }: { src: import('react-native').ImageSourcePropType; focus?: number; height: number; children?: React.ReactNode; soft?: boolean; known?: number | null; fit?: boolean }) {
   const { theme } = useApp();
   const { width } = useWindowDimensions();
   // A picture from the phone whose size is known is laid out like a bundled one (the width filled, from its top)
   const dim = typeof src === 'number' ? Image.resolveAssetSource(src) : known ? { width: 1, height: known } : null;
   const ratio = dim?.width && dim?.height ? dim.height / dim.width : 1.6;
   let w = width, h = width * ratio;
-  if (h < height) { h = height; w = height / ratio; }
-  const top = -(h - height) * focus, left = -(w - width) / 2;
+  if (h < height || (fit && dim)) { h = height; w = height / ratio; }
+  const top = fit && dim ? 0 : -(h - height) * focus, left = -(w - width) / 2;
+  const narrow = !!(fit && dim && w < width);
   const bg = theme.bg;
   return (
     <View style={{ height, width, marginHorizontal: -16, overflow: 'hidden' }}>
@@ -224,6 +227,22 @@ export function PictureBand({ src, focus = 0.5, height, children, soft, known }:
         </Defs>
         <Rect x={0} y={0} width={100} height={100} fill="url(#pb)" />
       </Svg>
+      {narrow ? (
+        // A picture narrower than the screen: its sides fade into the page like its top and bottom
+        <Svg width={w + 2} height={height} style={{ position: 'absolute', left: left - 1, top: 0 }} preserveAspectRatio="none" viewBox="0 0 100 100">
+          <Defs>
+            <LinearGradient id="pbs" x1="0" y1="0" x2="1" y2="0">
+              <Stop offset="0" stopColor={bg} stopOpacity={1} />
+              <Stop offset="0.07" stopColor={bg} stopOpacity={0.5} />
+              <Stop offset="0.16" stopColor={bg} stopOpacity={0} />
+              <Stop offset="0.84" stopColor={bg} stopOpacity={0} />
+              <Stop offset="0.93" stopColor={bg} stopOpacity={0.5} />
+              <Stop offset="1" stopColor={bg} stopOpacity={1} />
+            </LinearGradient>
+          </Defs>
+          <Rect x={0} y={0} width={100} height={100} fill="url(#pbs)" />
+        </Svg>
+      ) : null}
       {children}
     </View>
   );
